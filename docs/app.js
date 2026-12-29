@@ -21,6 +21,13 @@
   Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif';
   Chart.defaults.maintainAspectRatio = false;
   Chart.defaults.plugins.legend.labels.boxWidth = 12;
+  const narrow = window.matchMedia('(max-width: 760px)').matches;
+  if (narrow) {
+    Chart.defaults.font.size = 10.5;
+    Chart.defaults.plugins.legend.labels.boxWidth = 9;
+    Chart.defaults.plugins.legend.labels.padding = 6;
+    Chart.defaults.elements.point.radius = 1.5;
+  }
 
   const fmtTok = (v) => v >= 1e6 ? (v / 1e6).toFixed(v < 1e7 ? 1 : 0).replace(/\.0$/, '') + 'M' : v >= 1e3 ? (v / 1e3) + 'k' : String(v);
   const logTokAxis = (title = 'tokens seen') => ({
@@ -324,4 +331,39 @@
   const lb = document.getElementById('lightbox');
   document.getElementById('gallery').addEventListener('click', (e) => { if (e.target.tagName === 'IMG') { lb.querySelector('img').src = e.target.src; lb.style.display = 'flex'; } });
   lb.addEventListener('click', () => { lb.style.display = 'none'; });
+})();
+
+/* ---------- navigation: mobile menu, active section, back-to-top ---------- */
+(function () {
+  const nav = document.querySelector('nav.top');
+  const btn = document.getElementById('menu-btn');
+  const cur = document.getElementById('nav-current');
+  const links = [...document.querySelectorAll('#nav-links a')];
+  const setOpen = (o) => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); btn.textContent = o ? 'Close ✕' : 'Sections ☰'; };
+  btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  links.forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
+
+  const byId = Object.fromEntries(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const sections = [...document.querySelectorAll('main section[id]')];
+  function update() {
+    const y = window.scrollY + 90;
+    let active = null;
+    for (const s of sections) if (s.offsetTop <= y) active = s;
+    links.forEach((a) => a.classList.remove('active'));
+    if (active && byId[active.id]) {
+      const a = byId[active.id];
+      a.classList.add('active');
+      cur.textContent = a.textContent;
+      if (!nav.classList.contains('open') && window.innerWidth > 760) {
+        const inner = a.parentElement;
+        const l = a.offsetLeft - inner.offsetLeft;
+        if (l < inner.scrollLeft || l + a.offsetWidth > inner.scrollLeft + inner.clientWidth) inner.scrollTo({ left: l - 40, behavior: 'smooth' });
+      }
+    } else cur.textContent = '';
+    document.getElementById('to-top').classList.toggle('show', window.scrollY > 800);
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, { passive: true });
+  update();
 })();

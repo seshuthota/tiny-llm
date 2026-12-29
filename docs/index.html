@@ -11,8 +11,11 @@
 </head>
 <body>
 
-<nav class="top"><div class="inner">
+<nav class="top"><div class="bar">
   <a class="brand" href="#top">Tiny LM</a>
+  <span class="current" id="nav-current"></span>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Sections ☰</button>
+</div><div class="inner" id="nav-links">
   <a href="#overview">Overview</a>
   <a href="#setup">Setup</a>
   <a href="#learning">Learning over time</a>
@@ -27,6 +30,7 @@
   <a href="#figures">Figures</a>
   <a href="#reproduce">Reproduce</a>
 </div></nav>
+<a href="#top" id="to-top" aria-label="Back to top">↑</a>
 
 <header class="hero" id="top">
   <div class="kicker">Research log · December 2026</div>
@@ -61,7 +65,7 @@
   <p>Every model is a standard decoder-only transformer. Text is split into tokens (a 10,000-word BPE vocabulary), each token becomes a vector, and that vector passes through a stack of blocks. Each block has an <b>attention</b> layer, which moves information <em>between</em> positions, and an <b>MLP</b>, which transforms information <em>at</em> a position. The running vector at each position is called the <b>residual stream</b>. Every arrow in the diagram below can be recorded or overwritten through a named hook, and that is what makes the experiments further down possible.</p>
 
   <div class="panel">
-  <svg class="diagram" viewBox="0 0 900 300" role="img" aria-label="Transformer architecture diagram">
+  <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 900 300" role="img" aria-label="Transformer architecture diagram">
     <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
     <text x="20" y="28" font-size="13" class="muted">tokens</text>
     <g font-size="13">
@@ -88,7 +92,7 @@
       <rect class="box" x="770" y="40" width="110" height="40" rx="6"/><text x="825" y="65" text-anchor="middle">" red" 71%</text>
       <path class="arrow" d="M825 178 V82"/>
     </g>
-  </svg>
+  </svg></div>
   <div class="caption">The hooks used throughout: <code>resid_pre/mid/post.L</code>, <code>attn_pattern.L</code>, <code>attn_z.L</code> (per-head output), <code>mlp_post.L</code>, <code>resid_final</code>. The input embedding and output unembedding share one weight matrix.</div>
   </div>
 
@@ -115,7 +119,7 @@
   <h3>Training on CPUs</h3>
   <p>Every Track 1 model was trained in fp32 on 16-vCPU cloud VMs, with no GPU. The setup that worked best was 4 data-parallel processes × 3 threads each, with <code>OMP_WAIT_POLICY=PASSIVE</code> so idle threads don't spin. That gives about 5,400 tokens/second for the 9M model, roughly 5 hours per 100M tokens. Snapshots were saved at roughly log-spaced token counts (0, 1M, 2M, 4M … 100M), so the early, fast-changing period is sampled densely.</p>
   <div class="panel">
-  <svg class="diagram" viewBox="0 0 900 170" role="img" aria-label="Training setup">
+  <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 900 170" role="img" aria-label="Training setup">
     <g font-size="13">
       <rect class="box" x="20" y="50" width="150" height="60" rx="8"/><text x="95" y="76" text-anchor="middle">TinyStories</text><text x="95" y="94" text-anchor="middle" font-size="11" class="muted">10k BPE, doc-masked</text>
       <path class="arrow" d="M170 80 H218"/>
@@ -132,7 +136,7 @@
       <path class="arrow" d="M720 80 H768"/>
       <rect class="box" x="770" y="50" width="115" height="60" rx="8"/><text x="827" y="76" text-anchor="middle">analysis</text><text x="827" y="94" text-anchor="middle" font-size="11" class="muted">laptop CPU/GPU</text>
     </g>
-  </svg>
+  </svg></div>
   </div>
 
   <h3>How we measure behaviour: clean/corrupted pairs</h3>
@@ -177,12 +181,12 @@
   <p><b>Activation patching</b> works like this. Run the model on the <em>corrupted</em> prompt (say, "blue ball"), where it predicts the wrong answer. Then copy in a single activation from the <em>clean</em> run ("red ball") and see how much of the correct answer comes back. A restoration of 1.0 means that one activation was enough to fix the prediction.</p>
 
   <div class="panel">
-  <svg class="diagram" viewBox="0 0 900 250" role="img" aria-label="Where to patch">
+  <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 900 250" role="img" aria-label="Where to patch">
     <g font-size="13">
       <text x="20" y="24" class="muted" font-size="12">positions →</text>
       <g id="tok-row"></g>
     </g>
-  </svg>
+  </svg></div>
   <div class="controls" style="margin-top:6px">Patch at:
     <button data-pos="all">every position</button>
     <button data-pos="changed" class="on">the changed token</button>
@@ -312,12 +316,12 @@
   <h3>Track 2: 24M model, 3 domains, DiLoCo <span class="badge wait">training</span></h3>
   <p>A 24M modern model is being trained on cosmopedia, fineweb-edu and Python code, using <b>DiLoCo</b> across 8 CPU workers. Each worker takes 50 local optimiser steps, then the workers average their changes in one "outer" step. 55 outer rounds give 360M tokens. Because the workers only need to communicate once per round, cheap CPU VMs with slow networking can train one model together.</p>
   <div class="panel">
-  <svg class="diagram" viewBox="0 0 900 200" role="img" aria-label="DiLoCo diagram">
+  <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 900 200" role="img" aria-label="DiLoCo diagram">
     <g font-size="12">
       <rect class="box a" x="360" y="14" width="180" height="46" rx="8"/><text x="450" y="35" text-anchor="middle">coordinator</text><text x="450" y="51" text-anchor="middle" class="muted" font-size="11">outer step: average Δθ (Nesterov)</text>
       <g id="diloco-workers"></g>
     </g>
-  </svg>
+  </svg></div>
   </div>
   <p>Once it finishes, it will be evaluated with the same probes as Track 1: per-domain loss, random-token <em>and</em> natural-text induction, and code-vs-prose neuron modularity. The question is whether code and more varied text create the induction transition that TinyStories never did.</p>
   <h3>Track 4: LLM-judged evaluation and automatic neuron labelling <span class="badge">not started</span></h3>
