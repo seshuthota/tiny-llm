@@ -1,0 +1,25 @@
+{
+ "key": "explain_L6N398",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Newlines followed by indentation in Python code, especially function definitions and doctest examples.\"}",
+ "parsed": {
+  "explanation": "Newlines followed by indentation in Python code, especially function definitions and doctest examples."
+ },
+ "usage": {
+  "input_tokens": 539,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 26,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 565
+ }
+}

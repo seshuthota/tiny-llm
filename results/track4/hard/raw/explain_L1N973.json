@@ -1,0 +1,25 @@
+{
+ "key": "explain_L1N973",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Double newlines followed by indentation separating statements within Python functions.\"}",
+ "parsed": {
+  "explanation": "Double newlines followed by indentation separating statements within Python functions."
+ },
+ "usage": {
+  "input_tokens": 559,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 21,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 580
+ }
+}

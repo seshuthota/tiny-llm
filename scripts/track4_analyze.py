@@ -77,7 +77,7 @@ def main():
                                        ("baseline-9m-s42", "baseline-9m-s42@12M"), ("baseline-9m-s42@12M", "baseline-9m-s42@4M"),
                                        ("t1-18m-modern", "baseline-9m-s42")] if a in by_prompt and b in by_prompt]
 
-    summary = {"judge": "Maritime agent (codex template; self-reported model GPT-5)", "n_stories": len(grades),
+    summary = {"judge": "gpt-6.3-astra (Maritime LLM gateway, direct stateless calls; model id checked on every reply)", "n_stories": len(grades),
                "models": models, "paired_comparisons_overall": comps}
 
     # calibration: reference stories + test-retest

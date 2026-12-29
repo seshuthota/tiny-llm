@@ -1,0 +1,25 @@
+{
+ "key": "explain_L2N109",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"The token \u201cload\u201d in Python method names and configuration options, especially for plugins and files.\"}",
+ "parsed": {
+  "explanation": "The token \u201cload\u201d in Python method names and configuration options, especially for plugins and files."
+ },
+ "usage": {
+  "input_tokens": 504,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 28,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 532
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "key": "explain_L2N131",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"The word \u201cmember\u201d following \u201ctray\u201d or \u201clid,\u201d and words describing collaborative activities.\"}",
+ "parsed": {
+  "explanation": "The word \u201cmember\u201d following \u201ctray\u201d or \u201clid,\u201d and words describing collaborative activities."
+ },
+ "usage": {
+  "input_tokens": 528,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 28,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 556
+ }
+}

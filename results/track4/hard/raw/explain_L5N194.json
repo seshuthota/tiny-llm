@@ -1,0 +1,25 @@
+{
+ "key": "explain_L5N194",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Function words introducing actions or possibilities, especially infinitive \u201cto\u201d in programming explanations.\"}",
+ "parsed": {
+  "explanation": "Function words introducing actions or possibilities, especially infinitive \u201cto\u201d in programming explanations."
+ },
+ "usage": {
+  "input_tokens": 536,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 26,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 562
+ }
+}

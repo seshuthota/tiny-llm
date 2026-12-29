@@ -1,0 +1,25 @@
+{
+ "key": "explain_L3N340",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Word fragments in Hanukkah-related terms, especially \u201cuk\u201d in Hanukkah and \u201celt\u201d in gelt.\"}",
+ "parsed": {
+  "explanation": "Word fragments in Hanukkah-related terms, especially \u201cuk\u201d in Hanukkah and \u201celt\u201d in gelt."
+ },
+ "usage": {
+  "input_tokens": 510,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 33,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 543
+ }
+}

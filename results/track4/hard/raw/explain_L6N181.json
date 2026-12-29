@@ -1,0 +1,25 @@
+{
+ "key": "explain_L6N181",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Tokens completing descriptive phrases, especially in Python comments and docstrings.\"}",
+ "parsed": {
+  "explanation": "Tokens completing descriptive phrases, especially in Python comments and docstrings."
+ },
+ "usage": {
+  "input_tokens": 540,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 39,
+  "output_tokens_details": {
+   "reasoning_tokens": 15
+  },
+  "total_tokens": 579
+ }
+}

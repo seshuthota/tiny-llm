@@ -1,0 +1,25 @@
+{
+ "key": "explain_L2N74",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Tokens completing hyphenated compounds or multi-token words, especially \u201creal-world\u201d and \u201creal-life.\u201d\"}",
+ "parsed": {
+  "explanation": "Tokens completing hyphenated compounds or multi-token words, especially \u201creal-world\u201d and \u201creal-life.\u201d"
+ },
+ "usage": {
+  "input_tokens": 520,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 30,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 550
+ }
+}

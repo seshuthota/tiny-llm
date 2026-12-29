@@ -1,0 +1,191 @@
+  [budget] account LLM cost so far: 577.9 cents
+L9N983    random  rand=0.6 dom=0.6 tok=0.6  shuf=0.6  Separators in Python identifiers and attribute accesses, especially underscores after connect and periods after np.
+L9N127    random  rand=0.8 dom=0.8 tok=0.4  shuf=0.2  Object pronouns like “us” and “me” immediately following forms of “remind”.
+  [budget] account LLM cost so far: 587.4 cents
+L9N587    random  rand=1.0 dom=1.0 tok=1.0  shuf=0.6  Prepositions and conjunctions linking concepts in discussions of military history, warfare, and geopolitics.
+L9N271    shared  rand=1.0 dom=1.0 tok=1.0* shuf=1.0  Empty separator tokens marking boundaries between Python functions, immediately before a new definition.
+L9N392    shared  rand=0.4 dom=0.6 tok=0.0  shuf=0.4  Connective words, punctuation, and operators linking phrases, clauses, or code expressions.
+  [budget] account LLM cost so far: 595.8 cents
+L9N325    shared  rand=0.6 dom=0.6 tok=0.8  shuf=0.4  Connecting words and continuations within title-cased chapter titles, section headings, and instructional text.
+L9N113    prose   rand=1.0 dom=1.0 tok=0.8  shuf=0.6  Initial letters of words and Python identifiers, especially b or P after dots or spaces.
+  [budget] account LLM cost so far: 605.0 cents
+L9N509    prose   rand=1.0 dom=1.0 tok=1.0  shuf=0.2  Tokens introducing or completing subject noun phrases in expository prose, often following introductory clauses.
+L9N379    prose   rand=0.8 dom=0.8 tok=0.0  shuf=0.2  Markdown code fences and partial word tokens, especially prefixes of multisyllabic words.
+L9N711    prose   rand=1.0 dom=1.0 tok=0.2  shuf=1.0  Sentence-ending periods in educational prose discussing interpersonal communication or military operations.
+  [budget] account LLM cost so far: 614.1 cents
+L9N740    prose   rand=0.8 dom=0.6 tok=0.6  shuf=0.8  Words introducing examples, methods, or summaries in explanatory and instructional text.
+L9N435    python  rand=0.6 dom=0.4 tok=0.8  shuf=0.8  Words introducing precautions, qualifications, or alternatives in explanatory and instructional text.
+  [budget] account LLM cost so far: 623.9 cents
+L9N803    python  rand=1.0 dom=0.6 tok=1.0  shuf=0.6  Commas separating arguments in Python function calls, especially after variables or string literals.
+L9N688    python  rand=0.8 dom=0.8 tok=0.2  shuf=0.8  Forms of “be” in Python docstrings and comments describing behavior or conditions.
+L9N927    python  rand=0.6 dom=0.6 tok=1.0  shuf=0.6  Tokens completing Python identifiers, especially plural nouns and multi-token variable or function names.
+  [budget] account LLM cost so far: 633.1 cents
+L9N545    python  rand=0.6 dom=0.6 tok=1.0  shuf=0.6  Formatting tokens, punctuation, and example outputs in Python docstrings and comments.
+L8N857    random  rand=0.8 dom=0.6 tok=0.6  shuf=0.6  Sentence-opening transitional expressions and question marks in regular expressions.
+  [budget] account LLM cost so far: 643.0 cents
+L8N61     random  rand=0.8 dom=0.6 tok=0.2  shuf=0.8  Predictable phrase continuations, especially conjunctions linking commonly paired abstract nouns or qualities.
+L8N438    random  rand=0.8 dom=1.0 tok=1.0* shuf=0.6  Subword fragments in predictably completed words such as strokes, pencils, thermoforming, and coefficients.
+L8N311    shared  rand=0.8 dom=1.0 tok=0.6  shuf=0.2  Connecting words introducing examples, related concepts, or elaborations in explanatory prose and headings.
+  [budget] account LLM cost so far: 654.0 cents
+L8N538    shared  rand=0.6 dom=0.8 tok=0.8  shuf=0.2  Modifiers in common educational phrases and operators or separators introducing Python expressions.
+L8N319    shared  rand=0.8 dom=0.8 tok=0.8  shuf=0.4  Opening parentheses introducing clarifications, examples, or defaults in Python documentation and comments.
+  [budget] account LLM cost so far: 663.7 cents
+L8N175    prose   rand=0.8 dom=0.8 tok=0.6  shuf=0.2  Determiners following “in,” especially in technical descriptions of locations, figures, and alternative embodiments.
+L8N933    prose   rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Articles introducing explanatory noun phrases, especially in descriptions of anatomy and circulatory systems.
+L8N481    prose   rand=0.8 dom=0.8 tok=0.2  shuf=1.0  Python def keywords immediately following preceding code without a separating newline.
+  [budget] account LLM cost so far: 673.4 cents
+L8N562    prose   rand=0.8 dom=1.0 tok=0.6  shuf=0.8  Tokens in Python conditional and exception-handling code, especially indented raise statements and should-prefixed variables.
+L8N669    prose   rand=1.0 dom=1.0 tok=1.0  shuf=0.0  Tokens introducing examples, comparisons, or additional items in lists, especially commas, conjunctions, and articles.
+  [budget] account LLM cost so far: 682.3 cents
+L8N33     python  rand=0.8 dom=1.0 tok=0.8  shuf=0.0  Python syntax punctuation, especially closing quotes, parentheses, and slicing delimiters in nested expressions.
+L8N504    python  rand=0.8 dom=1.0 tok=0.8  shuf=0.0  Python code structure, especially assignment operators, indented return statements, and docstring indentation.
+L8N918    python  rand=0.6 dom=0.4 tok=1.0  shuf=0.8  Python code and docstrings, especially self references, assignment operators, and pidfile identifiers.
+  [budget] account LLM cost so far: 691.9 cents
+L8N440    python  rand=1.0 dom=1.0 tok=1.0  shuf=0.8  Python code handling file paths, modules, and executables, especially indentation and os module references.
+L8N596    python  rand=1.0 dom=1.0 tok=1.0  shuf=0.2  Python’s `in` keyword in membership tests, for loops, and comprehensions.
+  [budget] account LLM cost so far: 699.3 cents
+L7N569    random  rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Auxiliary verbs, especially “can,” following inanimate subjects and expressing possibility or capability.
+L7N95     random  rand=0.8 dom=1.0 tok=0.8  shuf=0.4  The word “for” in prose and Python loops, plus quantitative expressions and comparison operators.
+L7N250    random  rand=0.8 dom=0.6 tok=0.8  shuf=0.6  Python component labels like library, module, and method, and the suffix “ah” in Jewish terms.
+  [budget] account LLM cost so far: 709.9 cents
+L7N624    shared  rand=1.0 dom=0.8 tok=1.0  shuf=0.8  Tokens inside Python string literals, especially special attribute names, error messages, and documentation.
+L7N994    shared  rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Python identifier beginnings, especially variables named current in loops and assignments.
+  [budget] account LLM cost so far: 717.7 cents
+L7N11     shared  rand=1.0 dom=1.0 tok=1.0  shuf=0.6  Sentence-ending periods in explanatory prose, often preceding a contrasting or elaborating statement.
+L7N803    prose   rand=0.8 dom=1.0 tok=1.0* shuf=0.8  Predictable word or subword continuations in familiar phrases, especially verbs describing actions or changes.
+L7N245    prose   rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Words following “the” in explanatory prose, especially superlatives and descriptive noun phrases.
+  [budget] account LLM cost so far: 727.6 cents
+L7N929    prose   rand=0.8 dom=1.0 tok=0.6  shuf=0.6  Nouns and determiners introducing journeys, historical periods, or broader contexts in explanatory prose.
+L7N809    prose   rand=0.8 dom=1.0 tok=0.4* shuf=0.4  Words completing familiar phrases about individual differences, cultural diversity, and others’ perspectives.
+  [budget] account LLM cost so far: 738.0 cents
+L7N497    prose   rand=0.6 dom=0.8 tok=0.4  shuf=0.2  Numbers following nouns that identify specific components, points, or indices in technical descriptions.
+L7N655    python  rand=1.0 dom=0.8 tok=1.0  shuf=0.8  Python code tokens introducing function or variable names, especially dots following the os module.
+L7N800    python  rand=0.6 dom=0.4 tok=0.6  shuf=0.6  Components of compound names, especially capitalized words in Python identifiers and technical terms.
+  [budget] account LLM cost so far: 746.5 cents
+L7N75     python  rand=1.0 dom=1.0 tok=0.6  shuf=0.8  Newlines followed by indentation before Python statements, especially conditionals and function bodies.
+L7N985    python  rand=1.0 dom=0.4 tok=0.4  shuf=0.6  Closing punctuation of Python function signatures, especially before indented docstrings.
+  [budget] account LLM cost so far: 756.6 cents
+L7N3      python  rand=1.0 dom=0.8 tok=1.0  shuf=0.8  Python attribute-access dots before method or function calls, especially in assignment expressions.
+L6N72     random  rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Tokens introducing topics or examples in educational prose, especially heading colons and possessive endings.
+L6N436    random  rand=0.6 dom=0.8 tok=0.8  shuf=0.6  Tokens introducing explanatory details, especially “of” after descriptive nouns and “lambda” in Python mapping calls.
+  [budget] account LLM cost so far: 765.4 cents
+L6N452    random  rand=0.6 dom=0.6 tok=0.8  shuf=0.6  Python syntax delimiters and whitespace marking transitions between code elements, especially function headers and bodies.
+L6N19     shared  rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Newlines and indentation preceding Python statements, especially after blank lines or dedentation.
+  [budget] account LLM cost so far: 773.3 cents
+L6N1004   shared  rand=1.0 dom=1.0 tok=1.0  shuf=0.2  Commas separating arguments, parameters, or tuple elements in Python code.
+L6N387    shared  rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Python comparison and logical operators in conditional expressions, especially equality and identity checks.
+L6N121    prose   rand=1.0 dom=0.8 tok=0.2  shuf=0.8  Subword fragments of technical terms, especially “Symb” in symbolic, “soft” in softmax, and Rytov’s “y”.
+  [budget] account LLM cost so far: 781.8 cents
+L6N648    prose   rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Tokens completing predicates, especially English participles and Python identity comparisons with constants.
+L6N371    prose   rand=1.0 dom=1.0 tok=0.6  shuf=0.8  Nouns in common compound terms and stock phrases in educational or explanatory prose.
+  [budget] account LLM cost so far: 790.7 cents
+L6N505    prose   rand=0.8 dom=0.6 tok=0.2  shuf=0.4  The article “the” following action verbs in instructions, and relative pronouns introducing descriptive clauses.
+L6N958    prose   rand=0.8 dom=0.8 tok=0.6  shuf=0.6  Newlines after Markdown section headings introducing technical concepts in programming and mathematics tutorials.
+L6N311    python  rand=1.0 dom=1.0 tok=1.0  shuf=0.0  Indefinite quantifiers like “some” and “many” introducing groups at sentence or clause beginnings.
+  [budget] account LLM cost so far: 800.6 cents
+L6N203    python  rand=0.8 dom=1.0 tok=0.6  shuf=0.6  Initial letters or prefixes of technical terms, variable names, and capitalized words.
+L6N398    python  rand=0.8 dom=0.8 tok=0.2  shuf=0.8  Newlines followed by indentation in Python code, especially function definitions and doctest examples.
+  [budget] account LLM cost so far: 809.9 cents
+L6N909    python  rand=0.8 dom=0.8 tok=1.0  shuf=0.6  The token 'v' in Python variable names, especially 'vpv' and standalone 'v'.
+L6N181    python  rand=0.6 dom=0.8 tok=0.6  shuf=0.0  Tokens completing descriptive phrases, especially in Python comments and docstrings.
+L5N88     random  rand=1.0 dom=0.8 tok=0.8* shuf=0.0  Subword fragments within compound words and underscores introducing Python identifiers.
+  [budget] account LLM cost so far: 821.3 cents
+L5N38     random  rand=0.6 dom=0.6 tok=0.6  shuf=0.8  The “od” in Dodecanese and triple backticks delimiting Python code blocks.
+L5N222    random  rand=0.6 dom=0.8 tok=0.4  shuf=0.4  Python indexing and slicing brackets, software name fragments, and section heading separators.
+  [budget] account LLM cost so far: 830.9 cents
+L5N194    shared  rand=0.8 dom=0.6 tok=0.6  shuf=0.8  Function words introducing actions or possibilities, especially infinitive “to” in programming explanations.
+L5N1012   shared  rand=0.8 dom=0.8 tok=0.8* shuf=1.0  Sentence-initial temporal transitions, especially “Once,” introducing the next step or event.
+L5N650    shared  rand=1.0 dom=1.0 tok=1.0  shuf=0.2  Tokens within Python logging messages, warnings, and diagnostic output strings.
+  [budget] account LLM cost so far: 839.7 cents
+L5N635    prose   rand=0.8 dom=1.0 tok=0.0  shuf=0.6  Subword fragments in technical terms and names, especially “mes” in mesh_v and “rom” in chroma.
+L5N126    prose   rand=0.8 dom=0.8 tok=0.4  shuf=0.4  Predictable word fragments in familiar phrases and hyphenated underlines following section headings.
+  [budget] account LLM cost so far: 848.6 cents
+L5N995    prose   rand=1.0 dom=1.0 tok=0.8* shuf=0.4  The token “in” as a preposition or word prefix, and temporal prepositions “until” and “since”.
+L5N830    prose   rand=1.0 dom=1.0 tok=1.0* shuf=1.0  Words introducing examples or code snippets, especially “following” and “Here” in technical explanations.
+L5N977    prose   rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Connective words in technical explanations, especially “and” linking numerical bounds after “between”.
+L5N271    python  rand=0.6 dom=0.8 tok=0.4  shuf=0.6  Parameter names and formatting tokens in Python docstrings, code examples, and mathematical documentation.
+L5N451    python  rand=1.0 dom=1.0 tok=1.0  shuf=0.0  Newlines followed by indentation spaces in Python code, especially after block-opening colons.
+L5N195    python  rand=0.6 dom=0.6 tok=0.4  shuf=0.0  Closing parentheses in Python or mathematical expressions, and the prefix “ur” in URI-related identifiers.
+L5N867    python  rand=1.0 dom=1.0 tok=1.0  shuf=0.4  Initial subword tokens of method names, identifiers, and URL domains following punctuation.
+L5N538    python  rand=1.0 dom=1.0 tok=0.8* shuf=0.6  Python identifier fragments, especially “import” following “_real_” in import hook implementations.
+L4N524    random  rand=1.0 dom=0.8 tok=0.2  shuf=0.8  Python function definitions immediately following return values without intervening whitespace, and other word fragments.
+L4N942    random  rand=1.0 dom=1.0 tok=0.8* shuf=1.0  Initial subword fragments of longer words, especially recon, de, Sym, and enl.
+L4N61     random  rand=1.0 dom=0.6 tok=1.0* shuf=0.8  Common Python function and method names, especially verbs like get, find, and print.
+L4N787    shared  rand=1.0 dom=1.0 tok=1.0* shuf=0.2  Subword fragments beginning word stems, especially ver, comp, Exp, rep, and fl.
+L4N822    shared  rand=0.8 dom=0.8 tok=0.8  shuf=0.6  Subword tokens continuing split words, especially Python identifiers and technical terms.
+L4N655    shared  rand=1.0 dom=1.0 tok=1.0  shuf=1.0  The Python keyword 'for' introducing loops, especially at the start of indented lines.
+L4N980    prose   rand=0.8 dom=0.8 tok=0.8* shuf=0.6  Subword fragments, especially “At” in Margaret Atwood, “pref” in Python prefix variables, and standalone “at”.
+L4N625    prose   rand=0.8 dom=0.6 tok=0.4  shuf=1.0  The article “a” introducing objects in Python docstrings, comments, and technical explanations.
+L4N294    prose   rand=0.8 dom=1.0 tok=0.2  shuf=0.8  Words introducing alternatives, methods, or clarifying details in technical and explanatory prose.
+L4N48     prose   rand=1.0 dom=0.8 tok=0.6  shuf=0.6  Words introducing plurality, variety, or additional examples in explanatory and instructional text.
+L4N1016   prose   rand=0.4 dom=0.8 tok=0.6* shuf=0.6  Word fragments in multipart words, especially “vert” in geometric terms and “Aud” in audio headings.
+L4N935    python  rand=1.0 dom=1.0 tok=0.8  shuf=1.0  Short connecting tokens within prefixed words, hyphenated compounds, abbreviations, and common phrases.
+L4N4      python  rand=1.0 dom=1.0 tok=1.0* shuf=0.2  Descriptive terms and word endings related to disabilities, invertebrates, and biological characteristics.
+L4N709    python  rand=0.8 dom=0.8 tok=0.6  shuf=0.0  Subword tokens ending in “c,” especially “rec” and “c,” within longer words.
+L4N136    python  rand=0.4 dom=0.8 tok=0.0  shuf=0.8  The @ symbol introducing indented Python docstring annotations such as @param, @type, and @raise.
+L4N239    python  rand=1.0 dom=1.0 tok=1.0* shuf=0.8  Python’s indented except keyword introducing an exception handler after a try block.
+L3N603    random  rand=1.0 dom=1.0 tok=1.0* shuf=0.6  Initial subword fragments of longer words, especially those beginning with s or consonant clusters.
+L3N379    random  rand=1.0 dom=1.0 tok=1.0  shuf=0.4  Tokens completing hyphenated compound words, especially adjectives.
+L3N96     random  rand=0.2 dom=0.8 tok=0.2  shuf=0.4  The letter w after punctuation, especially in Wikipedia URLs and Python log.warning calls.
+L3N446    shared  rand=1.0 dom=1.0 tok=1.0* shuf=0.6  Words describing sensory modalities or media, especially “visually” and “audio,” in informational prose.
+L3N362    shared  rand=1.0 dom=1.0 tok=1.0  shuf=1.0  Closing single quotes and backticks around strings or identifiers in Python code and documentation.
+L3N227    shared  rand=1.0 dom=1.0 tok=1.0* shuf=0.4  Word-initial subword tokens, especially “mult” in longer words and “Ant” in proper names.
+L3N684    prose   rand=0.8 dom=0.6 tok=0.8  shuf=0.2  Operators connecting mathematical or code expressions, especially plus signs between polynomial terms.
+L3N831    prose   rand=0.8 dom=0.8 tok=1.0* shuf=0.8  Adjectives indicating personal preference or suitability, especially “your favorite” and “the right.”
+L3N340    prose   rand=1.0 dom=0.8 tok=1.0* shuf=0.8  Word fragments in Hanukkah-related terms, especially “uk” in Hanukkah and “elt” in gelt.
+L3N153    prose   rand=0.8 dom=1.0 tok=0.4* shuf=0.0  Adverbs and word-ending suffixes, especially those forming adverbs ending in -ly.
+L3N813    prose   rand=0.8 dom=0.4 tok=0.6  shuf=0.6  Tokens beginning variable names, function names, keywords, or LaTeX commands in technical text.
+L3N279    python  rand=1.0 dom=1.0 tok=0.2  shuf=0.8  Short consonant fragments within words or after punctuation, especially “g”, “d”, and “st”.
+L3N612    python  rand=1.0 dom=1.0 tok=1.0* shuf=0.6  The word “More” in navigation links like “Read More” and title-cased headings.
+L3N906    python  rand=0.8 dom=0.8 tok=0.8* shuf=0.8  Python docstring delimiters, code block boundaries, and initial fragments of multisyllabic words.
+L3N739    python  rand=0.8 dom=0.8 tok=0.8* shuf=0.4  Uppercase N embedded in technical identifiers, especially GaussianNB and matrix dimension notation.
+L3N437    python  rand=0.8 dom=0.8 tok=0.8  shuf=0.8  Newlines and indentation starting deeply nested Python code blocks after colons.
+L2N557    random  rand=0.8 dom=0.8 tok=0.4  shuf=0.4  Sentence-initial “Similarly,” Python methods beginning with “load,” and fragments of names or compound words.
+L2N852    random  rand=0.6 dom=0.8 tok=0.8  shuf=0.8  Words introducing hypothetical scenarios or illustrative examples, especially “Imagine” and “if”.
+L2N74     random  rand=0.8 dom=1.0 tok=1.0* shuf=0.6  Tokens completing hyphenated compounds or multi-token words, especially “real-world” and “real-life.”
+L2N829    shared  rand=1.0 dom=1.0 tok=0.6* shuf=0.4  Tokens ending in s, especially word fragments completing plural nouns or technical terms.
+L2N216    shared  rand=0.6 dom=1.0 tok=0.6* shuf=0.4  Words ending in s, especially plural nouns describing people, professional groups, or creative works.
+L2N529    shared  rand=1.0 dom=1.0 tok=1.0* shuf=0.6  Invisible separator tokens marking boundaries between text sections or Python function definitions.
+L2N91     prose   rand=0.6 dom=0.6 tok=0.6* shuf=0.6  Subword fragments in technical terminology and identifiers, especially polymer, refractive, characteristic, and URI.
+L2N92     prose   rand=0.8 dom=0.8 tok=0.4* shuf=0.4  The token 'object' in Python identifiers, especially after underscores, and type documentation.
+L2N131    prose   rand=1.0 dom=1.0 tok=0.8* shuf=0.8  The word “member” following “tray” or “lid,” and words describing collaborative activities.
+L2N279    prose   rand=0.8 dom=0.6 tok=0.6* shuf=0.8  Cultural diversity and inclusivity terms, Jewish holiday name endings, and the suffix in get_accuracy.
+L2N253    prose   rand=0.4 dom=0.4 tok=0.2  shuf=0.8  Word-internal consonant fragments, especially the final “t” in LaTeX “Ryt” subscripts.
+L2N696    python  rand=1.0 dom=1.0 tok=1.0* shuf=0.8  Words emphasizing uniqueness, distinctiveness, specificity, or differences between things.
+L2N688    python  rand=0.8 dom=0.8 tok=1.0  shuf=0.2  Emphatic or descriptive words highlighting exceptional qualities, achievements, and emotionally significant experiences.
+L2N408    python  rand=0.8 dom=0.6 tok=0.8  shuf=0.6  Verbs like build, get, and be in infinitive or gerund constructions, plus Python assignments.
+L2N109    python  rand=0.8 dom=0.8 tok=1.0  shuf=0.6  The token “load” in Python method names and configuration options, especially for plugins and files.
+L2N903    python  rand=1.0 dom=0.6 tok=0.6* shuf=0.8  Initial tokens of Python identifiers, especially double-underscore special attributes and names split into subtokens.
+L1N49     random  rand=1.0 dom=1.0 tok=1.0* shuf=1.0  Verbs expressing appreciation, recognition, illustration, or capture of ideas, images, and experiences.
+L1N674    random  rand=0.2 dom=0.8 tok=0.8* shuf=0.2  The word “visited” in Python documentation describing object traversal and tracking.
+L1N411    random  rand=1.0 dom=1.0 tok=1.0* shuf=0.6  Special syntax characters in code and mathematics, especially plus signs, angle brackets, and LaTeX backslashes.
+L1N973    shared  rand=1.0 dom=1.0 tok=1.0* shuf=1.0  Double newlines followed by indentation separating statements within Python functions.
+L1N55     shared  rand=1.0 dom=1.0 tok=1.0* shuf=1.0  Words expressing certainty, expectation, or obligation, especially “sure” and “should,” including in code.
+L1N94     shared  rand=1.0 dom=1.0 tok=1.0* shuf=0.4  The word “return” in Python return statements and docstrings describing function outputs.
+L1N368    prose   rand=0.6 dom=0.6 tok=0.6* shuf=0.4  The word “More,” especially in “Read More” links following tutorial descriptions.
+L1N244    prose   rand=1.0 dom=1.0 tok=1.0* shuf=0.4  The token “lot” in “a lot of” and word-initial fragments like “hem”.
+L1N109    prose   rand=0.8 dom=0.8 tok=0.8* shuf=0.4  Verbs expressing enablement or differentiation, and fragments of technical terms.
+L1N168    prose   rand=1.0 dom=1.0 tok=1.0* shuf=0.8  Short word fragments like “ther” in thermoforming, “uk” in Hanukkah, and Python’s “os”.
+L1N895    prose   rand=1.0 dom=1.0 tok=0.2  shuf=0.2  Word fragments beginning multi-token words, identifiers, and acronyms, plus the preposition “at”.
+L1N243    python  rand=0.8 dom=0.8 tok=1.0* shuf=0.2  Python identifiers related to file paths, especially `path` in `os.path` function calls.
+L1N995    python  rand=1.0 dom=1.0 tok=1.0* shuf=1.0  Mathematical operations and variable names in formulas and machine learning code, especially mean and sum.
+L1N719    python  rand=1.0 dom=1.0 tok=1.0* shuf=0.2  Newlines followed by four-space indentation in Python code, especially function bodies and docstrings.
+L1N597    python  rand=0.8 dom=1.0 tok=0.8* shuf=0.6  Short abbreviated Python identifiers, especially variable and module names like df, sys, and obj.
+L1N740    python  rand=1.0 dom=1.0 tok=1.0* shuf=1.0  Newlines followed by deep indentation, typically 16 spaces, in nested Python code and comments.
+L0N158    random  rand=1.0 dom=1.0 tok=1.0* shuf=0.0  Single uppercase letter tokens, especially H, within identifiers, names, codes, and mathematical notation.
+L0N983    random  rand=1.0 dom=1.0 tok=1.0* shuf=0.4  Plural nouns describing dynamics, complexities, and issues in social, political, or military contexts.
+L0N337    random  rand=1.0 dom=1.0 tok=1.0* shuf=0.2  Abstract nouns in technical phrases, especially prediction accuracy and illustrative purposes.
+L0N453    shared  rand=1.0 dom=1.0 tok=1.0* shuf=0.6  The word “multiple” before plural nouns, and related modifiers like “future” and “extra”.
+L0N54     shared  rand=0.6 dom=1.0 tok=0.8* shuf=0.4  The token “fields,” especially in Python __fields__, and “THE” following “OF” in uppercase headings.
+L0N282    shared  rand=1.0 dom=1.0 tok=1.0* shuf=1.0  Commas separating introductory phrases, transitional words, or clauses from the rest of a sentence.
+L0N507    prose   rand=0.6 dom=0.6 tok=0.6* shuf=0.6  The token “import” in Python contexts and “vent” in patent descriptions.
+L0N220    prose   rand=1.0 dom=1.0 tok=1.0* shuf=0.8  The conjunction “or” linking related alternatives, and specific technical phrases like “heated food”.
+L0N755    prose   rand=0.8 dom=1.0 tok=1.0* shuf=0.6  Object and possessive pronouns, and sentence-initial temporal conjunctions like “When” and “After”.
+L0N924    prose   rand=1.0 dom=0.8 tok=1.0  shuf=1.0  Academic disciplines and conceptual perspectives, especially psychology, in interdisciplinary discussions.
+L0N3      prose   rand=1.0 dom=0.8 tok=0.6* shuf=0.6  Words describing qualifications, practical skills, activities, and career opportunities in educational or professional contexts.
+L0N846    python  rand=1.0 dom=1.0 tok=1.0* shuf=0.6  Words like “type” and “list” introducing classifications or collections, often followed by “of”.
+L0N674    python  rand=1.0 dom=1.0 tok=1.0* shuf=0.4  The suffix “ator” in words like “animator” and “estimator,” especially in technical contexts.
+L0N511    python  rand=1.0 dom=0.8 tok=0.8* shuf=0.4  Indented Python return or continue statements, and words like function or values following backticked identifiers.
+L0N96     python  rand=1.0 dom=1.0 tok=1.0* shuf=1.0  Space-prefixed multiplication and assignment operators in mathematical expressions and Python code.
+L0N130    python  rand=0.6 dom=0.6 tok=0.6* shuf=0.6  The token 'module' in Python identifiers, especially import functions and class module attributes.
+reverse worker done (final json is written by a forward pass)

@@ -1,0 +1,25 @@
+{
+ "key": "explain_L2N557",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Sentence-initial \u201cSimilarly,\u201d Python methods beginning with \u201cload,\u201d and fragments of names or compound words.\"}",
+ "parsed": {
+  "explanation": "Sentence-initial \u201cSimilarly,\u201d Python methods beginning with \u201cload,\u201d and fragments of names or compound words."
+ },
+ "usage": {
+  "input_tokens": 508,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 102,
+  "output_tokens_details": {
+   "reasoning_tokens": 70
+  },
+  "total_tokens": 610
+ }
+}

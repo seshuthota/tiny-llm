@@ -26,3 +26,7 @@ results/neuron_atlas.json
 # Secrets
 *token*.txt
 *.key
+
+# data-prep progress logs
+data/prep_*.log
+runs/_views/

@@ -1,5 +1,5 @@
 {
- "judge": "Maritime agent (codex template; self-reported model GPT-5)",
+ "judge": "gpt-6.3-astra (Maritime LLM gateway, direct stateless calls; model id checked on every reply)",
  "n_stories": 500,
  "models": {
   "baseline-9m-s42@4M": {

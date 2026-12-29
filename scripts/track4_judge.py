@@ -17,6 +17,7 @@ import json
 import re
 import subprocess
 import time
+import uuid
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -56,14 +57,16 @@ SNIPPETS:
 AGENT_ID = "184d8376-486f-44a8-8f2c-3c8102fdbd59"  # Maritime agent `tinylm-judge`; only used as a host for the key
 MODEL = "gpt-6.3-astra"
 USAGE: list[dict] = []
+RESP_MODEL: dict = {}
 
 
 def chat(agent: str, msg: str, retries: int = 3) -> str:
     """One stateless request to Maritime's OpenAI-compatible LLM gateway (/responses), sent from inside the agent VM
     so the gateway key never leaves it. `agent` is the agent id. Returns the output text; records token usage."""
     req = base64.b64encode(json.dumps({"model": MODEL, "input": msg}).encode()).decode()
-    cmd = (f'sh -c "echo {req} | base64 -d > /tmp/req.json && curl -s --max-time 500 $OPENAI_BASE_URL/responses '
-           f'-H \\"Authorization: Bearer $OPENAI_API_KEY\\" -H \\"Content-Type: application/json\\" -d @/tmp/req.json"')
+    rf = f"/tmp/req_{uuid.uuid4().hex[:12]}.json"  # unique, so parallel runs on one VM don't collide
+    cmd = (f'sh -c "echo {req} | base64 -d > {rf} && curl -s --max-time 500 $OPENAI_BASE_URL/responses '
+           f'-H \\"Authorization: Bearer $OPENAI_API_KEY\\" -H \\"Content-Type: application/json\\" -d @{rf}; rm -f {rf}"')
     last = ""
     for a in range(retries):
         p = subprocess.run(["maritime", "exec", agent, "--body-json", json.dumps({"command": cmd})],
@@ -71,10 +74,11 @@ def chat(agent: str, msg: str, retries: int = 3) -> str:
         out = "\n".join(l for l in p.stdout.splitlines() if not l.startswith("warning"))
         try:
             resp = json.loads(json.loads(out)["results"]["stdout"])
-            assert resp.get("model") == MODEL and resp.get("status") == "completed", (resp.get("model"), resp.get("error"))
+            assert (resp.get("model") or "").startswith(MODEL) and resp.get("status") == "completed", (resp.get("model"), resp.get("error"))
             text = "".join(c.get("text", "") for o in resp.get("output", []) for c in (o.get("content") or [])
                            if c.get("type") == "output_text")
             USAGE.append(resp.get("usage") or {})
+            RESP_MODEL["last"] = resp.get("model")
             return text.strip()
         except Exception as e:  # noqa: BLE001
             last = f"{e} | {out[-300:]} {p.stderr[-200:]}"
@@ -119,7 +123,7 @@ def cached_call(agent: str, key: str, msg: str, validate, budget: float, state: 
         try:
             parsed = parse_json(reply)
             validate(parsed)
-            path.write_text(json.dumps({"key": key, "model": MODEL, "reply": reply, "parsed": parsed,
+            path.write_text(json.dumps({"key": key, "model": MODEL, "response_model": RESP_MODEL.get("last"), "reply": reply, "parsed": parsed,
                                         "usage": USAGE[-1] if USAGE else None}, indent=1))
             return parsed
         except (ValueError, AssertionError, KeyError, TypeError) as e:
@@ -184,21 +188,28 @@ def label_neurons(agent, budget, state, limit=None):
 
 
 def main():
+    global MODEL, RAW
     ap = argparse.ArgumentParser()
     ap.add_argument("--agent", default=AGENT_ID)
     ap.add_argument("--only", choices=["stories", "neurons", "extra"], default=None)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--budget-cents", type=float, default=2500)
+    ap.add_argument("--model", default=MODEL, help="gateway model id (checked on every response)")
+    ap.add_argument("--tag", default=None, help="second-judge tag: caches in raw_{tag}/, writes *_{tag}.json")
     args = ap.parse_args()
+    MODEL = args.model
+    sfx = f"_{args.tag}" if args.tag else ""
+    if args.tag:
+        RAW = OUT / f"raw_{args.tag}"
     RAW.mkdir(parents=True, exist_ok=True)
     state = {"calls": 0, "cost": None}
     if args.only in (None, "stories"):
-        grade_stories(args.agent, args.budget_cents, state, limit=args.limit)
+        grade_stories(args.agent, args.budget_cents, state, limit=args.limit, dst=f"story_grades{sfx}.json")
     if args.only in (None, "neurons"):
         label_neurons(args.agent, args.budget_cents, state, limit=args.limit)
     if args.only in (None, "extra") and (OUT / "extra_blinded.jsonl").exists():
         grade_stories(args.agent, args.budget_cents, state, limit=args.limit,
-                      src="extra_blinded.jsonl", prefix="extra", dst="extra_grades.json")
+                      src="extra_blinded.jsonl", prefix="extra", dst=f"extra_grades{sfx}.json")
     print(f"new calls this run: {state['calls']}; account LLM cost now {llm_cost_cents():.1f} cents", flush=True)
 
 

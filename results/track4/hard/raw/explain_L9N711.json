@@ -1,0 +1,25 @@
+{
+ "key": "explain_L9N711",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Sentence-ending periods in educational prose discussing interpersonal communication or military operations.\"}",
+ "parsed": {
+  "explanation": "Sentence-ending periods in educational prose discussing interpersonal communication or military operations."
+ },
+ "usage": {
+  "input_tokens": 534,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 22,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 556
+ }
+}

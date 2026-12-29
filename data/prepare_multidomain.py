@@ -42,7 +42,11 @@ def _iter_parquet_repo(
     if file_indices is not None:
         files = [files[i] for i in file_indices if i < len(files)]
 
+    n_pass = 0
     while True:
+        n_pass += 1
+        if n_pass > 1:
+            print(f"[repeat] {repo_id}/{prefix}: starting pass {n_pass} over the same files", flush=True)
         for fname in files:
             local_path = hf_hub_download(repo_id, filename=fname, repo_type="dataset")
             pf = pq.ParquetFile(local_path)
@@ -165,12 +169,25 @@ def main() -> None:
     parser.add_argument("--tokens-per-shard", type=int, default=75_000_000)
     parser.add_argument("--val-tokens-per-domain", type=int, default=500_000)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--python-frac", type=float, default=0.20,
+                        help="fraction of documents drawn from Python; prose keeps the 45:35 cosmopedia:fineweb ratio")
+    parser.add_argument("--tokenizer", default=None, help="reuse this tokenizer.json (copied into artifacts-dir)")
+    parser.add_argument("--val-from", default=None, help="copy val_*.bin from this directory instead of rebuilding")
     args = parser.parse_args()
 
     out_dir = Path(args.artifacts_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tok_path = out_dir / "tokenizer.json"
 
+    if args.tokenizer and not tok_path.exists():
+        import shutil
+        shutil.copy(args.tokenizer, tok_path)
+    if args.val_from:
+        import shutil
+        for name in ("cosmopedia", "fineweb", "python"):
+            src = Path(args.val_from) / f"val_{name}.bin"
+            if not (out_dir / src.name).exists():
+                shutil.copy(src, out_dir / src.name)
     if tok_path.exists():
         tok = Tokenizer.from_file(str(tok_path))
         print(f"Loaded existing tokenizer from {tok_path}", flush=True)
@@ -192,13 +209,15 @@ def main() -> None:
         "python": _stream_domain("python", val_mode=False),
     }
     rng = random.Random(args.seed)
+    prose = 1.0 - args.python_frac
+    c_cut, f_cut = prose * 0.45 / 0.80, prose  # cosmopedia : fineweb = 45 : 35 within the prose share
 
     def mixed_stream() -> Iterator[str]:
         while True:
             r = rng.random()
-            if r < 0.45:
+            if r < c_cut:
                 yield next(streams["cosmopedia"])
-            elif r < 0.80:
+            elif r < f_cut:
                 yield next(streams["fineweb"])
             else:
                 yield next(streams["python"])
@@ -219,7 +238,8 @@ def main() -> None:
     meta = {
         "vocab_size": args.vocab_size,
         "eos_token_id": 0,
-        "domains": {"cosmopedia_v2": 0.45, "fineweb_edu": 0.35, "python_csn": 0.20},
+        "domains": {"cosmopedia_v2": round(c_cut, 4), "fineweb_edu": round(f_cut - c_cut, 4),
+                    "python_csn": round(args.python_frac, 4)},
         "num_shards": args.num_shards,
         "tokens_per_shard": args.tokens_per_shard,
         "total_train_tokens": args.num_shards * args.tokens_per_shard,

@@ -1,0 +1,31 @@
+{
+ "key": "detect_same_token_L4N524",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"strong\":[1,2,4,6,10]}",
+ "parsed": {
+  "strong": [
+   1,
+   2,
+   4,
+   6,
+   10
+  ]
+ },
+ "usage": {
+  "input_tokens": 321,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 89,
+  "output_tokens_details": {
+   "reasoning_tokens": 70
+  },
+  "total_tokens": 410
+ }
+}

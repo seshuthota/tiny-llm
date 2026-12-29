@@ -1,0 +1,25 @@
+{
+ "key": "explain_L6N72",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Tokens introducing topics or examples in educational prose, especially heading colons and possessive endings.\"}",
+ "parsed": {
+  "explanation": "Tokens introducing topics or examples in educational prose, especially heading colons and possessive endings."
+ },
+ "usage": {
+  "input_tokens": 513,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 27,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 540
+ }
+}

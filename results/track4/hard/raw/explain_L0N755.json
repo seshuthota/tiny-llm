@@ -1,0 +1,25 @@
+{
+ "key": "explain_L0N755",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Object and possessive pronouns, and sentence-initial temporal conjunctions like \u201cWhen\u201d and \u201cAfter\u201d.\"}",
+ "parsed": {
+  "explanation": "Object and possessive pronouns, and sentence-initial temporal conjunctions like \u201cWhen\u201d and \u201cAfter\u201d."
+ },
+ "usage": {
+  "input_tokens": 532,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 61,
+  "output_tokens_details": {
+   "reasoning_tokens": 27
+  },
+  "total_tokens": 593
+ }
+}

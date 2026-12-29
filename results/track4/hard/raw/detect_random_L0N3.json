@@ -1,0 +1,31 @@
+{
+ "key": "detect_random_L0N3",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"strong\":[3,4,5,6,10]}",
+ "parsed": {
+  "strong": [
+   3,
+   4,
+   5,
+   6,
+   10
+  ]
+ },
+ "usage": {
+  "input_tokens": 328,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 17,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 345
+ }
+}

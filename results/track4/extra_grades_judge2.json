@@ -1,0 +1,602 @@
+{
+ "X54928": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X96060": {
+  "grammar": 1,
+  "coherence": 1,
+  "consistency": 1,
+  "creativity": 1
+ },
+ "X64323": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X31638": {
+  "grammar": 3,
+  "coherence": 3,
+  "consistency": 3,
+  "creativity": 2
+ },
+ "X90872": {
+  "grammar": 3,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X64083": {
+  "grammar": 1,
+  "coherence": 1,
+  "consistency": 1,
+  "creativity": 1
+ },
+ "X19119": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X93822": {
+  "grammar": 4,
+  "coherence": 3,
+  "consistency": 3,
+  "creativity": 3
+ },
+ "X41250": {
+  "grammar": 3,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X81538": {
+  "grammar": 1,
+  "coherence": 1,
+  "consistency": 1,
+  "creativity": 1
+ },
+ "X48699": {
+  "grammar": 5,
+  "coherence": 2,
+  "consistency": 3,
+  "creativity": 1
+ },
+ "X65719": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X63689": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 3,
+  "creativity": 2
+ },
+ "X49171": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X83018": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X89927": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X82081": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X16752": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 2
+ },
+ "X47336": {
+  "grammar": 4,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X24214": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X13317": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 2
+ },
+ "X92737": {
+  "grammar": 4,
+  "coherence": 3,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X28246": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X53581": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 2
+ },
+ "X83315": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 3,
+  "creativity": 2
+ },
+ "X66420": {
+  "grammar": 2,
+  "coherence": 1,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X42552": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X31669": {
+  "grammar": 2,
+  "coherence": 1,
+  "consistency": 2,
+  "creativity": 1
+ },
+ "X96588": {
+  "grammar": 4,
+  "coherence": 3,
+  "consistency": 4,
+  "creativity": 2
+ },
+ "X20299": {
+  "grammar": 3,
+  "coherence": 1,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X54286": {
+  "grammar": 1,
+  "coherence": 1,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X83665": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X81016": {
+  "grammar": 1,
+  "coherence": 1,
+  "consistency": 1,
+  "creativity": 2
+ },
+ "X24894": {
+  "grammar": 4,
+  "coherence": 3,
+  "consistency": 2,
+  "creativity": 4
+ },
+ "X40812": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X83511": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 2
+ },
+ "X71699": {
+  "grammar": 4,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X68929": {
+  "grammar": 4,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 2
+ },
+ "X45667": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 3
+ },
+ "X10516": {
+  "grammar": 5,
+  "coherence": 3,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X54324": {
+  "grammar": 3,
+  "coherence": 2,
+  "consistency": 4,
+  "creativity": 2
+ },
+ "X59437": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X13099": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X28594": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X62658": {
+  "grammar": 3,
+  "coherence": 2,
+  "consistency": 1,
+  "creativity": 2
+ },
+ "X36685": {
+  "grammar": 4,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X99276": {
+  "grammar": 3,
+  "coherence": 3,
+  "consistency": 4,
+  "creativity": 1
+ },
+ "X13955": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X32697": {
+  "grammar": 4,
+  "coherence": 3,
+  "consistency": 4,
+  "creativity": 2
+ },
+ "X95801": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 1,
+  "creativity": 1
+ },
+ "X68893": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X65384": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X20721": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X65046": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X46341": {
+  "grammar": 3,
+  "coherence": 2,
+  "consistency": 3,
+  "creativity": 2
+ },
+ "X72937": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 3
+ },
+ "X88294": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X80665": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X82859": {
+  "grammar": 2,
+  "coherence": 1,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X33284": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 2
+ },
+ "X78960": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 2
+ },
+ "X79787": {
+  "grammar": 4,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X49032": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X44789": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 2
+ },
+ "X21323": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X39687": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X18153": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 1
+ },
+ "X75248": {
+  "grammar": 4,
+  "coherence": 3,
+  "consistency": 4,
+  "creativity": 2
+ },
+ "X59459": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X12339": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 2
+ },
+ "X98259": {
+  "grammar": 3,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 1
+ },
+ "X69878": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X89308": {
+  "grammar": 3,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X63983": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 4,
+  "creativity": 3
+ },
+ "X48224": {
+  "grammar": 4,
+  "coherence": 3,
+  "consistency": 4,
+  "creativity": 3
+ },
+ "X99291": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X51897": {
+  "grammar": 3,
+  "coherence": 2,
+  "consistency": 4,
+  "creativity": 2
+ },
+ "X63393": {
+  "grammar": 4,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X55793": {
+  "grammar": 4,
+  "coherence": 3,
+  "consistency": 2,
+  "creativity": 3
+ },
+ "X49606": {
+  "grammar": 4,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X45872": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X54731": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X31030": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X60796": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X15608": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X64992": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X97543": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X72620": {
+  "grammar": 4,
+  "coherence": 3,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X82581": {
+  "grammar": 3,
+  "coherence": 1,
+  "consistency": 1,
+  "creativity": 2
+ },
+ "X43486": {
+  "grammar": 4,
+  "coherence": 4,
+  "consistency": 4,
+  "creativity": 2
+ },
+ "X80621": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 1
+ },
+ "X46447": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ },
+ "X21676": {
+  "grammar": 3,
+  "coherence": 2,
+  "consistency": 3,
+  "creativity": 2
+ },
+ "X60334": {
+  "grammar": 5,
+  "coherence": 3,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X38476": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 4,
+  "creativity": 2
+ },
+ "X44588": {
+  "grammar": 4,
+  "coherence": 4,
+  "consistency": 4,
+  "creativity": 3
+ },
+ "X29171": {
+  "grammar": 2,
+  "coherence": 2,
+  "consistency": 2,
+  "creativity": 2
+ },
+ "X75859": {
+  "grammar": 5,
+  "coherence": 4,
+  "consistency": 5,
+  "creativity": 4
+ },
+ "X58634": {
+  "grammar": 4,
+  "coherence": 2,
+  "consistency": 3,
+  "creativity": 3
+ },
+ "X24468": {
+  "grammar": 5,
+  "coherence": 5,
+  "consistency": 5,
+  "creativity": 3
+ }
+}

@@ -1,0 +1,17 @@
+   0.0M | loss all 9.261 rare 9.262 seen 9.247 name-later 9.290 | probe best 0.580 | cka 0.000
+   0.5M | loss all 7.752 rare 9.246 seen 7.332 name-later 8.637 | probe best 0.512 | cka 0.574
+   1.0M | loss all 5.884 rare 9.578 seen 5.200 name-later 7.607 | probe best 0.527 | cka 0.738
+   2.0M | loss all 4.321 rare 9.673 seen 3.559 name-later 7.429 | probe best 0.530 | cka 0.780
+   4.0M | loss all 3.709 rare 8.943 seen 3.040 name-later 5.964 | probe best 0.554 | cka 0.826
+   6.0M | loss all 3.323 rare 8.224 seen 2.702 name-later 5.450 | probe best 0.575 | cka 0.902
+   8.0M | loss all 3.103 rare 7.649 seen 2.478 name-later 4.587 | probe best 0.592 | cka 0.941
+  12.0M | loss all 2.803 rare 6.932 seen 2.204 name-later 3.721 | probe best 0.660 | cka 0.970
+  16.0M | loss all 2.600 rare 6.237 seen 1.978 name-later 3.075 | probe best 0.667 | cka 0.986
+  25.0M | loss all 2.345 rare 5.435 seen 1.717 name-later 2.446 | probe best 0.680 | cka 0.983
+  35.0M | loss all 2.233 rare 5.039 seen 1.609 name-later 2.105 | probe best 0.688 | cka 0.987
+  50.0M | loss all 2.110 rare 4.649 seen 1.487 name-later 1.778 | probe best 0.671 | cka 0.991
+  65.0M | loss all 2.002 rare 4.422 seen 1.384 name-later 1.697 | probe best 0.665 | cka 0.993
+  80.0M | loss all 1.948 rare 4.279 seen 1.339 name-later 1.571 | probe best 0.667 | cka 0.997
+  90.0M | loss all 1.922 rare 4.208 seen 1.319 name-later 1.569 | probe best 0.676 | cka 0.999
+ 100.0M | loss all 1.906 rare 4.174 seen 1.307 name-later 1.586 | probe best 0.667 | cka 0.999
+wrote /home/curious/Documents/hermes-projects/maritime-tiny-llm/results/followups/tinystories_hidden_progress.json and /home/curious/Documents/hermes-projects/maritime-tiny-llm/results/figures/tinystories_hidden_progress.png

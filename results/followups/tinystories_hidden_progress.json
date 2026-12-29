@@ -1,0 +1,474 @@
+{
+ "model": "baseline-9m-s42",
+ "n_stories": 12000,
+ "token_counts": {
+  "all": 2223559,
+  "freq_top100": 1377349,
+  "freq_100_1000": 630961,
+  "freq_rare": 215249,
+  "pos_1_31": 372000,
+  "pos_32_127": 1139806,
+  "pos_128_255": 711753,
+  "first_occurrence": 1116209,
+  "seen_in_story": 1107350,
+  "name_first_mention": 11501,
+  "name_later_mention": 28054
+ },
+ "probe": {
+  "n_train": 1261,
+  "n_test": 541,
+  "n_names": 16,
+  "names": [
+   " Lily",
+   " Timmy",
+   " Ben",
+   " Tom",
+   " Tim",
+   " Jack",
+   " Max",
+   " Sam",
+   " Lucy",
+   " Mia",
+   " John",
+   " Sarah",
+   " Bob",
+   " Jane",
+   " Anna",
+   " Benny"
+  ],
+  "majority_baseline": 0.4048
+ },
+ "rows": [
+  {
+   "tokens": 0,
+   "loss": {
+    "all": 9.2606,
+    "freq_top100": 9.2554,
+    "freq_100_1000": 9.2712,
+    "freq_rare": 9.2624,
+    "pos_1_31": 9.2937,
+    "pos_32_127": 9.2567,
+    "pos_128_255": 9.2496,
+    "first_occurrence": 9.274,
+    "seen_in_story": 9.247,
+    "name_first_mention": 9.2974,
+    "name_later_mention": 9.2901
+   },
+   "entity_probe_acc": {
+    "0": 0.366,
+    "1": 0.4399,
+    "2": 0.5065,
+    "3": 0.5323,
+    "4": 0.5379,
+    "5": 0.5693,
+    "6": 0.5749,
+    "7": 0.5804
+   }
+  },
+  {
+   "tokens": 507904,
+   "loss": {
+    "all": 7.7517,
+    "freq_top100": 7.1381,
+    "freq_100_1000": 8.5816,
+    "freq_rare": 9.2459,
+    "pos_1_31": 7.3201,
+    "pos_32_127": 7.8222,
+    "pos_128_255": 7.8644,
+    "first_occurrence": 8.1683,
+    "seen_in_story": 7.3318,
+    "name_first_mention": 8.6257,
+    "name_later_mention": 8.6369
+   },
+   "entity_probe_acc": {
+    "0": 0.3808,
+    "1": 0.4362,
+    "2": 0.4787,
+    "3": 0.4991,
+    "4": 0.5083,
+    "5": 0.5083,
+    "6": 0.512,
+    "7": 0.5065
+   },
+   "cka_vs_previous": 0.5744
+  },
+  {
+   "tokens": 1015808,
+   "loss": {
+    "all": 5.8838,
+    "freq_top100": 4.6369,
+    "freq_100_1000": 7.3453,
+    "freq_rare": 9.5778,
+    "pos_1_31": 5.2051,
+    "pos_32_127": 5.9792,
+    "pos_128_255": 6.0857,
+    "first_occurrence": 6.5618,
+    "seen_in_story": 5.2003,
+    "name_first_mention": 7.4661,
+    "name_later_mention": 7.6069
+   },
+   "entity_probe_acc": {
+    "0": 0.3919,
+    "1": 0.4473,
+    "2": 0.4695,
+    "3": 0.4972,
+    "4": 0.5194,
+    "5": 0.5176,
+    "6": 0.525,
+    "7": 0.5268
+   },
+   "cka_vs_previous": 0.7379
+  },
+  {
+   "tokens": 2015232,
+   "loss": {
+    "all": 4.3207,
+    "freq_top100": 2.6294,
+    "freq_100_1000": 6.1869,
+    "freq_rare": 9.6728,
+    "pos_1_31": 3.2351,
+    "pos_32_127": 4.4652,
+    "pos_128_255": 4.6567,
+    "first_occurrence": 5.0762,
+    "seen_in_story": 3.5592,
+    "name_first_mention": 6.1788,
+    "name_later_mention": 7.4293
+   },
+   "entity_probe_acc": {
+    "0": 0.4251,
+    "1": 0.4991,
+    "2": 0.5194,
+    "3": 0.5305,
+    "4": 0.5213,
+    "5": 0.5139,
+    "6": 0.5194,
+    "7": 0.5287
+   },
+   "cka_vs_previous": 0.7798
+  },
+  {
+   "tokens": 4014080,
+   "loss": {
+    "all": 3.7088,
+    "freq_top100": 2.1724,
+    "freq_100_1000": 5.2771,
+    "freq_rare": 8.9431,
+    "pos_1_31": 2.63,
+    "pos_32_127": 3.8648,
+    "pos_128_255": 4.023,
+    "first_occurrence": 4.372,
+    "seen_in_story": 3.0404,
+    "name_first_mention": 5.1162,
+    "name_later_mention": 5.9637
+   },
+   "entity_probe_acc": {
+    "0": 0.4843,
+    "1": 0.4972,
+    "2": 0.5342,
+    "3": 0.536,
+    "4": 0.5434,
+    "5": 0.5545,
+    "6": 0.5397,
+    "7": 0.549
+   },
+   "cka_vs_previous": 0.8262
+  },
+  {
+   "tokens": 6012928,
+   "loss": {
+    "all": 3.3228,
+    "freq_top100": 1.9244,
+    "freq_100_1000": 4.7036,
+    "freq_rare": 8.2238,
+    "pos_1_31": 2.3397,
+    "pos_32_127": 3.4674,
+    "pos_128_255": 3.6052,
+    "first_occurrence": 3.9389,
+    "seen_in_story": 2.7018,
+    "name_first_mention": 4.6474,
+    "name_later_mention": 5.4505
+   },
+   "entity_probe_acc": {
+    "0": 0.5379,
+    "1": 0.5194,
+    "2": 0.5564,
+    "3": 0.5601,
+    "4": 0.5564,
+    "5": 0.5749,
+    "6": 0.5656,
+    "7": 0.573
+   },
+   "cka_vs_previous": 0.9024
+  },
+  {
+   "tokens": 8011776,
+   "loss": {
+    "all": 3.1029,
+    "freq_top100": 1.821,
+    "freq_100_1000": 4.3501,
+    "freq_rare": 7.6495,
+    "pos_1_31": 2.1927,
+    "pos_32_127": 3.2394,
+    "pos_128_255": 3.36,
+    "first_occurrence": 3.7225,
+    "seen_in_story": 2.4783,
+    "name_first_mention": 4.3067,
+    "name_later_mention": 4.5871
+   },
+   "entity_probe_acc": {
+    "0": 0.5139,
+    "1": 0.5397,
+    "2": 0.5619,
+    "3": 0.5527,
+    "4": 0.5564,
+    "5": 0.5638,
+    "6": 0.5767,
+    "7": 0.5915
+   },
+   "cka_vs_previous": 0.9411
+  },
+  {
+   "tokens": 12009472,
+   "loss": {
+    "all": 2.8028,
+    "freq_top100": 1.6841,
+    "freq_100_1000": 3.8362,
+    "freq_rare": 6.9316,
+    "pos_1_31": 2.0001,
+    "pos_32_127": 2.9149,
+    "pos_128_255": 3.0426,
+    "first_occurrence": 3.3967,
+    "seen_in_story": 2.2041,
+    "name_first_mention": 3.9975,
+    "name_later_mention": 3.7211
+   },
+   "entity_probe_acc": {
+    "0": 0.5194,
+    "1": 0.5194,
+    "2": 0.5712,
+    "3": 0.5527,
+    "4": 0.6118,
+    "5": 0.6118,
+    "6": 0.5823,
+    "7": 0.6599
+   },
+   "cka_vs_previous": 0.9695
+  },
+  {
+   "tokens": 16007168,
+   "loss": {
+    "all": 2.5999,
+    "freq_top100": 1.5924,
+    "freq_100_1000": 3.5586,
+    "freq_rare": 6.2367,
+    "pos_1_31": 1.8952,
+    "pos_32_127": 2.7012,
+    "pos_128_255": 2.8061,
+    "first_occurrence": 3.217,
+    "seen_in_story": 1.9779,
+    "name_first_mention": 3.7875,
+    "name_later_mention": 3.075
+   },
+   "entity_probe_acc": {
+    "0": 0.512,
+    "1": 0.4658,
+    "2": 0.5342,
+    "3": 0.525,
+    "4": 0.6063,
+    "5": 0.5675,
+    "6": 0.5693,
+    "7": 0.6673
+   },
+   "cka_vs_previous": 0.9859
+  },
+  {
+   "tokens": 25001984,
+   "loss": {
+    "all": 2.3453,
+    "freq_top100": 1.4523,
+    "freq_100_1000": 3.2407,
+    "freq_rare": 5.4346,
+    "pos_1_31": 1.7616,
+    "pos_32_127": 2.4254,
+    "pos_128_255": 2.522,
+    "first_occurrence": 2.9683,
+    "seen_in_story": 1.7172,
+    "name_first_mention": 3.5735,
+    "name_later_mention": 2.4456
+   },
+   "entity_probe_acc": {
+    "0": 0.4861,
+    "1": 0.4861,
+    "2": 0.5231,
+    "3": 0.4787,
+    "4": 0.5896,
+    "5": 0.5767,
+    "6": 0.5841,
+    "7": 0.6802
+   },
+   "cka_vs_previous": 0.9831
+  },
+  {
+   "tokens": 35012608,
+   "loss": {
+    "all": 2.2335,
+    "freq_top100": 1.402,
+    "freq_100_1000": 3.0914,
+    "freq_rare": 5.0391,
+    "pos_1_31": 1.6931,
+    "pos_32_127": 2.3147,
+    "pos_128_255": 2.3857,
+    "first_occurrence": 2.853,
+    "seen_in_story": 1.609,
+    "name_first_mention": 3.4447,
+    "name_later_mention": 2.1051
+   },
+   "entity_probe_acc": {
+    "0": 0.464,
+    "1": 0.4547,
+    "2": 0.5046,
+    "3": 0.5028,
+    "4": 0.5841,
+    "5": 0.597,
+    "6": 0.5804,
+    "7": 0.6876
+   },
+   "cka_vs_previous": 0.9872
+  },
+  {
+   "tokens": 50003968,
+   "loss": {
+    "all": 2.11,
+    "freq_top100": 1.336,
+    "freq_100_1000": 2.9332,
+    "freq_rare": 4.6495,
+    "pos_1_31": 1.6217,
+    "pos_32_127": 2.1869,
+    "pos_128_255": 2.242,
+    "first_occurrence": 2.7283,
+    "seen_in_story": 1.4867,
+    "name_first_mention": 3.2781,
+    "name_later_mention": 1.7775
+   },
+   "entity_probe_acc": {
+    "0": 0.4806,
+    "1": 0.464,
+    "2": 0.488,
+    "3": 0.488,
+    "4": 0.5638,
+    "5": 0.549,
+    "6": 0.5342,
+    "7": 0.671
+   },
+   "cka_vs_previous": 0.9912
+  },
+  {
+   "tokens": 65011712,
+   "loss": {
+    "all": 2.0016,
+    "freq_top100": 1.2624,
+    "freq_100_1000": 2.7898,
+    "freq_rare": 4.4216,
+    "pos_1_31": 1.5698,
+    "pos_32_127": 2.0698,
+    "pos_128_255": 2.1182,
+    "first_occurrence": 2.6142,
+    "seen_in_story": 1.3842,
+    "name_first_mention": 3.2181,
+    "name_later_mention": 1.6968
+   },
+   "entity_probe_acc": {
+    "0": 0.464,
+    "1": 0.4436,
+    "2": 0.4769,
+    "3": 0.4584,
+    "4": 0.5582,
+    "5": 0.536,
+    "6": 0.5379,
+    "7": 0.6654
+   },
+   "cka_vs_previous": 0.9929
+  },
+  {
+   "tokens": 80003072,
+   "loss": {
+    "all": 1.9481,
+    "freq_top100": 1.24,
+    "freq_100_1000": 2.6985,
+    "freq_rare": 4.2794,
+    "pos_1_31": 1.5346,
+    "pos_32_127": 2.0169,
+    "pos_128_255": 2.054,
+    "first_occurrence": 2.5523,
+    "seen_in_story": 1.3391,
+    "name_first_mention": 3.1457,
+    "name_later_mention": 1.5707
+   },
+   "entity_probe_acc": {
+    "0": 0.4603,
+    "1": 0.4325,
+    "2": 0.4787,
+    "3": 0.475,
+    "4": 0.5508,
+    "5": 0.5194,
+    "6": 0.5287,
+    "7": 0.6673
+   },
+   "cka_vs_previous": 0.9974
+  },
+  {
+   "tokens": 90013696,
+   "loss": {
+    "all": 1.922,
+    "freq_top100": 1.227,
+    "freq_100_1000": 2.6595,
+    "freq_rare": 4.208,
+    "pos_1_31": 1.5215,
+    "pos_32_127": 1.9922,
+    "pos_128_255": 2.019,
+    "first_occurrence": 2.5204,
+    "seen_in_story": 1.3189,
+    "name_first_mention": 3.1143,
+    "name_later_mention": 1.5691
+   },
+   "entity_probe_acc": {
+    "0": 0.4473,
+    "1": 0.427,
+    "2": 0.4713,
+    "3": 0.4473,
+    "4": 0.5564,
+    "5": 0.5471,
+    "6": 0.5342,
+    "7": 0.6765
+   },
+   "cka_vs_previous": 0.9986
+  },
+  {
+   "tokens": 100000000,
+   "loss": {
+    "all": 1.9062,
+    "freq_top100": 1.217,
+    "freq_100_1000": 2.6371,
+    "freq_rare": 4.1741,
+    "pos_1_31": 1.5126,
+    "pos_32_127": 1.9761,
+    "pos_128_255": 2.0002,
+    "first_occurrence": 2.5004,
+    "seen_in_story": 1.3074,
+    "name_first_mention": 3.129,
+    "name_later_mention": 1.5856
+   },
+   "entity_probe_acc": {
+    "0": 0.451,
+    "1": 0.4122,
+    "2": 0.4787,
+    "3": 0.4492,
+    "4": 0.5305,
+    "5": 0.512,
+    "6": 0.5157,
+    "7": 0.6673
+   },
+   "cka_vs_previous": 0.9989
+  }
+ ]
+}

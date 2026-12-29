@@ -1,0 +1,531 @@
+{
+ "method": "EXTENSION_PLAN Exp D.3 (local, $0): causal check of the best-explained Track 2 neurons.\n\nFor the 20 neurons with the highest same_token detection accuracy in D.2 (unfilled same_token sets first; ties\nbroken by same_domain accuracy), on the Track 2 final checkpoint:\n  * promoted tokens: direct logit attribution of the neuron's output direction, fc_out[:, j] scaled by the final\n    RMSNorm gain, through lm_head (approximate: ignores the norm's input-dependent scale). Top 5 tokens.\n  * active contexts: the neuron's 15 explain (split B) + 5 held-out top (split C) positions from\n    results/track4/hard/neuron_contexts_hard.json.\n  * intervention: mean-ablation of mlp_post.{l}[:, :, j] at every position (mean over natural text, all domains).\n  * metrics at each active position t (the prediction made at t):\n      d_promoted = drop in mean log-prob of the 5 promoted tokens (clean - ablated)\n      d_nll      = rise in NLL of the actual next token (ablated - clean)\n  * control: 20 random neurons of the same layer (excluding the 160 studied), each mean-ablated on the same\n    contexts, scored with the TARGET neuron's promoted tokens. p = fraction of controls with an effect >= the\n    target's. Bootstrap 95% CI over contexts.",
+ "summary": {
+  "n": 20,
+  "frac_p_le_0.05": 1.0,
+  "median_d_logp_promoted": 0.2523,
+  "median_control": 0.0003
+ },
+ "neurons": [
+  {
+   "id": "L3N362",
+   "kind": "shared",
+   "explanation": "Closing single quotes and backticks around strings or identifiers in Python code and documentation.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    7740,
+    1357,
+    8941,
+    10958,
+    9777
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.5784,
+   "d_logp_promoted_ci95": [
+    0.4224,
+    0.7457
+   ],
+   "control_d_logp_promoted_mean": -0.0008,
+   "control_d_logp_promoted_max": 0.0065,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.2013,
+   "control_d_nll_next_mean": 0.0003
+  },
+  {
+   "id": "L3N379",
+   "kind": "random",
+   "explanation": "Tokens completing hyphenated compound words, especially adjectives.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    2220,
+    1829,
+    3953,
+    13757,
+    1363
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.247,
+   "d_logp_promoted_ci95": [
+    0.211,
+    0.2869
+   ],
+   "control_d_logp_promoted_mean": 0.0,
+   "control_d_logp_promoted_max": 0.0029,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": -0.003,
+   "control_d_nll_next_mean": 0.0005
+  },
+  {
+   "id": "L4N655",
+   "kind": "shared",
+   "explanation": "The Python keyword 'for' introducing loops, especially at the start of indented lines.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    12794,
+    15943,
+    15587,
+    13474,
+    10602
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.1621,
+   "d_logp_promoted_ci95": [
+    0.1256,
+    0.2003
+   ],
+   "control_d_logp_promoted_mean": -0.0005,
+   "control_d_logp_promoted_max": 0.1403,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0327,
+   "control_d_nll_next_mean": -0.0002
+  },
+  {
+   "id": "L5N867",
+   "kind": "python",
+   "explanation": "Initial subword tokens of method names, identifiers, and URL domains following punctuation.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    6733,
+    6277,
+    10393,
+    4452,
+    13888
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.0599,
+   "d_logp_promoted_ci95": [
+    -0.0491,
+    0.1648
+   ],
+   "control_d_logp_promoted_mean": -0.001,
+   "control_d_logp_promoted_max": 0.0044,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0041,
+   "control_d_nll_next_mean": -0.0001
+  },
+  {
+   "id": "L5N451",
+   "kind": "python",
+   "explanation": "Newlines followed by indentation spaces in Python code, especially after block-opening colons.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    10661,
+    9303,
+    13819,
+    12093,
+    10744
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.2577,
+   "d_logp_promoted_ci95": [
+    0.2197,
+    0.2953
+   ],
+   "control_d_logp_promoted_mean": -0.0007,
+   "control_d_logp_promoted_max": 0.0076,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0467,
+   "control_d_nll_next_mean": -0.0006
+  },
+  {
+   "id": "L5N977",
+   "kind": "prose",
+   "explanation": "Connective words in technical explanations, especially \u201cand\u201d linking numerical bounds after \u201cbetween\u201d.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    12,
+    287,
+    337,
+    14,
+    13
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.0219,
+   "d_logp_promoted_ci95": [
+    -0.014,
+    0.0528
+   ],
+   "control_d_logp_promoted_mean": -0.003,
+   "control_d_logp_promoted_max": 0.0033,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0162,
+   "control_d_nll_next_mean": 0.0022
+  },
+  {
+   "id": "L5N650",
+   "kind": "shared",
+   "explanation": "Tokens within Python logging messages, warnings, and diagnostic output strings.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    65,
+    70,
+    68,
+    293,
+    272
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.3285,
+   "d_logp_promoted_ci95": [
+    0.2468,
+    0.4273
+   ],
+   "control_d_logp_promoted_mean": 0.0024,
+   "control_d_logp_promoted_max": 0.0204,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0212,
+   "control_d_nll_next_mean": 0.0004
+  },
+  {
+   "id": "L6N311",
+   "kind": "python",
+   "explanation": "Indefinite quantifiers like \u201csome\u201d and \u201cmany\u201d introducing groups at sentence or clause beginnings.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    9598,
+    12836,
+    2939,
+    4132,
+    15036
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.2442,
+   "d_logp_promoted_ci95": [
+    0.2137,
+    0.2781
+   ],
+   "control_d_logp_promoted_mean": 0.0004,
+   "control_d_logp_promoted_max": 0.0037,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0044,
+   "control_d_nll_next_mean": 0.0001
+  },
+  {
+   "id": "L6N648",
+   "kind": "prose",
+   "explanation": "Tokens completing predicates, especially English participles and Python identity comparisons with constants.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    432,
+    358,
+    363,
+    332,
+    12184
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.372,
+   "d_logp_promoted_ci95": [
+    0.3001,
+    0.4448
+   ],
+   "control_d_logp_promoted_mean": 0.001,
+   "control_d_logp_promoted_max": 0.0067,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0141,
+   "control_d_nll_next_mean": 0.0002
+  },
+  {
+   "id": "L6N387",
+   "kind": "shared",
+   "explanation": "Python comparison and logical operators in conditional expressions, especially equality and identity checks.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    496,
+    431,
+    4821,
+    11813,
+    592
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 1.0651,
+   "d_logp_promoted_ci95": [
+    0.8123,
+    1.363
+   ],
+   "control_d_logp_promoted_mean": 0.0006,
+   "control_d_logp_promoted_max": 0.014,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": -0.024,
+   "control_d_nll_next_mean": -0.0002
+  },
+  {
+   "id": "L6N1004",
+   "kind": "shared",
+   "explanation": "Commas separating arguments, parameters, or tuple elements in Python code.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    17,
+    13,
+    68,
+    388,
+    721
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.2752,
+   "d_logp_promoted_ci95": [
+    0.2249,
+    0.3222
+   ],
+   "control_d_logp_promoted_mean": 0.0016,
+   "control_d_logp_promoted_max": 0.0455,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0169,
+   "control_d_nll_next_mean": 0.004
+  },
+  {
+   "id": "L6N19",
+   "kind": "shared",
+   "explanation": "Newlines and indentation preceding Python statements, especially after blank lines or dedentation.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    819,
+    1308,
+    2,
+    12068,
+    580
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.2019,
+   "d_logp_promoted_ci95": [
+    0.1795,
+    0.2291
+   ],
+   "control_d_logp_promoted_mean": -0.0003,
+   "control_d_logp_promoted_max": 0.0035,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0282,
+   "control_d_nll_next_mean": 0.0001
+  },
+  {
+   "id": "L6N72",
+   "kind": "random",
+   "explanation": "Tokens introducing topics or examples in educational prose, especially heading colons and possessive endings.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    14569,
+    16350,
+    5859,
+    9301,
+    3081
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.2864,
+   "d_logp_promoted_ci95": [
+    0.2221,
+    0.3551
+   ],
+   "control_d_logp_promoted_mean": 0.0011,
+   "control_d_logp_promoted_max": 0.0138,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": -0.0088,
+   "control_d_nll_next_mean": 0.0007
+  },
+  {
+   "id": "L7N245",
+   "kind": "prose",
+   "explanation": "Words following \u201cthe\u201d in explanatory prose, especially superlatives and descriptive noun phrases.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    199,
+    1447,
+    14,
+    1218,
+    1062
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.58,
+   "d_logp_promoted_ci95": [
+    0.4797,
+    0.6894
+   ],
+   "control_d_logp_promoted_mean": 0.0012,
+   "control_d_logp_promoted_max": 0.0085,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0014,
+   "control_d_nll_next_mean": -0.001
+  },
+  {
+   "id": "L7N11",
+   "kind": "shared",
+   "explanation": "Sentence-ending periods in explanatory prose, often preceding a contrasting or elaborating statement.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    199,
+    562,
+    348,
+    4470,
+    5267
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.1963,
+   "d_logp_promoted_ci95": [
+    0.1755,
+    0.2181
+   ],
+   "control_d_logp_promoted_mean": 0.0005,
+   "control_d_logp_promoted_max": 0.0079,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.009,
+   "control_d_nll_next_mean": 0.0003
+  },
+  {
+   "id": "L7N994",
+   "kind": "shared",
+   "explanation": "Python identifier beginnings, especially variables named current in loops and assignments.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    12,
+    14,
+    288,
+    199,
+    363
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.2184,
+   "d_logp_promoted_ci95": [
+    0.111,
+    0.3192
+   ],
+   "control_d_logp_promoted_mean": 0.0001,
+   "control_d_logp_promoted_max": 0.0102,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": -0.0184,
+   "control_d_nll_next_mean": 0.0002
+  },
+  {
+   "id": "L7N569",
+   "kind": "random",
+   "explanation": "Auxiliary verbs, especially \u201ccan,\u201d following inanimate subjects and expressing possibility or capability.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    1309,
+    1442,
+    14272,
+    12591,
+    3887
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.3875,
+   "d_logp_promoted_ci95": [
+    0.3382,
+    0.435
+   ],
+   "control_d_logp_promoted_mean": 0.003,
+   "control_d_logp_promoted_max": 0.0242,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": -0.0147,
+   "control_d_nll_next_mean": 0.0002
+  },
+  {
+   "id": "L8N596",
+   "kind": "python",
+   "explanation": "Python\u2019s `in` keyword in membership tests, for loops, and comprehensions.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    14304,
+    11923,
+    15225,
+    5491,
+    4828
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.3419,
+   "d_logp_promoted_ci95": [
+    0.2862,
+    0.3923
+   ],
+   "control_d_logp_promoted_mean": 0.0006,
+   "control_d_logp_promoted_max": 0.0134,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": -0.0589,
+   "control_d_nll_next_mean": 0.0009
+  },
+  {
+   "id": "L8N440",
+   "kind": "python",
+   "explanation": "Python code handling file paths, modules, and executables, especially indentation and os module references.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    15374,
+    10523,
+    14304,
+    4884,
+    15041
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.246,
+   "d_logp_promoted_ci95": [
+    0.1387,
+    0.3518
+   ],
+   "control_d_logp_promoted_mean": -0.0023,
+   "control_d_logp_promoted_max": 0.0284,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0676,
+   "control_d_nll_next_mean": 0.0004
+  },
+  {
+   "id": "L8N669",
+   "kind": "prose",
+   "explanation": "Tokens introducing examples, comparisons, or additional items in lists, especially commas, conjunctions, and articles.",
+   "acc_same_token": 1.0,
+   "acc_same_domain": 1.0,
+   "same_token_filled": 0,
+   "promoted_tokens": [
+    16024,
+    5490,
+    15602,
+    10750,
+    13136
+   ],
+   "n_contexts": 20,
+   "d_logp_promoted": 0.0982,
+   "d_logp_promoted_ci95": [
+    0.0563,
+    0.1391
+   ],
+   "control_d_logp_promoted_mean": -0.0017,
+   "control_d_logp_promoted_max": 0.0145,
+   "p_vs_random_neurons": 0.0,
+   "d_nll_next": 0.0293,
+   "control_d_nll_next_mean": 0.0015
+  }
+ ]
+}

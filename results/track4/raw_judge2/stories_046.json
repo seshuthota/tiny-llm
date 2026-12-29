@@ -1,0 +1,94 @@
+{
+ "key": "stories_046",
+ "model": "gpt-5.5",
+ "response_model": "gpt-5.5-2026-04-23",
+ "reply": "[{\"id\":\"S49367\",\"grammar\":5,\"coherence\":3,\"consistency\":3,\"creativity\":2},{\"id\":\"S78738\",\"grammar\":4,\"coherence\":2,\"consistency\":3,\"creativity\":3},{\"id\":\"S86400\",\"grammar\":4,\"coherence\":2,\"consistency\":2,\"creativity\":2},{\"id\":\"S35126\",\"grammar\":5,\"coherence\":5,\"consistency\":5,\"creativity\":3},{\"id\":\"S60866\",\"grammar\":2,\"coherence\":1,\"consistency\":2,\"creativity\":2},{\"id\":\"S44194\",\"grammar\":5,\"coherence\":4,\"consistency\":4,\"creativity\":3},{\"id\":\"S39305\",\"grammar\":4,\"coherence\":2,\"consistency\":2,\"creativity\":2},{\"id\":\"S88782\",\"grammar\":5,\"coherence\":3,\"consistency\":2,\"creativity\":1},{\"id\":\"S10150\",\"grammar\":4,\"coherence\":3,\"consistency\":3,\"creativity\":3},{\"id\":\"S11371\",\"grammar\":4,\"coherence\":3,\"consistency\":3,\"creativity\":3}]",
+ "parsed": [
+  {
+   "id": "S49367",
+   "grammar": 5,
+   "coherence": 3,
+   "consistency": 3,
+   "creativity": 2
+  },
+  {
+   "id": "S78738",
+   "grammar": 4,
+   "coherence": 2,
+   "consistency": 3,
+   "creativity": 3
+  },
+  {
+   "id": "S86400",
+   "grammar": 4,
+   "coherence": 2,
+   "consistency": 2,
+   "creativity": 2
+  },
+  {
+   "id": "S35126",
+   "grammar": 5,
+   "coherence": 5,
+   "consistency": 5,
+   "creativity": 3
+  },
+  {
+   "id": "S60866",
+   "grammar": 2,
+   "coherence": 1,
+   "consistency": 2,
+   "creativity": 2
+  },
+  {
+   "id": "S44194",
+   "grammar": 5,
+   "coherence": 4,
+   "consistency": 4,
+   "creativity": 3
+  },
+  {
+   "id": "S39305",
+   "grammar": 4,
+   "coherence": 2,
+   "consistency": 2,
+   "creativity": 2
+  },
+  {
+   "id": "S88782",
+   "grammar": 5,
+   "coherence": 3,
+   "consistency": 2,
+   "creativity": 1
+  },
+  {
+   "id": "S10150",
+   "grammar": 4,
+   "coherence": 3,
+   "consistency": 3,
+   "creativity": 3
+  },
+  {
+   "id": "S11371",
+   "grammar": 4,
+   "coherence": 3,
+   "consistency": 3,
+   "creativity": 3
+  }
+ ],
+ "usage": {
+  "input_tokens": 1595,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 1086,
+  "output_tokens_details": {
+   "reasoning_tokens": 828
+  },
+  "total_tokens": 2681
+ }
+}

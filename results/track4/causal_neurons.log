@@ -1,0 +1,21 @@
+L3N362    shared  dlogp(promoted)=+0.578 [+0.422,+0.746] ctrl=-0.001 (max +0.006) p=0.00 | dNLL=+0.201 ctrl=+0.000
+L3N379    random  dlogp(promoted)=+0.247 [+0.211,+0.287] ctrl=+0.000 (max +0.003) p=0.00 | dNLL=-0.003 ctrl=+0.001
+L4N655    shared  dlogp(promoted)=+0.162 [+0.126,+0.200] ctrl=-0.001 (max +0.140) p=0.00 | dNLL=+0.033 ctrl=-0.000
+L5N867    python  dlogp(promoted)=+0.060 [-0.049,+0.165] ctrl=-0.001 (max +0.004) p=0.00 | dNLL=+0.004 ctrl=-0.000
+L5N451    python  dlogp(promoted)=+0.258 [+0.220,+0.295] ctrl=-0.001 (max +0.008) p=0.00 | dNLL=+0.047 ctrl=-0.001
+L5N977    prose   dlogp(promoted)=+0.022 [-0.014,+0.053] ctrl=-0.003 (max +0.003) p=0.00 | dNLL=+0.016 ctrl=+0.002
+L5N650    shared  dlogp(promoted)=+0.329 [+0.247,+0.427] ctrl=+0.002 (max +0.020) p=0.00 | dNLL=+0.021 ctrl=+0.000
+L6N311    python  dlogp(promoted)=+0.244 [+0.214,+0.278] ctrl=+0.000 (max +0.004) p=0.00 | dNLL=+0.004 ctrl=+0.000
+L6N648    prose   dlogp(promoted)=+0.372 [+0.300,+0.445] ctrl=+0.001 (max +0.007) p=0.00 | dNLL=+0.014 ctrl=+0.000
+L6N387    shared  dlogp(promoted)=+1.065 [+0.812,+1.363] ctrl=+0.001 (max +0.014) p=0.00 | dNLL=-0.024 ctrl=-0.000
+L6N1004   shared  dlogp(promoted)=+0.275 [+0.225,+0.322] ctrl=+0.002 (max +0.045) p=0.00 | dNLL=+0.017 ctrl=+0.004
+L6N19     shared  dlogp(promoted)=+0.202 [+0.179,+0.229] ctrl=-0.000 (max +0.004) p=0.00 | dNLL=+0.028 ctrl=+0.000
+L6N72     random  dlogp(promoted)=+0.286 [+0.222,+0.355] ctrl=+0.001 (max +0.014) p=0.00 | dNLL=-0.009 ctrl=+0.001
+L7N245    prose   dlogp(promoted)=+0.580 [+0.480,+0.689] ctrl=+0.001 (max +0.009) p=0.00 | dNLL=+0.001 ctrl=-0.001
+L7N11     shared  dlogp(promoted)=+0.196 [+0.175,+0.218] ctrl=+0.001 (max +0.008) p=0.00 | dNLL=+0.009 ctrl=+0.000
+L7N994    shared  dlogp(promoted)=+0.218 [+0.111,+0.319] ctrl=+0.000 (max +0.010) p=0.00 | dNLL=-0.018 ctrl=+0.000
+L7N569    random  dlogp(promoted)=+0.388 [+0.338,+0.435] ctrl=+0.003 (max +0.024) p=0.00 | dNLL=-0.015 ctrl=+0.000
+L8N596    python  dlogp(promoted)=+0.342 [+0.286,+0.392] ctrl=+0.001 (max +0.013) p=0.00 | dNLL=-0.059 ctrl=+0.001
+L8N440    python  dlogp(promoted)=+0.246 [+0.139,+0.352] ctrl=-0.002 (max +0.028) p=0.00 | dNLL=+0.068 ctrl=+0.000
+L8N669    prose   dlogp(promoted)=+0.098 [+0.056,+0.139] ctrl=-0.002 (max +0.015) p=0.00 | dNLL=+0.029 ctrl=+0.002
+{'n': 20, 'frac_p_le_0.05': 1.0, 'median_d_logp_promoted': 0.2523, 'median_control': 0.0003}

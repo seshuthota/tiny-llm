@@ -164,11 +164,10 @@ def _repeat_probe(model, device, seg_len, n_rep=2, dist="uniform", unigram=None,
     S = seg_len
 
     def score(lg, xx, start):  # predict tokens start+1 .. start+S-1 of the segment beginning at position `start`
-        lp = torch.log_softmax(lg.float(), -1)
         pos = torch.arange(start, start + S - 1, device=device)
         tgt = xx[:, pos + 1]
-        tl = lg[:, pos].float()
-        nll = -lp[:, pos].gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
+        tl = lg[:, pos].float()  # only the scored positions: bounded memory
+        nll = -torch.log_softmax(tl, -1).gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
         acc = (tl.argmax(-1) == tgt).float()
         top5 = (tl.topk(5, -1).indices == tgt.unsqueeze(-1)).any(-1).float()
         rank = (tl > tl.gather(-1, tgt.unsqueeze(-1))).sum(-1).float() + 1
@@ -220,6 +219,8 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--out", type=Path, default=REPO / "results/track2/followups.json")
     ap.add_argument("--n-random-heads", type=int, default=8)
+    ap.add_argument("--sweep-tokens", type=float, nargs="*", default=None,
+                    help="random-copy sweep at the checkpoints nearest these token counts (default: DiLoCo rounds 20/30/40/55)")
     args = ap.parse_args()
     data_dir = args.data_dir or (args.run_dir / "data/artifacts_multidomain")
     device = torch.device(args.device)
@@ -282,7 +283,11 @@ def main():
 
     # ---- random-token copying vs length, distribution, repeats; across checkpoints ----
     sweep = []
-    pick = [c for c in ckpts if parse_round_and_tokens(c)[0] in (20, 30, 40, 55)]
+    if args.sweep_tokens:
+        pick = sorted({min(ckpts, key=lambda c: abs(parse_round_and_tokens(c)[1] - t)) for t in args.sweep_tokens},
+                      key=parse_round_and_tokens)
+    else:
+        pick = [c for c in ckpts if parse_round_and_tokens(c)[0] in (20, 30, 40, 55)]
     for c in pick:
         r_id, toks = parse_round_and_tokens(c)
         m = model if c == final else load_model(cfg, c, device)

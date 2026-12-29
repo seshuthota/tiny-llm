@@ -1,0 +1,25 @@
+{
+ "key": "explain_L8N933",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Articles introducing explanatory noun phrases, especially in descriptions of anatomy and circulatory systems.\"}",
+ "parsed": {
+  "explanation": "Articles introducing explanatory noun phrases, especially in descriptions of anatomy and circulatory systems."
+ },
+ "usage": {
+  "input_tokens": 521,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 48,
+  "output_tokens_details": {
+   "reasoning_tokens": 21
+  },
+  "total_tokens": 569
+ }
+}

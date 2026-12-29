@@ -45,7 +45,7 @@ Sources: `results/track1_comparison.json`; `results/followups/natural_text_copyi
 6. **Grokking (mod-97 addition)** generalises between steps 500 and 1000 using a sparse Fourier code. Ablating the top 5 frequencies drops validation accuracy from 1.00 to 0.016. Keeping only 8 frequencies retains 0.999 (§3.2).
 7. **State tracking:** the "serial depth barrier" explanation is refuted.
    - With 50k fixed samples, extra layers don't help, and with 6 ops the model fails even the questions that need no composition.
-   - With fresh data every step, the same 4-layer model **solves the task in both seeds**: validation 0.997 and 0.995 at 30k steps, with depths 0–4 at ≥ 0.96. Each seed first sits on a ~0.25 plateau of seed-dependent length (escape at about step 7k and 13k), then learns hops in order of depth (§3.1, §3.3) The plateau hides a little progress: loss falls by about 0.13 nats, and a layer-0 head that finds the queried variable forms slowly, then jumps 500–750 steps before accuracy moves. Linear probes find no hidden running state (§3.4).
+   - With fresh data every step, the same 4-layer model **solves the task in both seeds**: validation 0.997 and 0.995 at 30k steps, with depths 0–4 at ≥ 0.96. Each seed first sits on a ~0.25 plateau of seed-dependent length (escape at about step 7k and 13k), then learns hops in order of depth (§3.1, §3.3). The plateau hides a little progress: loss falls by about 0.13 nats, and a layer-0 head that finds the queried variable forms slowly, then jumps 500–750 steps before accuracy moves. Linear probes find no hidden running state (§3.4).
 8. **LLM-judged story quality** keeps rising from 12M to 100M tokens (2.08 → 3.02 of 5) while diagnostic accuracy is flat, and it ranks the 7 final models exactly by validation loss. 18m-modern is best (3.42; real TinyStories 4.38). Coherence and creativity are the weak axes. Track 2 neuron explanations predict held-out activations with 0.87 accuracy (§5).
 
 ---
@@ -69,7 +69,7 @@ Setup:
 
 - Pronoun accuracy reaches 0.96 by 6M tokens; causal continuation reaches 1.00 by 12M; narrative consistency 0.88 by 50M.
 - Entity tracking never rises above its starting level (0.58–0.70).
-- The plateau is in the diagnostics only: LLM-judged story quality keeps rising from 12M to 100M tokens (2.08 → 3.02 of 5, §5.1).
+- The plateau is in the diagnostics only: LLM-judged story quality keeps rising from 12M to 100M tokens (2.08 → 3.02 of 5, §5.1). Loss on rare words and on repeated character names keeps falling too (§2.6).
 - Logit lens: pronoun information appears suddenly at layer 2. Entity information peaks at layer 6 and the last layer *reduces* it.
 
 ### 2.2 Architecture and scale
@@ -133,6 +133,31 @@ Method: 128 held-out TinyStories passages, 100 tokens each, scored on their seco
 - With ids drawn from real-text token frequencies the effect is larger: top-1 0.03–0.05 vs 0.02 for a new segment.
 - **Correction:** "random-token copying stays at 0" was a property of the top-1 accuracy metric, not of the models. The accurate statement is that copying of random tokens is weak and unreliable, not absent.
 
+### 2.6 What improves during the 12M → 100M diagnostic plateau (EXTENSION_PLAN Exp E)
+
+Source: `scripts/tinystories_hidden_progress.py` → `results/followups/tinystories_hidden_progress.json`, `results/figures/tinystories_hidden_progress.png`.
+
+Setup:
+- baseline-9m, all 15 developmental checkpoints.
+- Data: 12,000 stories (2.2M tokens) from the official TinyStories validation split. Its loss levels are about 0.2 nats higher than §2.1's validation numbers.
+
+![tinystories hidden progress](results/figures/tinystories_hidden_progress.png)
+
+| Loss by token type (nats) | 12M | 100M | Drop | Share of the total drop |
+|---|---|---|---|---|
+| all tokens | 2.80 | 1.91 | 0.90 | 100% |
+| frequency: top-100 / 100–1000 / rarer | 1.68 / 3.84 / 6.93 | 1.22 / 2.64 / 4.17 | 0.47 / 1.20 / **2.76** | 32% / 38% / 30% |
+| first occurrence in the story / already seen in the story | 3.40 / 2.20 | 2.50 / 1.31 | 0.90 / 0.90 | 50% / 50% |
+| character name, first mention / **later mention** | 4.00 / 3.72 | 3.13 / **1.59** | 0.87 / **2.14** | 1% / 3% |
+| position 1–31 / 32–127 / 128–255 | 2.00 / 2.92 / 3.04 | 1.51 / 1.98 / 2.00 | 0.49 / 0.94 / 1.04 | 9% / 54% / 37% |
+
+- **The improvement is broad, not one skill.** It is split evenly between new words and words already used in the story. Per token, the largest gains are on mid-frequency and rare words: vocabulary and content.
+- **In-context entity recall improves sharply.** The loss on a character's name when it reappears falls from 3.72 to 1.59 nats, while a first mention improves only 0.87. Most of this happens before ~80M tokens, after which it is flat. The diagnostics' single-token entity pairs (§2.3) don't capture it.
+- **Later context is used better:** the drop at positions 32–255 is about twice that at positions 1–31.
+- **No hidden entity representation was found.** A linear probe for "which of the 16 commonest names was introduced ≥ 40 tokens earlier", read from the residual stream, reaches only 0.69 at best (majority class 0.40; a random-init model already gives 0.58). It stops rising after ~35M tokens.
+- **The representation barely moves after 16M tokens:** CKA between neighbouring checkpoints is ≥ 0.98. The gains come from fine-grained changes, not reorganisation.
+- So the "plateau" in §2.1 is in the 200 diagnostic pairs only. Loss keeps falling across the board, entity recall included, and judged quality rises with it (§5.1).
+
 ---
 
 ## 3. Track 3: synthetic reasoning (local GPU, $0)
@@ -193,7 +218,7 @@ Sources: `scripts/hidden_progress_analysis.py`, `results_track3/hidden_progress/
 - **During the plateau the model picks some in-context value without knowing which variable was asked about.** About 78% of predictions are a value that some variable holds. p(correct) / p(held values) stays at chance (0.30), which gives the 0.25 accuracy. Even depth-0 questions score only ~0.22.
 - **There is small hidden progress.** Answer loss falls by 0.12–0.13 nats while accuracy is flat, almost entirely from more probability on in-context values. The weight norm grows by 24% (s42).
 - **One attention head is the leading indicator.** Layer-0 attention from the query to the queried variable's tokens grows about 4× during s42's plateau (0.007 → 0.028). It then jumps to 0.16–0.57, 500–750 steps before depth-0 accuracy moves, in both seeds. After that, depths 0, 1, 2… are solved in order.
-- **No hidden running state.** Linear probes for the variables' current values beat a random-initialisation model at no layer or position, before or after the escape. They gain only ~0.09 at the query position once the task is solved. The model resolves the query backwards; it does not track state as it reads.
+- **No hidden running state.** Linear probes for the variables' current values beat a random-initialisation model at no layer or position, before or after the escape. They gain only ~0.09 at the query position once the task is solved. The model appears to resolve the query backwards rather than maintaining a linearly readable running state as it reads (though simple linear probes cannot rule out a nonlinear encoding).
 - CKA with the final checkpoint is flat throughout the plateau, so the representation reorganises only after the escape.
 
 ![hidden progress](results_track3/figures/hidden_progress.png)
@@ -317,7 +342,7 @@ Source: `results/track4/README.md`, `results/track4/summary.json`, `results/figu
 | real TinyStories (reference) | 4.82 | 4.44 | 4.94 | 3.30 | 4.38 |
 
 - **Quality keeps improving after the behavioural plateau.** Diagnostic accuracy is flat from 12M to 100M tokens (0.84 → 0.86), but judged quality rises from 2.08 to 3.02 (p < 0.001, paired by prompt). §2.1's "plateau" is a plateau of the 200 diagnostic pairs, not of story quality.
-- **Judged quality tracks validation loss, not diagnostic accuracy.** Across the 7 final models the rank correlation is −1.0 with val loss and 0.68 with diagnostic accuracy. Seed differences in entity-tracking accuracy (0.60–0.80) do not show up as judged consistency (2.88–3.00).
+- **Judged quality tracks validation loss, not diagnostic accuracy.** Across the 7 final models the rank correlation is −1.0 with val loss and 0.68 with diagnostic accuracy. A second judge gives −0.86, so this is a strong correlation, not an exact ordering (§5.3). Seed differences in entity-tracking accuracy (0.60–0.80) do not show up as judged consistency (2.88–3.00).
 - **18m-modern is best** (+0.41 over the baseline, p = 0.001); 3m is worst (−0.22, p = 0.016). Modern blocks give no judged gain at 9M (+0.02, p = 0.91). At 18M they give +0.21 (p = 0.09).
 - **The weak axes are coherence and creativity** (2.4–3.1 and 2.0–2.4, against 4.4 and 3.3 for real stories). Grammar is nearly at the reference level.
 - **Judge reliability:** a blind re-grade of 50 stories matches exactly 78–90% of the time, always within ±1; overall r = 0.95.
@@ -327,6 +352,75 @@ Source: `results/track4/README.md`, `results/track4/summary.json`, `results/figu
 - The judge explains each neuron from its 15 top-activating snippets. In a separate request, given only that explanation, it picks the 5 top-activating snippets among 10 held-out ones (chance 0.50).
 - **Detection accuracy 0.87** (Python 0.82, prose 0.92); 85% of neurons reach ≥ 0.8. Explanations are specific, for example "commas separating arguments in Python function calls" (L9N803) and "'and' linking bounds in 'between X and Y'" (L5N977).
 - Several prose-preferring neurons are explained as code tokens, so the code/prose split of §4.3 is a tendency, not a partition. The random half of the held-out set is easy to reject, so 0.87 is lenient.
+
+### 5.3 Second judge (EXTENSION_PLAN D.1)
+
+Sources: `scripts/track4_judge.py --model gpt-5.5 --tag judge2`, `scripts/track4_judge2_analyze.py` → `results/track4/judge2_summary.json`, `results/figures/track4_judge2_agreement.png`.
+
+The same 600 blinded stories (500 model stories, 50 real TinyStories, 50 re-grades) were regraded by **`gpt-5.5`**, using the same rubric and batches.
+- The Maritime credit route accepts only OpenAI models (`gpt-6.3-astra`, `gpt-5.5`, `gpt-5.2`, `gpt-5.1`, `gpt-4.1`); Gemini, Claude, Grok, DeepSeek and Llama were rejected. **The two judges are different generations but not independent model families.**
+- LLM cost for the second judge: about $2.4.
+
+| | Judge 1 (gpt-6.3-astra) | Judge 2 (gpt-5.5) |
+|---|---|---|
+| Per-story agreement, overall score | — | Pearson r = **0.94**, Spearman 0.90 (per axis r = 0.77–0.91, within ±1 on 99–100%) |
+| baseline-9m @ 4M / 12M / 50M / 100M | 1.10 / 2.08 / 2.82 / 3.02 | 1.20 / 2.09 / 2.79 / 2.93 |
+| 12M → 100M climb (paired by prompt) | +0.94, p < 0.001 | **+0.84, p < 0.001** |
+| 18m-modern vs baseline | +0.41, p = 0.001 | +0.49, p < 0.001 |
+| 18m-modern vs 18m | +0.21, p = 0.09 | +0.27, p = 0.03 |
+| 9m-modern vs baseline | +0.02, p = 0.91 | +0.10, p = 0.34 |
+| Spearman with val loss, 7 final models | −1.0 | **−0.86** (bootstrap over prompts: −1.0 to −0.54; ρ = −1 in only 4% of resamples) |
+| Real TinyStories | 4.38 | 4.35 |
+| Test-retest, overall r | 0.95 | 0.90 |
+
+- **The main Track 4 findings replicate:**
+  - quality keeps rising through the diagnostic plateau;
+  - 18m-modern is best and 3m is worst;
+  - modern blocks don't help at 9M;
+  - the reference ceiling is the same.
+- **The exact −1.0 rank correlation with val loss does not replicate.** It is about −0.9. The two judges agree on the top 3 (18m-modern, 18m, 9m-modern) and the bottom (3m), but the four 9M models in between are within noise of each other. "Judged quality tracks val loss" holds as a strong correlation, not as an exact ordering.
+
+### 5.4 Hard-distractor auto-interpretability on 160 neurons (D.2)
+
+Sources: `scripts/track4_hard_prepare.py`, `scripts/track4_hard_autointerp.py`, `scripts/track4_hard_analyze.py` → `results/track4/hard/{hard_autointerp.json, summary.json}`, `results/figures/track4_hard_autointerp_and_causality.png`.
+
+Setup:
+- 16 neurons per layer, L0–L9 of the Track 2 model: 5 most Python-preferring, 5 most prose-preferring, 3 high-variance shared, 3 random.
+- Judge: `gpt-6.3-astra`, about $3.8 of LLM credit.
+- Explanation from the 15 top snippets. Detection on 10 held-out snippets (5 top + 5 distractors) with three kinds of distractor:
+  - random snippets;
+  - same-domain snippets where the neuron is inactive;
+  - **same-token** snippets: the same token as the top contexts, but the neuron doesn't fire.
+- Control: the same-domain set scored with **another neuron's explanation**.
+
+| Detection accuracy (chance 0.5) | All 160 | Python | prose | shared | random |
+|---|---|---|---|---|---|
+| random distractors | 0.85 | 0.86 | 0.85 | 0.89 | 0.81 |
+| same-domain distractors | 0.86 | 0.83 | 0.85 | 0.93 | 0.85 |
+| **control: wrong explanation** | **0.59** | 0.55 | 0.62 | 0.63 | 0.57 |
+| same-token distractors (95 neurons with a real same-token set) | **0.68** | 0.74 | 0.55 | 0.84 | 0.64 |
+
+- **The real chance level is about 0.59, not 0.5.** The 5 top snippets resemble each other, so the judge can partly pick them without using the explanation. The explanation itself adds 0.27 (95% CI 0.22–0.32) over that control.
+- **Same-token distractors are the hard test:** 0.68 overall, and 0.55 for prose-preferring neurons, barely above the wrong-explanation control. Many explanations amount to "fires on token X", and fail once X appears without the neuron firing.
+- **65 of the 160 neurons are pure token detectors.** In the held-out data, essentially every occurrence of their top token activates them (for example L4N239 on ` except`), so no same-token distractor exists.
+- **Random neurons are about as explainable as the selected specialists** (0.81–0.85 with easy distractors). Explainability isn't specific to code/prose neurons, and Track 4's 0.87 was lenient.
+
+### 5.5 Causal check of the best-explained neurons (D.3)
+
+Source: `scripts/track4_causal_neurons.py` → `results/track4/causal_neuron_verification.json`.
+
+Method:
+- For the 20 neurons with the best same-token detection accuracy: mean-ablate the neuron at every position.
+- Measure the drop in log-prob of its 5 **promoted tokens**, from direct logit attribution through `fc_out` → final norm gain → `lm_head`, on its 20 top-activating contexts.
+- Control: 20 random neurons of the same layer, ablated on the same contexts and scored on the same tokens.
+
+Results:
+- **All 20 are causally specific to their promoted tokens:**
+  - median drop 0.25 nats, against 0.0003 for random same-layer neurons;
+  - every neuron beats all 20 of its controls;
+  - 18 of 20 have bootstrap CIs above zero.
+- **The effect on the actual next token is small:** +0.018 nats on average, against +0.0005 for controls. These neurons nudge particular tokens rather than carry the prediction.
+- **Promoted tokens rarely match the explanation.** The explanations describe what makes a neuron fire, not what it outputs. One exception is L8N596, explained as Python's `in` keyword, which promotes ` getattr`, ` enumerate`, ` hasattr` and ` isinstance`. Early-layer logit attribution ignores indirect paths, so for L0–L5 the promoted tokens are only a rough guide.
 
 ---
 

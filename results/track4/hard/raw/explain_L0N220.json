@@ -1,0 +1,25 @@
+{
+ "key": "explain_L0N220",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"The conjunction \u201cor\u201d linking related alternatives, and specific technical phrases like \u201cheated food\u201d.\"}",
+ "parsed": {
+  "explanation": "The conjunction \u201cor\u201d linking related alternatives, and specific technical phrases like \u201cheated food\u201d."
+ },
+ "usage": {
+  "input_tokens": 523,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 28,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 551
+ }
+}

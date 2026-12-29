@@ -1,0 +1,25 @@
+{
+ "key": "explain_L1N109",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Verbs expressing enablement or differentiation, and fragments of technical terms.\"}",
+ "parsed": {
+  "explanation": "Verbs expressing enablement or differentiation, and fragments of technical terms."
+ },
+ "usage": {
+  "input_tokens": 518,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 38,
+  "output_tokens_details": {
+   "reasoning_tokens": 13
+  },
+  "total_tokens": 556
+ }
+}

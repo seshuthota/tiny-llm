@@ -1,0 +1,25 @@
+{
+ "key": "explain_L7N250",
+ "model": "gpt-6.3-astra",
+ "response_model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Python component labels like library, module, and method, and the suffix \u201cah\u201d in Jewish terms.\"}",
+ "parsed": {
+  "explanation": "Python component labels like library, module, and method, and the suffix \u201cah\u201d in Jewish terms."
+ },
+ "usage": {
+  "input_tokens": 519,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 30,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 549
+ }
+}

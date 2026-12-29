@@ -329,20 +329,30 @@ def run_natural_text_induction_probe(
     }
     pred_pos = torch.arange(s + 1, 2 * s, device=device)
     out: dict[str, Any] = {"n_segments": n, "seg_len": s}
-    for name, x in conds.items():
-        x = x.to(device)
-        cache: dict[str, torch.Tensor] | None = {} if name == "repeat" else None
-        logits, _ = model(x, cache=cache)
-        lp = torch.log_softmax(logits.float(), dim=-1)
-        tgt = x[:, pred_pos + 1]
-        nll = -lp[:, pred_pos].gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
-        out[f"loss_{name}"] = round(float(nll.mean().item()), 4)
-        out[f"acc_{name}"] = round(float((logits[:, pred_pos].argmax(-1) == tgt).float().mean().item()), 4)
-        if cache is not None:
-            q = torch.arange(s + 1, 2 * s + 1, device=device)
-            k = q - s + 1
-            grid = torch.stack([cache[f"attn_pattern.{l}"][:, :, q, k].mean(dim=(0, 2)).cpu()
-                                for l in range(model.config.n_layer)])
+    chunk = 32  # chunked over segments: same result as one batch, bounded GPU memory
+    for name, x_all in conds.items():
+        nll_sum, acc_sum, cnt, grid_sum = 0.0, 0.0, 0, None
+        for c0 in range(0, n, chunk):
+            x = x_all[c0:c0 + chunk].to(device)
+            cache: dict[str, torch.Tensor] | None = {} if name == "repeat" else None
+            logits, _ = model(x, cache=cache)
+            logits = logits[:, pred_pos].float()
+            tgt = x[:, pred_pos + 1]
+            nll = -torch.log_softmax(logits, dim=-1).gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
+            nll_sum += float(nll.sum())
+            acc_sum += float((logits.argmax(-1) == tgt).float().sum())
+            cnt += nll.numel()
+            if cache is not None:
+                q = torch.arange(s + 1, 2 * s + 1, device=device)
+                k = q - s + 1
+                g_ = torch.stack([cache[f"attn_pattern.{l}"][:, :, q, k].mean(dim=2).sum(0).cpu()
+                                  for l in range(model.config.n_layer)])
+                grid_sum = g_ if grid_sum is None else grid_sum + g_
+            del cache, logits
+        out[f"loss_{name}"] = round(nll_sum / cnt, 4)
+        out[f"acc_{name}"] = round(acc_sum / cnt, 4)
+        if grid_sum is not None:
+            grid = grid_sum / n
             v, idx = grid.view(-1).max(0)
             l, h = divmod(int(idx.item()), model.config.n_head)
             out["max_induction"] = round(float(v.item()), 4)
