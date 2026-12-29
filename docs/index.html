@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny LMs on CPUs: how their circuits form</title>
+<meta name="description" content="Training 3M–18M parameter language models on CPUs, watching their circuits form over training, and checking which interpretability claims survive careful tests.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+
+<nav class="top"><div class="inner">
+  <a class="brand" href="#top">Tiny LM</a>
+  <a href="#overview">Overview</a>
+  <a href="#setup">Setup</a>
+  <a href="#learning">Learning over time</a>
+  <a href="#models">7 models</a>
+  <a href="#patching">Circuits</a>
+  <a href="#backup">Backup heads?</a>
+  <a href="#induction">Induction</a>
+  <a href="#grokking">Grokking</a>
+  <a href="#state">State tracking</a>
+  <a href="#next">Track 2 &amp; 4</a>
+  <a href="#corrections">Corrections</a>
+  <a href="#figures">Figures</a>
+  <a href="#reproduce">Reproduce</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="kicker">Research log · December 2026</div>
+  <h1>Tiny language models trained on CPUs, and how their circuits form</h1>
+  <p class="lede">We trained seven small transformers (3M–18M parameters) on children's stories using only cloud CPUs, saved snapshots throughout training, and looked inside them. We also trained two synthetic-reasoning models on a laptop GPU. This page walks through what we found, with interactive charts built from the result files in the repo. It also covers several of our own earlier claims that did <em>not</em> survive closer tests.</p>
+</header>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <h2><span class="num">0</span>The short version</h2>
+  <div class="cards">
+    <div class="card"><span class="big">7</span>TinyStories models: 3M, 9M (×3 seeds), 9M modern, 18M, 18M modern. All trained on CPU, with 15–16 snapshots each.</div>
+    <div class="card"><span class="big">~12M</span>tokens is where behaviour stops improving, even though loss keeps falling for another 88M tokens.</div>
+    <div class="card"><span class="big">1 head</span>in the last 1–2 layers carries "what colour was the ball?" to the answer position. That arrives too late, which is why entity tracking fails.</div>
+    <div class="card"><span class="big">0</span>backup heads. Models survive single-head ablation because their margins are large, not because other heads take over.</div>
+    <div class="card"><span class="big">0.15 nats</span>of order-dependent copying on natural text, emerging gradually. No model learns random-token copying.</div>
+    <div class="card"><span class="big">8 of 48</span>Fourier frequencies run the mod-97 addition circuit. Removing the top 5 drops accuracy from 100% to 1.6%.</div>
+    <div class="card warn"><span class="big">Refuted</span>the "serial depth barrier" story for state tracking. It was memorisation plus a long plateau; with fresh data, 4 layers learn it.</div>
+    <div class="card warn"><span class="big">3</span>of our own early claims retracted: the MLP0 "circuit", "backup heads", and "no induction at all".</div>
+  </div>
+  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b>, a 24M model trained on three domains with DiLoCo across 8 CPU workers, is still training. <b>Track 4</b> (LLM-judged evaluations) has not been run.</p>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section id="setup">
+  <h2><span class="num">1</span>Setup: what we trained, and how</h2>
+  <p class="sub">Small decoder-only transformers with interpretability hooks built in, trained on rented CPU virtual machines.</p>
+
+  <h3>The model</h3>
+  <p>Every model is a standard decoder-only transformer. Text is split into tokens (a 10,000-word BPE vocabulary), each token becomes a vector, and that vector passes through a stack of blocks. Each block has an <b>attention</b> layer, which moves information <em>between</em> positions, and an <b>MLP</b>, which transforms information <em>at</em> a position. The running vector at each position is called the <b>residual stream</b>. Every arrow in the diagram below can be recorded or overwritten through a named hook, and that is what makes the experiments further down possible.</p>
+
+  <div class="panel">
+  <svg class="diagram" viewBox="0 0 900 300" role="img" aria-label="Transformer architecture diagram">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+    <text x="20" y="28" font-size="13" class="muted">tokens</text>
+    <g font-size="13">
+      <rect class="box" x="20" y="40" width="110" height="40" rx="6"/><text x="75" y="65" text-anchor="middle">"Mia has a"</text>
+      <rect class="box" x="20" y="120" width="110" height="40" rx="6"/><text x="75" y="138" text-anchor="middle">embedding</text><text x="75" y="153" text-anchor="middle" font-size="11" class="muted">tok (+ pos)</text>
+      <path class="arrow" d="M75 80 V118"/>
+      <path class="arrow" d="M130 140 H168"/>
+      <!-- residual stream -->
+      <line x1="170" y1="140" x2="740" y2="140" stroke="var(--accent)" stroke-width="3"/>
+      <text x="455" y="128" text-anchor="middle" font-size="11" fill="var(--accent)">residual stream  (resid_pre → resid_mid → resid_post)</text>
+      <g>
+        <rect class="box a" x="200" y="180" width="120" height="44" rx="6"/><text x="260" y="200" text-anchor="middle">Attention</text><text x="260" y="215" text-anchor="middle" font-size="11" class="muted">attn_pattern, attn_z</text>
+        <path class="arrow" d="M220 142 V178"/><path class="arrow" d="M300 178 V146"/>
+        <rect class="box b" x="350" y="180" width="110" height="44" rx="6"/><text x="405" y="200" text-anchor="middle">MLP</text><text x="405" y="215" text-anchor="middle" font-size="11" class="muted">mlp_post</text>
+        <path class="arrow" d="M365 142 V178"/><path class="arrow" d="M445 178 V146"/>
+        <rect x="190" y="166" width="280" height="70" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
+        <text x="330" y="256" text-anchor="middle" font-size="12" class="muted">one block, repeated 6–10×</text>
+      </g>
+      <text x="560" y="205" text-anchor="middle" font-size="22" class="muted">· · ·</text>
+      <rect class="box" x="640" y="180" width="100" height="44" rx="6"/><text x="690" y="207" text-anchor="middle">final norm</text>
+      <path class="arrow" d="M690 142 V178"/>
+      <rect class="box" x="770" y="180" width="110" height="44" rx="6"/><text x="825" y="200" text-anchor="middle">unembed</text><text x="825" y="215" text-anchor="middle" font-size="11" class="muted">(tied to embed)</text>
+      <path class="arrow" d="M740 202 H768"/>
+      <rect class="box" x="770" y="40" width="110" height="40" rx="6"/><text x="825" y="65" text-anchor="middle">" red" 71%</text>
+      <path class="arrow" d="M825 178 V82"/>
+    </g>
+  </svg>
+  <div class="caption">The hooks used throughout: <code>resid_pre/mid/post.L</code>, <code>attn_pattern.L</code>, <code>attn_z.L</code> (per-head output), <code>mlp_post.L</code>, <code>resid_final</code>. The input embedding and output unembedding share one weight matrix.</div>
+  </div>
+
+  <div class="two">
+    <div class="panel">
+      <h4 style="margin:0 0 6px">GPT-2 style</h4>
+      <p style="font-size:15px;margin:0">Learned absolute position vectors are added to the input, with GELU MLPs and LayerNorm. Each position has to <em>learn</em> what "one step back" means.</p>
+    </div>
+    <div class="panel">
+      <h4 style="margin:0 0 6px">"Modern" (Llama style)</h4>
+      <p style="font-size:15px;margin:0">RoPE rotates queries and keys by position, so relative offsets come built in. SwiGLU MLPs and RMSNorm. At equal size it reaches about 0.04 nats lower loss.</p>
+    </div>
+  </div>
+
+  <div class="scroll"><table>
+    <thead><tr><th>Config</th><th class="n">Layers</th><th class="n">Width</th><th class="n">Heads</th><th class="n">MLP</th><th class="n">Context</th><th class="n">Params</th></tr></thead>
+    <tbody>
+      <tr><td>3m</td><td class="n">6</td><td class="n">192</td><td class="n">6</td><td class="n">768</td><td class="n">256</td><td class="n">4.6M</td></tr>
+      <tr><td>9m (×3 seeds) / 9m-modern</td><td class="n">8</td><td class="n">256</td><td class="n">8</td><td class="n">1024</td><td class="n">256</td><td class="n">8.9M</td></tr>
+      <tr><td>18m / 18m-modern</td><td class="n">10</td><td class="n">320</td><td class="n">8</td><td class="n">1280 / 896</td><td class="n">256</td><td class="n">15.6M / 15.9M</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Training on CPUs</h3>
+  <p>Every Track 1 model was trained in fp32 on 16-vCPU cloud VMs, with no GPU. The setup that worked best was 4 data-parallel processes × 3 threads each, with <code>OMP_WAIT_POLICY=PASSIVE</code> so idle threads don't spin. That gives about 5,400 tokens/second for the 9M model, roughly 5 hours per 100M tokens. Snapshots were saved at roughly log-spaced token counts (0, 1M, 2M, 4M … 100M), so the early, fast-changing period is sampled densely.</p>
+  <div class="panel">
+  <svg class="diagram" viewBox="0 0 900 170" role="img" aria-label="Training setup">
+    <g font-size="13">
+      <rect class="box" x="20" y="50" width="150" height="60" rx="8"/><text x="95" y="76" text-anchor="middle">TinyStories</text><text x="95" y="94" text-anchor="middle" font-size="11" class="muted">10k BPE, doc-masked</text>
+      <path class="arrow" d="M170 80 H218"/>
+      <rect class="box a" x="220" y="20" width="300" height="120" rx="10"/>
+      <text x="370" y="42" text-anchor="middle">16-vCPU VM</text>
+      <g font-size="11">
+        <rect class="cool" x="236" y="58" width="62" height="60" rx="5"/><text x="267" y="85" text-anchor="middle">rank 0</text><text x="267" y="100" text-anchor="middle" class="muted">3 thr</text>
+        <rect class="cool" x="306" y="58" width="62" height="60" rx="5"/><text x="337" y="85" text-anchor="middle">rank 1</text><text x="337" y="100" text-anchor="middle" class="muted">3 thr</text>
+        <rect class="cool" x="376" y="58" width="62" height="60" rx="5"/><text x="407" y="85" text-anchor="middle">rank 2</text><text x="407" y="100" text-anchor="middle" class="muted">3 thr</text>
+        <rect class="cool" x="446" y="58" width="62" height="60" rx="5"/><text x="477" y="85" text-anchor="middle">rank 3</text><text x="477" y="100" text-anchor="middle" class="muted">3 thr</text>
+      </g>
+      <path class="arrow" d="M520 80 H568"/>
+      <rect class="box b" x="570" y="50" width="150" height="60" rx="8"/><text x="645" y="76" text-anchor="middle">checkpoints</text><text x="645" y="94" text-anchor="middle" font-size="11" class="muted">0, 1M, 2M … 100M</text>
+      <path class="arrow" d="M720 80 H768"/>
+      <rect class="box" x="770" y="50" width="115" height="60" rx="8"/><text x="827" y="76" text-anchor="middle">analysis</text><text x="827" y="94" text-anchor="middle" font-size="11" class="muted">laptop CPU/GPU</text>
+    </g>
+  </svg>
+  </div>
+
+  <h3>How we measure behaviour: clean/corrupted pairs</h3>
+  <p>Loss tells you how good a model is on average. To see <em>specific</em> skills we wrote 200 prompt pairs in four categories, 50 each. In each pair the two prompts differ in one detail, and that detail changes the correct next word. A model "passes" a prompt if it rates the correct word above the distractor. The <b>logit difference</b> (correct minus distractor) measures how confident it is, and it is the quantity that patching (§4) tries to restore.</p>
+  <div class="panel" id="pairs"></div>
+</section>
+
+<!-- ============ LEARNING ============ -->
+<section id="learning">
+  <h2><span class="num">2</span>What a model learns, and when</h2>
+  <p class="sub">The 9M baseline, measured at 16 snapshots from 0 to 100M tokens.</p>
+  <div class="panel">
+    <div class="chart" id="c-dev-wrap"><canvas id="c-dev"></canvas></div>
+    <figcaption>Validation loss (right axis, dashed) and diagnostic accuracy by category (left axis). The x-axis is tokens seen, on a log scale. Pronouns are learned first (96% by 6M tokens), then cause-and-effect (100% by 12M), then narrative consistency. Entity tracking stays near its starting level for the whole run.</figcaption>
+  </div>
+  <div class="callout"><b class="t">The plateau</b>Behaviour reaches its ceiling around <b>12M tokens</b> (84% accuracy). The remaining 88M tokens lower loss from 2.48 to 1.69 but raise diagnostic accuracy only from 0.84 to 0.86. Loss keeps improving on things these diagnostics don't measure, such as fluency and word choice.</div>
+  <p>A <b>logit lens</b> (decoding the residual stream at each layer as if it were the last) shows <em>where</em> each answer appears. The pronoun answer shows up suddenly at layer 2. The entity answer peaks at layer 6 and then the last layer <em>weakens</em> it. That was the first hint of the late-arrival story in §4.</p>
+</section>
+
+<!-- ============ MODELS ============ -->
+<section id="models">
+  <h2><span class="num">3</span>Seven models: size, architecture, seed</h2>
+  <div class="panel">
+    <div class="controls">Metric:
+      <button data-m="val_loss" class="on">Val loss</button>
+      <button data-m="diag">Diagnostic accuracy</button>
+      <button data-m="entity">Entity tracking</button>
+      <button data-m="order_gain">Natural-text order gain</button>
+    </div>
+    <div class="chart short"><canvas id="c-models"></canvas></div>
+    <figcaption>Blue: GPT-2-style blocks. Orange: modern (RoPE + SwiGLU + RMSNorm). The three 9M seeds differ by only 0.01 in loss but by 0.20 in entity-tracking accuracy (0.60–0.80), so a single run is not enough to judge entity tracking.</figcaption>
+  </div>
+  <div class="scroll"><table id="t-models"></table></div>
+  <p><b>Architecture beats seed.</b> Modern blocks lower loss by about 0.04 nats at both 9M and 18M. The 18M modern model is best on every metric. <b>RoPE models form strong previous-token heads early</b> (0.40–0.72 attention to the previous token by 2–4M tokens), even on random tokens. GPT-2-style models reach only 0.05–0.17 on random tokens, although the baseline has a 0.31 previous-token head on real text. So RoPE's advantage is previous-token attention that <em>doesn't depend on content</em>, which is what relative position encoding would predict.</p>
+</section>
+
+<!-- ============ PATCHING ============ -->
+<section id="patching">
+  <h2><span class="num">4</span>Finding the circuits: activation patching</h2>
+  <p class="sub">Which parts of the network carry the deciding detail to the answer position?</p>
+
+  <p><b>Activation patching</b> works like this. Run the model on the <em>corrupted</em> prompt (say, "blue ball"), where it predicts the wrong answer. Then copy in a single activation from the <em>clean</em> run ("red ball") and see how much of the correct answer comes back. A restoration of 1.0 means that one activation was enough to fix the prediction.</p>
+
+  <div class="panel">
+  <svg class="diagram" viewBox="0 0 900 250" role="img" aria-label="Where to patch">
+    <g font-size="13">
+      <text x="20" y="24" class="muted" font-size="12">positions →</text>
+      <g id="tok-row"></g>
+    </g>
+  </svg>
+  <div class="controls" style="margin-top:6px">Patch at:
+    <button data-pos="all">every position</button>
+    <button data-pos="changed" class="on">the changed token</button>
+    <button data-pos="final">the final position</button>
+  </div>
+  <div class="caption" id="pos-explain"></div>
+  </div>
+
+  <div class="callout fix"><b class="t">Correction: the "MLP0 circuit" was an artefact</b>Our first analysis patched every position at once and reported that the first MLP layer "restores 0.89 of the logit difference". But the first MLP's output at the changed token is essentially a copy of that token's embedding. Patching it at every position just <em>puts the clean word back</em>. The chart below separates the three cases. At the changed token, MLP0 restores 0.83–0.98 in all 7 models. At the final position, where an actual computation would have to happen, it restores only 0.07–0.11. MLP0 acts as an extended embedding, not a reasoning step. The original analysis also included 35 pairs whose two prompts had different lengths, so their positions didn't line up; those are now excluded.</div>
+
+  <div class="panel">
+    <div class="controls">Model: <select id="sel-mlp"></select></div>
+    <div class="chart short"><canvas id="c-mlp"></canvas></div>
+    <figcaption>Restoration from patching each layer's MLP output, by where it is patched (165 aligned pairs, all categories).</figcaption>
+  </div>
+
+  <h3>When does the information reach the answer position?</h3>
+  <p>Patching the whole residual stream at the <em>final</em> position, one layer at a time, shows the layer by which the deciding detail has arrived there. If restoration is near 0 at layer <i>L</i>, the information hasn't moved yet. If it is near 1, the information is already there.</p>
+  <div class="panel">
+    <div class="controls">Model: <select id="sel-resid"></select></div>
+    <div class="chart"><canvas id="c-resid"></canvas></div>
+    <figcaption>Final-position residual patching by layer (index 0 = embeddings). Pronoun information arrives across the middle layers. <b>Entity (colour) information arrives only in the last 1–2 layers</b>, which leaves almost no computation after it. RoPE models move it somewhat earlier.</figcaption>
+  </div>
+
+  <h3>Which head moves it?</h3>
+  <div class="panel">
+    <div class="controls">Model: <select id="sel-heads"></select> Category: <select id="sel-heads-cat"></select></div>
+    <div id="heatmap"></div>
+    <figcaption>Final-position restoration from patching each attention head's output. Rows are layers and columns are heads. In every model a single late head carries the entity information (s42 L6H3, s101 L7H6, s202 L7H0, 18m L8H0, 18m-modern L7H6). <b>The layout is the same across seeds, but the head that does the job is different each time.</b></figcaption>
+  </div>
+  <div class="callout"><b class="t">Why entity tracking fails</b>The baseline does shift its logits toward the mentioned colour in 100% of pairs, but it flips its top answer in only 1 of 50. The colour arrives late and through one head, and the push it gives isn't strong enough to overcome the model's default guess.</div>
+</section>
+
+<!-- ============ BACKUP ============ -->
+<section id="backup">
+  <h2><span class="num">5</span>Are there backup heads?</h2>
+  <p>In large models, knocking out an important head sometimes barely hurts, because a <em>backup</em> head starts doing the same job. We initially thought we saw this too, since single-head ablations rarely changed accuracy. To test it properly, we mean-ablated the top head (H1) for each model and category and measured exactly how much every <em>other</em> head's direct contribution to the answer changed. Backup heads would show up as a large positive change.</p>
+  <div class="panel">
+    <div class="chart"><canvas id="c-backup"></canvas></div>
+    <figcaption>Each point is one model × category (28 total). x: how much H1 contributed directly. y: how much all other heads' direct contribution changed when H1 was ablated. If backup heads existed, points would sit near the dashed line y = x, where the others make up for H1. Instead, everything is at or below zero. The largest rise for any single head is +0.17.</figcaption>
+  </div>
+  <div class="callout fix"><b class="t">Verdict: no backup heads</b>Accuracy survives ablation because the logit margins are large, not because anything compensates. For pronoun heads, ablating two heads together hurts <em>less</em> than the sum of ablating each one (sub-additive, −0.09 to −1.51), and removing H1 also <em>weakens</em> later heads. That suggests the heads are chained one after another, which is the opposite of backup.</div>
+</section>
+
+<!-- ============ INDUCTION ============ -->
+<section id="induction">
+  <h2><span class="num">6</span>Induction: can they copy?</h2>
+  <p>An <b>induction head</b> lets a model continue a repeated sequence: having seen "… A B … A", it predicts "B". In larger models this ability appears suddenly as a phase transition. The standard test uses <em>random</em> tokens repeated twice. On that test, none of our models ever learned to copy (accuracy ≈ 0.000). That led to our earlier claim that "100M tokens never forms induction heads", which turned out to be too strong.</p>
+
+  <p>So we tested on <em>natural</em> text instead. We took 128 held-out TinyStories passages of 100 tokens each and scored the model on the second half under three different first halves:</p>
+  <div class="two">
+    <div class="panel" style="font-size:15px">
+      <b>fresh</b>: an unrelated passage, then passage P<br>
+      <b>bag</b>: P with its tokens <em>shuffled</em>, then P<br>
+      <b>repeat</b>: P, then P again<br><br>
+      <code>copy gain = loss(fresh) − loss(repeat)</code><br>
+      <code>order gain = loss(bag) − loss(repeat)</code>
+    </div>
+    <div class="panel" style="font-size:15px">
+      The <b>bag</b> condition separates two effects. Having just seen the same <em>words</em> helps a lot (priming). Only an induction-like mechanism can also use their <em>order</em>. The order gain measures that second part: how much the model is copying the sequence rather than just reusing the vocabulary.
+    </div>
+  </div>
+  <div class="panel">
+    <div class="controls">Show:
+      <button data-ind="order_gain" class="on">Order gain (nats)</button>
+      <button data-ind="copy_gain">Copy gain (nats)</button>
+      <button data-ind="nat_attn">Induction attention, natural text</button>
+      <button data-ind="rand_attn">Induction attention, random tokens</button>
+    </div>
+    <div class="chart"><canvas id="c-ind"></canvas></div>
+    <figcaption>All seven models across their snapshots (log x). In the GPT-2-style models the order gain rises <b>gradually</b> to 0.14–0.18 nats between about 12M and 65M tokens, with no sudden jump. The 9M RoPE model nearly loses it (0.06). The 18M modern model is the only one whose random-token induction <em>attention</em> grows (0.03 → 0.11), but it still never copies random tokens.</figcaption>
+  </div>
+  <p>About two-thirds of the benefit from seeing a passage twice is plain word priming, which the shuffled prefix already provides. The order-dependent remainder is small but real, and it is carried by heads such as the baseline's L5H0 (0.146 induction attention on natural text).</p>
+</section>
+
+<!-- ============ GROKKING ============ -->
+<section id="grokking">
+  <h2><span class="num">7</span>Grokking modular addition</h2>
+  <p class="sub">Track 3a: a small transformer (2 layers, width 128) learns <code>a + b mod 97</code> from 35% of all pairs. Trained on a laptop GPU, $0.</p>
+  <p>The model memorises the training pairs within 200 steps, while validation accuracy stays low. A few hundred steps later it suddenly <b>generalises</b> ("groks"). This is a known phenomenon, and the explanation is that the network learns to represent numbers as waves (sines and cosines at a few frequencies) and does the addition by rotating those waves. We checked whether that holds for our model, and then confirmed it by removing the frequencies.</p>
+  <div class="panel">
+    <div class="chart"><canvas id="c-grok"></canvas></div>
+    <figcaption>Train accuracy, validation accuracy, and the share of embedding power in the top 5 Fourier frequencies. Validation jumps between steps 500 and 1000, and the frequency concentration rises along with it. The brief dips later (for example at step 3400) hit train <em>and</em> validation at the same time and recover quickly, so they are optimisation spikes rather than forgetting.</figcaption>
+  </div>
+  <div class="panel">
+    <div class="controls">Training step: <input type="range" id="sl-fourier" min="0" max="0" value="0"> <b id="lbl-fourier"></b></div>
+    <div class="chart short"><canvas id="c-fourier"></canvas></div>
+    <figcaption>Power of the number embeddings at each of the 48 Fourier frequencies. Drag the slider: the spectrum starts flat and ends up dominated by a few spikes, {11, 19, 22, 36, 18, 1, 44, 4}, which together hold 83% of the power.</figcaption>
+  </div>
+  <div class="panel">
+    <div class="chart short"><canvas id="c-ablate"></canvas></div>
+    <figcaption>Causal test on the final checkpoint. Removing the top 5 frequencies (61% of the power) destroys the model (1.000 → 0.016). Keeping <em>only</em> the 8 key frequencies keeps 0.999. Removing 5 random other frequencies changes nothing (1.000 over 20 draws).</figcaption>
+  </div>
+</section>
+
+<!-- ============ STATE TRACKING ============ -->
+<section id="state">
+  <h2><span class="num">8</span>State tracking: a failure that wasn't about depth</h2>
+  <p class="sub">Track 3b: follow 4 variables through a chain of SET / SWAP / INC operations, then answer a query.</p>
+  <div class="panel">
+    <div class="tokens" id="st-example"></div>
+    <div class="caption" id="st-explain" style="margin-top:12px"></div>
+  </div>
+  <p>Each question has a <b>dependency depth</b>: how many operations you must trace back through to find the answer. Depth 0 means the answer is just the initial value. Each INC adds a hop, a SWAP redirects the trace to the other variable, and a SET ends it. Our first run (4 layers, 6 operations, 50k fixed examples) stalled at about 20% accuracy. The tempting explanation was a <b>serial depth barrier</b>: 4 layers can't do 6 steps one after another. We tested that directly.</p>
+
+  <div class="panel">
+    <div class="two">
+      <div><div class="chart short"><canvas id="c-sweep-ops"></canvas></div><figcaption>4 layers, more operations: accuracy falls as the chain gets longer.</figcaption></div>
+      <div><div class="chart short"><canvas id="c-sweep-layers"></canvas></div><figcaption>6 operations, more layers: <b>no improvement</b> from 2 to 8 layers.</figcaption></div>
+    </div>
+    <figcaption>Mean of 2 seeds, 4,000 steps each (validation accuracy at the end of training). If depth were the limit, doubling the layers would help. It doesn't. Even depth-0 questions, which need no composition at all, are at 0.15–0.20 with 6 operations, compared with 1.00 with 2–4 operations. Training 3× longer just memorises: train 0.94, validation 0.15.</figcaption>
+  </div>
+
+  <h3>The control: fresh data every step</h3>
+  <p>If the problem is memorising a fixed dataset, an unlimited supply of new examples should fix it. We retrained the same 4-layer / 6-operation model with a new random batch at every step: 3.07M unique examples, none identical to a validation example.</p>
+  <div class="panel">
+    <div class="controls">Seed: <button data-seed="43" class="on">43</button><button data-seed="42">42</button></div>
+    <div class="chart"><canvas id="c-fresh"></canvas></div>
+    <figcaption>Validation accuracy by dependency depth during the fresh-data run. <b>Seed 43</b> sits on the ~0.25 plateau, then escapes around step 6k. It learns depth-0 first (0.16 → 1.00), then depth 1 (→ 0.82), then depth 2. Overall it reaches 0.59 at 12k steps and is still rising. <b>Seed 42</b> was still on the plateau at 12k steps.</figcaption>
+  </div>
+  <div class="callout fix"><b class="t">Verdict: the depth-barrier explanation is refuted</b>4 layers <em>can</em> learn 6-operation state tracking. The original failure was memorisation of the fixed 50k examples, combined with a long optimisation plateau whose length depends on the seed. When the model does escape, it learns the hops in order of depth. Still open: whether seed 42 eventually escapes, and how far the deeper hops get with longer training.</div>
+</section>
+
+<!-- ============ NEXT ============ -->
+<section id="next">
+  <h2><span class="num">9</span>Still running and not yet started</h2>
+  <h3>Track 2: 24M model, 3 domains, DiLoCo <span class="badge wait">training</span></h3>
+  <p>A 24M modern model is being trained on cosmopedia, fineweb-edu and Python code, using <b>DiLoCo</b> across 8 CPU workers. Each worker takes 50 local optimiser steps, then the workers average their changes in one "outer" step. 55 outer rounds give 360M tokens. Because the workers only need to communicate once per round, cheap CPU VMs with slow networking can train one model together.</p>
+  <div class="panel">
+  <svg class="diagram" viewBox="0 0 900 200" role="img" aria-label="DiLoCo diagram">
+    <g font-size="12">
+      <rect class="box a" x="360" y="14" width="180" height="46" rx="8"/><text x="450" y="35" text-anchor="middle">coordinator</text><text x="450" y="51" text-anchor="middle" class="muted" font-size="11">outer step: average Δθ (Nesterov)</text>
+      <g id="diloco-workers"></g>
+    </g>
+  </svg>
+  </div>
+  <p>Once it finishes, it will be evaluated with the same probes as Track 1: per-domain loss, random-token <em>and</em> natural-text induction, and code-vs-prose neuron modularity. The question is whether code and more varied text create the induction transition that TinyStories never did.</p>
+  <h3>Track 4: LLM-judged evaluation and automatic neuron labelling <span class="badge">not started</span></h3>
+  <p>This is planned, and waits on a separate budget decision.</p>
+</section>
+
+<!-- ============ CORRECTIONS ============ -->
+<section id="corrections">
+  <h2><span class="num">10</span>What we got wrong, and how we checked</h2>
+  <p>Several claims from earlier analysis sessions didn't hold up when tested more carefully. We kept the record here instead of quietly deleting them.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Original claim</th><th>Status</th><th>What showed it</th></tr></thead>
+    <tbody>
+      <tr><td>"MLP0 restores 0.893 of the logit diff" (read as a circuit)</td><td><b style="color:var(--bad)">Artefact</b></td><td>Patching at every position puts the token embedding back. At the final position MLP0 restores only 0.07–0.11. 35/200 pairs also had misaligned positions. (§4)</td></tr>
+      <tr><td>"Attention heads show redundancy / backup behaviour"</td><td><b style="color:var(--bad)">Not supported</b></td><td>Ablation-and-compensation test: other heads change by −0.90 to +0.11. (§5)</td></tr>
+      <tr><td>"100M tokens never forms induction heads"</td><td><b style="color:var(--accent-2)">Too strong</b></td><td>True for random tokens only. Natural-text order gain of 0.14–0.18 nats emerges gradually. (§6)</td></tr>
+      <tr><td>"Track 3B demonstrates the serial depth barrier"</td><td><b style="color:var(--bad)">Refuted</b></td><td>More layers don't help, depth-0 questions fail, longer training memorises, and with fresh data 4 layers learn it. (§8)</td></tr>
+      <tr><td>"GPT-2 learned positions stay at 0.05–0.12 previous-token attention"</td><td><b style="color:var(--accent-2)">Random tokens only</b></td><td>On real text the baseline has a 0.31 previous-token head (L3H4). (§3)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Rules we now follow</h3>
+  <ul>
+    <li>Patch at specific positions (the changed token or the final position), and only on pairs whose prompts have the same length.</li>
+    <li>Report random-token and natural-text induction separately, and give order gain in nats.</li>
+    <li>Claim backup heads only after an ablation-and-compensation test.</li>
+    <li>Break synthetic-task accuracy down by dependency depth, and run a fresh-data control before blaming architecture.</li>
+  </ul>
+  <h3>Known gaps</h3>
+  <ul>
+    <li>Only 2–3 seeds per setting, so there are no proper error bars.</li>
+    <li>The 18M models' loss and diagnostics are reported at 147M tokens, but the checkpoint analyses (patching, copying, backup heads) use the last downloaded snapshot, at 125M tokens.</li>
+    <li>In the narrative-consistency pairs the final token also changes, so they partly test that word itself.</li>
+    <li>Direct logit attribution covers only each head's direct path to the output, not paths through later layers.</li>
+  </ul>
+</section>
+
+<!-- ============ FIGURES ============ -->
+<section id="figures">
+  <h2><span class="num">11</span>Figure gallery</h2>
+  <p class="sub">The static figures produced by the analysis scripts (<code>results/figures/</code>). Click to enlarge.</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- ============ REPRODUCE ============ -->
+<section id="reproduce">
+  <h2><span class="num">12</span>Reproduce it</h2>
+  <pre><code># environment
+python -m venv .venv && .venv/bin/pip install -e .
+
+# Track 1 follow-ups (CPU; needs the checkpoints)
+PYTHONPATH=. .venv/bin/python scripts/followup_patching.py
+PYTHONPATH=. .venv/bin/python scripts/followup_copying.py
+PYTHONPATH=. .venv/bin/python scripts/backup_head_test.py
+
+# Track 3 (GPU recommended)
+PYTHONPATH=. python scripts/run_track3_depth_sweep.py
+PYTHONPATH=. python scripts/run_track3_fresh_data.py --seed 43
+PYTHONPATH=. python scripts/analyze_track3_fourier.py
+
+# rebuild this site's data from results/
+python scripts/build_site_data.py</code></pre>
+  <p>The full written report is in <a href="https://github.com/seshuthota/tiny-llm/blob/main/REPORT.md">REPORT.md</a>. The follow-up analyses are documented in <a href="https://github.com/seshuthota/tiny-llm/blob/main/results/followups/README.md">results/followups/README.md</a> and <a href="https://github.com/seshuthota/tiny-llm/blob/main/results_track3/README.md">results_track3/README.md</a>. Every chart on this page is drawn from <code>docs/data.js</code>, which <code>scripts/build_site_data.py</code> builds from those result files.</p>
+</section>
+
+</main>
+
+<footer>
+  Tiny LM research log · <a href="https://github.com/seshuthota/tiny-llm">github.com/seshuthota/tiny-llm</a> · Track 2 results will be added when training finishes.
+</footer>
+
+<div id="lightbox"><img alt=""></div>
+<script src="app.js"></script>
+</body>
+</html>

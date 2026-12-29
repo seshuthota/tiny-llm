@@ -1,0 +1,108 @@
+"""Extract compact chart data from results/ into docs/data.js and copy figures.
+
+Usage: python scripts/build_site_data.py
+"""
+import json
+import shutil
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+DOCS = REPO / "docs"
+CATS = ["entity_tracking", "pronoun_resolution", "causal_continuation", "narrative_consistency"]
+
+
+def load(p):
+    return json.load(open(REPO / p))
+
+
+def jsonl(p):
+    return [json.loads(l) for l in open(REPO / p) if l.strip()]
+
+
+def r(x, n=4):
+    return None if x is None else round(float(x), n)
+
+
+def main():
+    data = {}
+
+    # Track 1 summary table
+    data["track1"] = [
+        {
+            "name": m["name"], "params": m["params"], "tokens": m["tokens"],
+            "val_loss": r(m["val_loss"]), "diag": r(m["diag_overall_acc"]),
+            "entity": r(m["diag_entity_acc"]),
+            "by_cat": {c: r(v["accuracy"] if isinstance(v, dict) else v) for c, v in m["diag_by_category"].items()},
+        }
+        for m in load("results/track1_comparison.json")
+    ]
+
+    # Baseline developmental curve
+    dev = []
+    for row in jsonl("results/developmental_eval.jsonl"):
+        cl = row["diagnostics"]["clean"]
+        dev.append({
+            "tokens": row["tokens_seen"], "val_loss": r(row["val_loss"]), "acc": r(cl["accuracy"]),
+            **{c: r(cl["by_category"][c]["accuracy"]) for c in CATS},
+        })
+    data["baseline_dev"] = sorted(dev, key=lambda d: d["tokens"])
+
+    # Natural-text copying over checkpoints, all models
+    nat = load("results/followups/natural_text_copying.json")
+    data["copying"] = {
+        name: [{"tokens": c["tokens"], "order_gain": r(c["order_gain"]), "copy_gain": r(c["copy_gain"]),
+                "nat_attn": r(c["nat_induction_max"]), "rand_attn": r(c["rand_induction_max"]),
+                "loss_repeat": r(c["loss_repeat"]), "loss_bag": r(c["loss_bag"]), "loss_fresh": r(c["loss_fresh"])}
+               for c in rows]
+        for name, rows in nat.items()
+    }
+
+    # Position-specific patching: per-layer resid + MLP, and final-position head grids
+    pat = load("results/followups/patching_position_specific.json")
+    data["patching"] = {}
+    for name, p in pat.items():
+        data["patching"][name] = {
+            "n_aligned": p["n_aligned"],
+            "resid_changed": [{c: r(l[c]) for c in CATS} for l in p["resid"]["changed"]],
+            "resid_final": [{c: r(l[c]) for c in CATS} for l in p["resid"]["final"]],
+            "mlp_all": [r(l["overall"]) for l in p["mlp"]["all"]],
+            "mlp_changed": [r(l["overall"]) for l in p["mlp"]["changed"]],
+            "mlp_final": [r(l["overall"]) for l in p["mlp"]["final"]],
+            "heads_final": {c: [[r(h[c], 3) for h in layer] for layer in p["heads"]["final"]] for c in CATS},
+        }
+
+    # Backup-head test
+    bk = load("results/followups/backup_head_test.json")
+    data["backup"] = {
+        name: {c: {"H1": v["H1"], "H1_restore": v["H1_patch_restoration"], "H2": v["H2"],
+                   "ld": v["baseline"]["ld_mean"], "acc": v["baseline"]["acc"],
+                   "ld_drop_H1": v["ablate_H1"]["ld_drop"], "removed_direct_H1": v["ablate_H1"]["removed_direct"],
+                   "others_change_H1": v["ablate_H1"]["other_heads_dla_change"],
+                   "acc_H1": v["ablate_H1"]["acc"], "superadd": v["superadditivity"]}
+               for c, v in cats.items()}
+        for name, cats in bk.items()
+    }
+
+    # Track 3
+    data["grok"] = [{k: row.get(k) for k in ("step", "train_acc", "val_acc", "fourier_top5_frac")}
+                    for row in jsonl("results_track3/grokking_mod97/metrics.jsonl")]
+    data["fourier_ablation"] = load("results_track3/fourier_ablation.json")
+    data["depth_sweep"] = load("results_track3/depth_sweep.json")["runs"]
+    data["fresh"] = {}
+    for s in (42, 43):
+        d = load(f"results_track3/fresh_data_s{s}.json")
+        data["fresh"][s] = [{"step": h["step"], "val_acc": h["val_acc"],
+                             "by_depth": {k: v["acc"] for k, v in h["val_acc_by_dependency_depth"].items()}}
+                            for h in d["history"]]
+
+    DOCS.mkdir(exist_ok=True)
+    (DOCS / "data.js").write_text("window.DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
+    figs = DOCS / "figures"
+    figs.mkdir(exist_ok=True)
+    for f in (REPO / "results/figures").glob("*.png"):
+        shutil.copy2(f, figs / f.name)
+    print("wrote", DOCS / "data.js", (DOCS / "data.js").stat().st_size, "bytes")
+
+
+if __name__ == "__main__":
+    main()
