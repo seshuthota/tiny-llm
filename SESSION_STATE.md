@@ -68,7 +68,7 @@
     - Training 3× longer memorises: train 0.94, validation 0.15.
     - This points to a data/optimisation failure (50k fixed samples), not a depth limit.
     - With 2–4 ops, accuracy falls with each extra dependency hop (3 ops: 1.00 / 0.87 / 0.48 / 0.20).
-    - **Fresh-data control** (`results_track3/fresh_data_s{42,43}.json`): with a new batch every step, 4 layers / 6 ops **escapes the plateau** in seed 43 (validation 0.59 at 12k steps and rising; depth-0 1.00, depth-1 0.82). Seed 42 is still at 0.25. So the failure is memorisation plus a seed-dependent plateau, not depth.
+    - **Fresh-data control** (`results_track3/fresh_data_s{42,43}.json`, 12k steps; `fresh_data_30k_s{42,43}.json`, 30k steps): with a new batch every step, 4 layers / 6 ops **solves the task in both seeds** (validation 0.997 / 0.995 at 30k, depths 0–4 ≥ 0.96). There is a seed-dependent ~0.25 plateau first, with escape at about step 7k (s43) and 13k (s42); then hops are learned in depth order. So the failure was memorisation plus a plateau, not depth.
 - **Figure:** `results/figures/track3_grokking_and_state_tracking.png` (generated via `scripts/plot_track3.py`).
 - **Tests:** `.venv/bin/pytest -q` → **14 passed** (2026-12-29).
 
@@ -77,5 +77,5 @@
 ## 3. Exact Next Steps When Resuming
 1. ~~Confirm all Track 2 VMs are killed~~ **Done 2026-12-29: 0 sandboxes on the account.** Start no new paid cloud runs without the user's approval.
 2. **Optional Track 4:** auto-interpretability / LLM-judge story grading using the separate $50 AI-credit pool. Needs user approval.
-3. **Optional, $0 (local GPU):** longer (~30k-step) fresh-data state-tracking runs to see whether seed 42 escapes the plateau and how deep hops get. Track 2 follow-ups on the downloaded checkpoints: position-specific patching / ablation of L8H2, and whether random-token copying appears with longer sequences.
+3. ~~Optional $0 follow-ups~~ **Done 2026-12-29:** 30k-step fresh-data runs (both seeds solve it, see above); Track 2 head ablation and random-copy sweep (`scripts/track2_followups.py` → `results/track2/followups.json`: top 3 induction heads L8H2/L9H4/L9H5 carry 70–81% of order gain and 88% of random-token copy gain); random-token copying by loss for all models (`scripts/random_copy_all_models.py` → `results/followups/random_copy_by_loss.json`: weak but nonzero in every model, a correction of the "copy acc 0.000" claim). Written up in REPORT.md §2.5, §3.3, §4.5.
 4. **Final audit before Jan 2:** 0 running/paused project VMs; no secrets in the repo (git: https://github.com/seshuthota/tiny-llm, public).

@@ -87,4 +87,18 @@ Same 4-layer / 6-op model, optimiser and validation set as the sweep, but **ever
 - The fixed-50k-sample failure was memorisation (train 0.94 / val 0.15), **not** a depth barrier.
 - Seed 42 is still on the plateau at 12k steps. The time to escape varies a lot by seed, like a sudden **plateau → transition**, not a capacity limit.
 - This matches the 2–4-op runs: depth 0 is learned first, and each additional hop is learned later and less completely.
-- Not yet shown: whether seed 42 eventually escapes, and the final accuracy on depth ≥ 3. A longer run (e.g. 30k steps) or a curriculum would settle both.
+- Not yet shown at 12k steps: whether seed 42 eventually escapes, and the final accuracy on depth ≥ 3. The 30k-step runs below settle both.
+
+**30k-step runs (`fresh_data_30k_s{42,43}.json/.log`, 7.68M unique samples, 0 identical to a val sample):**
+
+| Step | s42 val (d0 / d1 / d2 / d3 / d4) | s43 val (d0 / d1 / d2 / d3 / d4) |
+|---|---|---|
+| 10,000 | 0.25 (0.21 / 0.34 / 0.19 / 0.16 / 0.14) | 0.48 (0.79 / 0.64 / 0.33 / 0.23 / 0.19) |
+| 14,000 | 0.35 (0.80 / 0.44 / 0.21 / 0.18 / 0.14) | 0.74 (1.00 / 0.98 / 0.59 / 0.29 / 0.20) |
+| 16,000 | 0.55 (1.00 / 0.76 / 0.33 / 0.25 / 0.17) | 0.91 (1.00 / 1.00 / 0.90 / 0.73 / 0.50) |
+| 20,000 | 0.65 (1.00 / 0.87 / 0.47 / 0.28 / 0.17) | 0.98 (1.00 / 0.99 / 0.98 / 0.98 / 0.81) |
+| 30,000 | **0.997** (1.00 / 1.00 / 1.00 / 0.99 / 0.97) | **0.995** (1.00 / 1.00 / 1.00 / 1.00 / 0.96) |
+
+- **Seed 42 escapes too**, at about step 13k, against about 7k for s43. Both seeds end at ≥ 0.995 validation accuracy. Depth 5 (14–18 questions) reaches 0.72–0.79.
+- Hops are learned strictly in order of depth after the escape.
+- **Final verdict:** 4 layers can do 6-op state tracking, including 4–5-hop answers. The original failure was memorisation plus a long, seed-dependent plateau.

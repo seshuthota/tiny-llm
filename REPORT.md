@@ -34,15 +34,16 @@ Sources: `results/track1_comparison.json`; `results/followups/natural_text_copyi
 3. **Why entity tracking fails:** in every model, the colour's information reaches the prediction position only in the last 1–2 layers, through a single head (§2.3). The model nudges its logits toward the mentioned colour in 100% of pairs but flips its answer in only 1/50 (baseline).
 4. **No backup heads.** Single-head ablations leave accuracy intact because logit margins are large, not because other heads compensate (§2.4).
 5. **Induction:**
-   - No model learns general random-token copying.
+   - No model copies random tokens *reliably* (top-1 ≤ 0.005 on uniform ids). Measured by loss against a fresh-segment control, though, every model has a weak random-token copying signal: 0.08–0.74 nats in Track 1, 1.1–2.0 nats in Track 2 (§2.5, §4.5). The earlier "0.000 copy accuracy" result hid this.
    - All learn a weak, **gradually** emerging, order-dependent copying of *natural* text, about 0.15–0.18 nats (baseline L5H0 reaches 0.146 induction attention on natural text).
    - RoPE at 9M nearly eliminates it (0.06).
    - 18m-modern develops random-token induction *attention* (0.11) without any copying (§2.5).
-   - With code and web text (Track 2, 24M), order gain reaches 0.44 / 0.71 / 1.02 nats (cosmopedia / fineweb-edu / Python) and random-token induction attention reaches 0.28 (L8H2). Both grow gradually from about 130M tokens. Random-token copy accuracy is still only 0.004 at 360M tokens (§4).
+   - With code and web text (Track 2, 24M), order gain reaches 0.44 / 0.71 / 1.02 nats (cosmopedia / fineweb-edu / Python) and random-token induction attention reaches 0.28 (L8H2). Both grow gradually from about 130M tokens. Random-token copy accuracy is still only 0.004 at 360M tokens.
+   - Mean-ablating the top 3 induction heads (L8H2, L9H4, L9H5) removes 70–81% of the natural-text order gain and 88% of the random-token copy gain; random control heads change neither (§4.5).
 6. **Grokking (mod-97 addition)** generalises between steps 500 and 1000 using a sparse Fourier code. Ablating the top 5 frequencies drops validation accuracy from 1.00 to 0.016. Keeping only 8 frequencies retains 0.999 (§3.2).
 7. **State tracking:** the "serial depth barrier" explanation is refuted.
    - With 50k fixed samples, extra layers don't help, and with 6 ops the model fails even the questions that need no composition.
-   - With fresh data every step, the same 4-layer model escapes the plateau in one of two seeds (validation 0.59 and rising) and learns hops in order of depth (§3.1, §3.3).
+   - With fresh data every step, the same 4-layer model **solves the task in both seeds**: validation 0.997 and 0.995 at 30k steps, with depths 0–4 at ≥ 0.96. Each seed first sits on a ~0.25 plateau of seed-dependent length (escape at about step 7k and 13k), then learns hops in order of depth (§3.1, §3.3).
 
 ---
 
@@ -108,6 +109,26 @@ Method: 128 held-out TinyStories passages, 100 tokens each, scored on their seco
 - 9m-modern: 0.06.
 - 18m-modern is the only model whose random-token induction attention rises (0.03 → 0.11, 25–80M tokens), but its random-token copy accuracy stays at 0.000.
 
+**Random-token copying measured by loss** (`scripts/random_copy_all_models.py` → `results/followups/random_copy_by_loss.json`; final checkpoints, 128 sequences):
+- The second copy of a random segment is compared with a *new* random segment after the same prefix: `copy gain = loss(new) − loss(repeat)`. This control matters: on uniform token ids the models are confidently wrong (loss 11–14 nats, above the ln V ≈ 9.2–9.7 of uniform guessing), so "loss dropped from the first copy" alone would be misleading.
+- Copy gain on uniform ids at segment length 16 / 32 / 64 (nats):
+
+  | Model | S=16 | S=32 | S=64 | Unigram-sampled ids, S=16 |
+  |---|---|---|---|---|
+  | baseline-9m-s42 | 0.57 | 0.31 | 0.17 | 1.41 |
+  | t1-3m | 0.74 | 0.36 | 0.25 | 1.38 |
+  | t1-9m-s101 | 0.61 | 0.38 | 0.19 | 1.33 |
+  | t1-9m-s202 | 0.65 | 0.29 | 0.20 | 1.34 |
+  | t1-9m-modern | 0.30 | 0.15 | 0.08 | 1.00 |
+  | t1-18m | 0.63 | 0.32 | 0.19 | 1.54 |
+  | t1-18m-modern | 0.49 | 0.29 | 0.18 | 1.15 |
+  | t2-24m-diloco (§4.5) | 2.03 | 1.58 | 1.14 | 2.75 |
+
+- So every TinyStories model raises the probability of the repeated random token. The median rank of the correct token improves from about 5,000 to 3,200–4,700 of 10,000, but it almost never reaches the top (top-1 ≤ 0.002, top-5 ≤ 0.005).
+- The gain shrinks as segments get longer, and does not grow with model size. 9m-modern again has the least.
+- With ids drawn from real-text token frequencies the effect is larger: top-1 0.03–0.05 vs 0.02 for a new segment.
+- **Correction:** "random-token copying stays at 0" was a property of the top-1 accuracy metric, not of the models. The accurate statement is that copying of random tokens is weak and unreliable, not absent.
+
 ---
 
 ## 3. Track 3: synthetic reasoning (local GPU, $0)
@@ -121,7 +142,7 @@ Grid: n_layer=4 × n_ops ∈ {2,3,4,6} and n_ops=6 × n_layer ∈ {2,4,6,8}, 2 s
 - **With 4 layers, validation accuracy falls as ops increase:** 0.98 (2 ops), 0.83 (3), 0.48 (4), 0.20 (6).
 - **At 6 ops, every depth from 2 to 8 layers stays at 0.19–0.22.** Depth-0 questions (answer = initial value) are also at 0.15–0.20, against 1.00 with 2–4 ops.
 - **Training 3× longer memorises:** train 0.94, validation 0.15.
-- **Fresh data every step** (§3.3) makes 6 ops learnable at 4 layers in one of two seeds.
+- **Fresh data every step** (§3.3) makes 6 ops fully learnable at 4 layers (both seeds ≥ 0.995).
 
 ### 3.2 Mod-97 grokking: sparse Fourier circuit, causally verified
 ![fourier](results/figures/track3_fourier_spectrum.png)
@@ -142,13 +163,24 @@ Source: `results_track3/README.md` §1.2, `results_track3/fourier_ablation.json`
 The results are the same whether the input embedding alone or the tied unembedding is edited too. After grokking there are brief collapses in both train and validation accuracy (step 3400: 0.50 / 0.46), which recover within a few hundred steps. They are optimisation spikes.
 
 ### 3.3 Fresh-data control for state tracking
-Source: `scripts/run_track3_fresh_data.py`, `results_track3/fresh_data_s{42,43}.json`.
+Source: `scripts/run_track3_fresh_data.py`, `results_track3/fresh_data_30k_s{42,43}.json` (30k steps). The earlier 12k-step runs are `fresh_data_s{42,43}.json`.
 
-Same 4-layer / 6-op model, but every batch is new: 3.07M unique samples, none matching the validation set.
-- **Seed 43** escapes the ~0.25 plateau at about step 6k. It learns depth-0 retrieval first (0.16 → 1.00), then depth 1 (→ 0.82). Validation accuracy is **0.59 at 12k steps and still rising**.
-- **Seed 42** is still on the plateau at 12k steps.
+Same 4-layer / 6-op model, but every batch is new: 30,000 steps × 256 = 7.68M unique samples, none matching a validation sample.
 
-So the fixed-data failure was memorisation plus a long, seed-dependent optimisation plateau, not a depth barrier. Hops are learned in order of depth.
+| Step | s42 val (d0 / d1 / d2 / d3 / d4) | s43 val (d0 / d1 / d2 / d3 / d4) |
+|---|---|---|
+| 10,000 | 0.25 (0.21 / 0.34 / 0.19 / 0.16 / 0.14) | 0.48 (0.79 / 0.64 / 0.33 / 0.23 / 0.19) |
+| 14,000 | 0.35 (0.80 / 0.44 / 0.21 / 0.18 / 0.14) | 0.74 (1.00 / 0.98 / 0.59 / 0.29 / 0.20) |
+| 16,000 | 0.55 (1.00 / 0.76 / 0.33 / 0.25 / 0.17) | 0.91 (1.00 / 1.00 / 0.90 / 0.73 / 0.50) |
+| 20,000 | 0.65 (1.00 / 0.87 / 0.47 / 0.28 / 0.17) | 0.98 (1.00 / 0.99 / 0.98 / 0.98 / 0.81) |
+| 25,000 | 0.99 (1.00 / 1.00 / 0.98 / 0.97 / 0.91) | 0.99 (1.00 / 1.00 / 1.00 / 0.99 / 0.90) |
+| 30,000 | **0.997** (1.00 / 1.00 / 1.00 / 0.99 / 0.97) | **0.995** (1.00 / 1.00 / 1.00 / 1.00 / 0.96) |
+
+- **Both seeds solve 6-op state tracking with 4 layers.** Depth 5 (14–18 validation questions) reaches 0.72–0.79.
+- Each seed first sits on a ~0.25 plateau. Its length depends on the seed: the escape comes at about step 7k for s43 and 13k for s42. A 12k-step run had looked like "s42 never learns".
+- After escaping, hops are learned strictly in order: depth 0, then 1, then 2, and so on, each a few thousand steps after the previous one.
+
+So the fixed-data failure was memorisation (50k samples, train 0.94 / val 0.15) plus a long, seed-dependent plateau. It was not a depth or capacity limit: 4 layers handle answers that need 4–5 dependency hops.
 
 ---
 
@@ -202,6 +234,44 @@ The samples have the shape of each domain but no coherence. "In physics, Newton'
 
 ---
 
+### 4.5 Follow-ups: which heads do the copying, and how strong is random-token copying?
+
+Sources: `scripts/track2_followups.py` → `results/track2/followups.json`; `scripts/random_copy_all_models.py`.
+
+**Head ablation.** Each head's output (`attn_z`) is replaced by its mean over 96 natural-text sequences from all three domains. Natural-text probes as in §4.2. Random-token copy gain uses 64-token uniform-id segments against a fresh-segment control.
+
+| Ablated heads | Order gain: cosmo / fineweb / Python | Val loss: cosmo / fineweb / Python | Random-token copy gain |
+|---|---|---|---|
+| none | 0.44 / 0.71 / 1.02 | 3.31 / 4.42 / 3.63 | 1.14 |
+| L8H2 (top induction) | 0.31 / 0.46 / 0.62 | 3.32 / 4.45 / 3.73 | 0.66 |
+| L8H2 + L9H4 + L9H5 (top 3 induction) | **0.13 / 0.18 / 0.19** | 3.38 / 4.53 / **3.94** | **0.14** |
+| L7H0 (top prev-token, 0.82) | 0.36 / 0.55 / 0.82 | 3.33 / 4.44 / 3.66 | 0.78 |
+| L7H0 + L5H3 (top 2 prev-token) | 0.34 / 0.51 / 0.75 | 3.36 / 4.47 / 3.69 | 0.74 |
+| 8 random single heads (range) | 0.43–0.46 / 0.71–0.72 / 1.02–1.05 | +0.00–0.03 | 1.14–1.21 |
+| 3 random heads together | 0.47 / 0.73 / 1.07 | 3.35 / 4.43 / 3.68 | 1.21 |
+
+- **Three late heads (L8H2, L9H4, L9H5) carry most of the in-context copying.** Ablating them removes 70–81% of the natural-text order gain and 88% of the random-token copy gain. Matched random heads do nothing.
+- Python is the domain that depends on them most: its validation loss rises by 0.31 nats, against 0.07 for cosmopedia.
+- The previous-token heads matter less: removing the top two takes 22–27% of the order gain. Other heads probably share the previous-token role (5 heads have prev-token scores of 0.58–0.82).
+
+**Random-token copying vs segment length, token distribution and training** (fresh-segment control):
+
+| Setting (final checkpoint unless stated) | Copy gain (nats) | Top-1 acc: repeat / new | Median rank of target: repeat / new |
+|---|---|---|---|
+| Uniform ids, S=8 | 2.24 | 0.004 / 0.000 | 3,204 / 8,268 |
+| Uniform ids, S=32 | 1.58 | 0.004 / 0.000 | 4,391 / 8,147 |
+| Uniform ids, S=127 | 0.70 | 0.002 / 0.000 | 6,530 / 8,052 |
+| Unigram ids, S=16 | 2.75 | 0.095 / 0.014 | 172 / 1,768 |
+| Unigram ids, S=16, three copies | 3.20 | 0.126 / 0.014 | 104 / 1,684 |
+| Uniform ids, S=32, at round 20 / 30 / 40 / 55 | 0.22 / 0.41 / 0.91 / 1.58 | — | — |
+
+- Random-token copying is real and grows steadily through training, roughly in step with L8H2's attention (0.08 → 0.39 at S=32). There is no jump.
+- It is strongest for short segments and fades with distance. A third copy helps a little.
+- On tokens drawn from real-text frequencies it reaches 9–13% top-1 accuracy (a new segment gets 1.4%). On uniform ids, top-1 stays below 1%. Rare token ids are hard for the model to produce at all: even with the copy signal, their median rank is in the thousands.
+- So the model has a working but weak, distance-limited induction mechanism. The "0.004 copy accuracy" figure understates it.
+
+---
+
 ## 5. Track 4: LLM-judge and automated neuron labelling
 
 *Not run. It needs the separate $50 AI-credit pool and the user's approval.*
@@ -214,14 +284,16 @@ The samples have the shape of each domain but no coherence. "In physics, Newton'
 |---|---|---|
 | "MLP0 restores 0.893 of the logit diff", read as a circuit | **Artefact**: all-positions patching re-inserts the token embedding; also misaligned 35/200 unequal-length pairs | §2.3; `results/followups/README.md` §1 |
 | "Attention heads show redundancy/backup behaviour" | **Not supported**: no compensation; accuracy holds because of large margins | §2.4 |
-| "100M tokens never forms induction heads" | **Too strong**: only true for random tokens; natural-text induction exists and emerges gradually | §2.5 |
+| "100M tokens never forms induction heads" | **Too strong**: natural-text induction exists and emerges gradually; even on random tokens there is a weak copy signal by loss | §2.5 |
+| "Random-token copy accuracy 0.000 → no random-token copying" | **Metric artefact**: by loss against a fresh-segment control, Track 1 models gain 0.08–0.74 nats and Track 2 1.1–2.0 nats; copying is weak and unreliable, not absent | §2.5, §4.5 |
 | "TinyStories lacks pressure for general induction" (Track 1 analysis) | **Partly confirmed**: with code and web text (Track 2), random-token induction attention reaches 0.28 and order gain 0.44–1.02 nats, but random-token copying still fails (0.004) | §2.5, §4.2 |
-| "Track 3B demonstrates the serial depth barrier" | **Refuted**: extra layers don't help, depth-0 questions fail, longer training memorises; with fresh data, 4 layers learns 6 ops (seed 43: 0.59 and rising) | §3.1, §3.3 |
+| "Track 3B demonstrates the serial depth barrier" | **Refuted**: extra layers don't help, depth-0 questions fail, longer training memorises; with fresh data, 4 layers learns 6 ops (both seeds ≥ 0.995 at 30k steps, depths 0–4 ≥ 0.96) | §3.1, §3.3 |
 | "GPT-2 learned positions stay at 0.05–0.12 prev-token" | True on random tokens only; the baseline has a 0.31 prev-token head on real text | §2.2 |
 
 **Methodology rules adopted:**
 - Patch at specific positions, on equal-length pairs only.
 - Separate random-token from natural-text induction, and report order gain in nats.
+- Measure copying by loss against a fresh-segment control, not only by top-1 accuracy.
 - Claim backup heads only after an ablation-and-compensation test.
 - Break synthetic-task accuracy down by dependency depth.
 

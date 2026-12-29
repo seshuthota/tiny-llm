@@ -94,3 +94,30 @@ For each model and category, the top two heads by final-position patching are me
 - Phase 3 saw accuracy barely change under single-head ablation because the **margins are large**, not because of backups. For example, s101 pronoun LD falls 6.63 → 2.42, a 64% cut, and accuracy stays at 1.00. Entity accuracy is dominated by the colour prior, so removing the mover head lowers LD (−0.15 to −0.49) but hardly changes accuracy.
 - **Pronoun heads combine sub-additively.** Ablating both H1 and H2 costs less than the sum of the two separate drops (superadditivity −0.09 to −1.51). In 3m, s101 and s202, ablating H1 also *reduces* other heads' DLA (−0.43 to −0.90). That points to **serial composition**: downstream heads read H1's output. It is the opposite of a backup.
 - Caveat: DLA only covers the direct path. Compensation through MLPs would show up as LD drop < H1 DLA. That happens only weakly: 18m causal, 0.76 vs 0.92.
+
+## 5. Random-token copying measured by loss (`scripts/random_copy_all_models.py` → `random_copy_by_loss.json`)
+
+The Phase 3 and Track 1 probes report random-token **top-1 copy accuracy**, which is 0.000–0.0005 in every Track 1 model. That metric only counts a hit when the copied token is the model's single best guess. This probe asks instead whether the model raises the probability of the repeated token at all.
+
+Method (final checkpoint of each run, 128 sequences, 2 copies):
+- Score the second copy of a random segment.
+- Control: a *new* random segment after the same first copy. `copy_gain = loss(new) − loss(repeat)`.
+- The control is needed because on uniform random ids the models are confidently wrong: loss is 11–14 nats, above ln V. A drop from the first copy alone would partly be the model "giving up" on its priors.
+- Two token distributions: uniform ids (10…V), and ids sampled from real-text token frequencies (TinyStories validation stories for Track 1; the three Track 2 val sets for Track 2).
+
+Results (uniform ids, copy gain in nats; median rank of the target, repeat vs new, at S=16):
+
+| Model | S=16 | S=32 | S=64 | Median rank S=16 | Unigram ids S=16 |
+|---|---|---|---|---|---|
+| baseline-9m-s42 | 0.57 | 0.31 | 0.17 | 3,453 / 4,844 | 1.41 |
+| t1-3m | 0.74 | 0.36 | 0.25 | 3,302 / 5,100 | 1.38 |
+| t1-9m-s101 | 0.61 | 0.38 | 0.19 | 3,229 / 4,990 | 1.33 |
+| t1-9m-s202 | 0.65 | 0.29 | 0.20 | 3,314 / 4,995 | 1.34 |
+| t1-9m-modern | 0.30 | 0.15 | 0.08 | 3,955 / 4,998 | 1.00 |
+| t1-18m | 0.63 | 0.32 | 0.19 | 3,329 / 4,986 | 1.54 |
+| t1-18m-modern | 0.49 | 0.29 | 0.18 | 3,479 / 5,005 | 1.15 |
+| t2-24m-diloco | 2.03 | 1.58 | 1.14 | 3,744 / 8,255 (V=16k) | 2.75 |
+
+- **Correction to §2:** "random-token copying stays at 0" is a property of the top-1 metric. Every model has a weak random-token copy signal. It shrinks with segment length, does not grow with Track 1 model size, and is smallest in 9m-modern (matching its low natural-text order gain).
+- Top-1 stays at ≤ 0.002 (uniform ids) for Track 1, and 0.03–0.05 vs ~0.02 for unigram ids. So the copying is real but unreliable.
+- Track 2 is 2–4× stronger, and ablating its top 3 induction heads removes 88% of it (`results/track2/followups.json`, REPORT.md §4.5).

@@ -90,7 +90,8 @@ def main():
     data["depth_sweep"] = load("results_track3/depth_sweep.json")["runs"]
     data["fresh"] = {}
     for s in (42, 43):
-        d = load(f"results_track3/fresh_data_s{s}.json")
+        f30 = REPO / f"results_track3/fresh_data_30k_s{s}.json"
+        d = load(f30.relative_to(REPO) if f30.exists() else f"results_track3/fresh_data_s{s}.json")
         data["fresh"][s] = [{"step": h["step"], "val_acc": h["val_acc"],
                              "by_depth": {k: v["acc"] for k, v in h["val_acc_by_dependency_depth"].items()}}
                             for h in d["history"]]
@@ -122,6 +123,24 @@ def main():
             prev = json.loads((DOCS / "data.js").read_text()[len("window.DATA = "):-2])
             if "outer" in prev.get("track2", {}):
                 data["track2"]["outer"] = prev["track2"]["outer"]
+
+    fp = REPO / "results/track2/followups.json"
+    if fp.exists() and "track2" in data:
+        f = json.load(open(fp))
+        data["track2"]["ablation"] = [
+            {"name": k, "heads": v["heads"], "order_gain": {d: x["order_gain"] for d, x in v["natural"].items()},
+             "val_loss": v["val_loss"], "rand_copy": v["random_copy_64"]["copy_gain"]}
+            for k, v in f["ablation"].items()]
+        data["track2"]["rand_sweep"] = [
+            {k: r[k] for k in ("round", "tokens", "dist", "seg_len", "n_rep", "copy_gain", "acc_last", "acc_last_fresh",
+                               "median_rank_last", "median_rank_last_fresh", "max_induction")}
+            for r in f["random_copy_sweep"]]
+    rp = REPO / "results/followups/random_copy_by_loss.json"
+    if rp.exists():
+        data["rand_copy_all"] = {
+            name: [{k: r[k] for k in ("dist", "seg_len", "copy_gain", "acc_last", "top5_last", "median_rank_last", "median_rank_last_fresh")}
+                   for r in v["rows"]]
+            for name, v in json.load(open(rp)).items()}
 
     DOCS.mkdir(exist_ok=True)
     (DOCS / "data.js").write_text("window.DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")

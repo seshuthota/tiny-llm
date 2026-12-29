@@ -401,6 +401,67 @@
     }).join('') + '<div class="caption">Prompt in bold, then the model’s continuation at 360M tokens. The text has the shape of the domain (headings, physics vocabulary, history phrasing) but no factual or logical coherence. The code prompt drifts into prose after one line.</div>';
   }
 
+  /* ---------- §6 random-token copying by loss, all models ---------- */
+  if (D.rand_copy_all) {
+    const names = [...MODELS, 't2-24m-diloco'].filter((n) => D.rand_copy_all[n]);
+    const SC = { 16: C.accent2, 32: C.accent, 64: C.muted };
+    const rc = new Chart(document.getElementById('c-randcopy'), {
+      type: 'bar', data: { labels: names, datasets: [] },
+      options: { plugins: { tooltip: { callbacks: { afterLabel: (it) => { const r = it.raw && it.dataset.rows[it.dataIndex]; return r ? `top-1 ${r.acc_last.toFixed(3)} · median rank ${r.median_rank_last} vs ${r.median_rank_last_fresh}` : ''; } } } },
+        scales: { y: { min: 0, title: { display: true, text: 'copy gain (nats)' } } } },
+    });
+    function drawRC(dist) {
+      rc.data.datasets = [16, 32, 64].map((S) => {
+        const rows = names.map((n) => D.rand_copy_all[n].find((r) => r.dist === dist && r.seg_len === S));
+        return { label: `segment length ${S}`, data: rows.map((r) => r.copy_gain), rows, backgroundColor: SC[S], borderRadius: 3 };
+      });
+      rc.update();
+    }
+    drawRC('uniform');
+    group('#induction button[data-rc]', 'rc', drawRC);
+  }
+
+  /* ---------- §9 Track 2 ablation + random copy sweep ---------- */
+  if (D.track2 && D.track2.ablation) {
+    const AB = D.track2.ablation;
+    const base = AB.find((a) => a.name === 'none');
+    const DOM = ['cosmopedia', 'fineweb', 'python'];
+    const DOMC = { cosmopedia: '#0f6e8c', fineweb: '#8a5cb8', python: '#c2571a' };
+    const DOMN = { cosmopedia: 'cosmopedia', fineweb: 'fineweb-edu', python: 'Python' };
+    const label = (a) => a.name === 'none' ? 'no ablation' : a.name.replace(/_/g, ' ');
+    const ab = new Chart(document.getElementById('c-ablate2'), {
+      type: 'bar', data: { labels: AB.map(label), datasets: [] },
+      options: { indexAxis: 'y', scales: { x: { min: 0, title: { display: true, text: '' } }, y: { ticks: { font: { size: narrow ? 9 : 11 } } } } },
+    });
+    function drawAB(k) {
+      if (k === 'rand') {
+        ab.data.datasets = [{ label: 'random-token copy gain (64-token segments)', data: AB.map((a) => a.rand_copy), backgroundColor: AB.map((a) => a.name.startsWith('random') ? C.muted : a.name === 'none' ? C.ink : C.accent2) }];
+        ab.options.scales.x.title.text = 'copy gain (nats)'; ab.options.scales.x.min = 0;
+      } else if (k === 'order') {
+        ab.data.datasets = DOM.map((d) => ({ label: DOMN[d], data: AB.map((a) => a.order_gain[d]), backgroundColor: DOMC[d] }));
+        ab.options.scales.x.title.text = 'natural-text order gain (nats)'; ab.options.scales.x.min = 0;
+      } else {
+        ab.data.datasets = DOM.map((d) => ({ label: DOMN[d], data: AB.map((a) => +(a.val_loss[d] - base.val_loss[d]).toFixed(3)), backgroundColor: DOMC[d] }));
+        ab.options.scales.x.title.text = 'validation loss increase vs no ablation (nats)'; ab.options.scales.x.min = 0;
+      }
+      ab.update();
+    }
+    drawAB('order');
+    group('#track2 button[data-ab]', 'ab', drawAB);
+
+    const fin = D.track2.rand_sweep.filter((r) => r.round === 55);
+    const mk = (dist, rep, col, dash) => ({
+      label: `${dist === 'uniform' ? 'uniform ids' : 'real-text-frequency ids'}, ${rep} copies`,
+      data: fin.filter((r) => r.dist === dist && r.n_rep === rep).map((r) => ({ x: r.seg_len, y: r.copy_gain })),
+      borderColor: col, backgroundColor: col, borderDash: dash, pointRadius: 3, tension: 0.15,
+    });
+    new Chart(document.getElementById('c-t2-sweep'), {
+      type: 'line',
+      data: { datasets: [mk('uniform', 2, C.accent, []), mk('uniform', 3, C.accent, [5, 4]), mk('unigram', 2, C.accent2, []), mk('unigram', 3, C.accent2, [5, 4])] },
+      options: { scales: { x: { type: 'logarithmic', min: 7, max: 140, title: { display: true, text: 'segment length (tokens)' }, afterBuildTicks: (ax) => { ax.ticks = [8, 16, 32, 64, 127].map((v) => ({ value: v })); }, ticks: { callback: (v) => v } }, y: { min: 0, title: { display: true, text: 'copy gain (nats)' } } } },
+    });
+  }
+
   /* ---------- gallery ---------- */
   const FIGS = [
     ['loss_curve', 'Baseline 9M loss curve'], ['diagnostic_emergence', 'Diagnostic accuracy by category over training'],

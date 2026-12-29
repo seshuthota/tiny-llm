@@ -48,10 +48,10 @@
     <div class="card"><span class="big">~12M</span>tokens is where behaviour stops improving, even though loss keeps falling for another 88M tokens.</div>
     <div class="card"><span class="big">1 head</span>in the last 1–2 layers carries "what colour was the ball?" to the answer position. That arrives too late, which is why entity tracking fails.</div>
     <div class="card"><span class="big">0</span>backup heads. Models survive single-head ablation because their margins are large, not because other heads take over.</div>
-    <div class="card"><span class="big">0.15 → 1.0 nats</span>of order-dependent copying: TinyStories models vs the 24M code-and-web model. It emerges gradually in both, and no model learns random-token copying.</div>
+    <div class="card"><span class="big">0.15 → 1.0 nats</span>of order-dependent copying: TinyStories models vs the 24M code-and-web model. It emerges gradually in both. Random-token copying is weak in every model, but not zero.</div>
     <div class="card"><span class="big">8 of 48</span>Fourier frequencies run the mod-97 addition circuit. Removing the top 5 drops accuracy from 100% to 1.6%.</div>
-    <div class="card warn"><span class="big">Refuted</span>the "serial depth barrier" story for state tracking. It was memorisation plus a long plateau; with fresh data, 4 layers learn it.</div>
-    <div class="card warn"><span class="big">3</span>of our own early claims retracted: the MLP0 "circuit", "backup heads", and "no induction at all".</div>
+    <div class="card warn"><span class="big">Refuted</span>the "serial depth barrier" story for state tracking. It was memorisation plus a long plateau; with fresh data, 4 layers solve it (99.5%+).</div>
+    <div class="card warn"><span class="big">4</span>of our own early claims retracted: the MLP0 "circuit", "backup heads", "no induction at all", and "zero random-token copying".</div>
   </div>
   <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 CPU workers (360M tokens). <b>Track 4</b> (LLM-judged evaluations) has not been run.</p>
 </section>
@@ -234,7 +234,7 @@
 <!-- ============ INDUCTION ============ -->
 <section id="induction">
   <h2><span class="num">6</span>Induction: can they copy?</h2>
-  <p>An <b>induction head</b> lets a model continue a repeated sequence: having seen "… A B … A", it predicts "B". In larger models this ability appears suddenly as a phase transition. The standard test uses <em>random</em> tokens repeated twice. On that test, none of our models ever learned to copy (accuracy ≈ 0.000). That led to our earlier claim that "100M tokens never forms induction heads", which turned out to be too strong.</p>
+  <p>An <b>induction head</b> lets a model continue a repeated sequence: having seen "… A B … A", it predicts "B". In larger models this ability appears suddenly as a phase transition. The standard test uses <em>random</em> tokens repeated twice. On that test, none of our models ever got the copied token as their top guess (accuracy ≈ 0.000). That led to our earlier claim that "100M tokens never forms induction heads", which turned out to be too strong in two ways, shown below.</p>
 
   <p>So we tested on <em>natural</em> text instead. We took 128 held-out TinyStories passages of 100 tokens each and scored the model on the second half under three different first halves:</p>
   <div class="two">
@@ -257,9 +257,21 @@
       <button data-ind="rand_attn">Induction attention, random tokens</button>
     </div>
     <div class="chart"><canvas id="c-ind"></canvas></div>
-    <figcaption>All seven models across their snapshots (log x). In the GPT-2-style models the order gain rises <b>gradually</b> to 0.14–0.18 nats between about 12M and 65M tokens, with no sudden jump. The 9M RoPE model nearly loses it (0.06). The 18M modern model is the only one whose random-token induction <em>attention</em> grows (0.03 → 0.11), but it still never copies random tokens.</figcaption>
+    <figcaption>All seven models across their snapshots (log x). In the GPT-2-style models the order gain rises <b>gradually</b> to 0.14–0.18 nats between about 12M and 65M tokens, with no sudden jump. The 9M RoPE model nearly loses it (0.06). The 18M modern model is the only one whose random-token induction <em>attention</em> grows (0.03 → 0.11), but it still never copies random tokens reliably (see below).</figcaption>
   </div>
   <p>About two-thirds of the benefit from seeing a passage twice is plain word priming, which the shuffled prefix already provides. The order-dependent remainder is small but real, and it is carried by heads such as the baseline's L5H0 (0.146 induction attention on natural text).</p>
+
+  <h3>Random tokens: a weak copy signal that accuracy hid</h3>
+  <p>Top-1 accuracy only counts a hit when the copied token is the model's single best guess. A fairer test compares the loss on a repeated random segment with the loss on a <em>new</em> random segment after the same prefix. This control matters: on random token ids the models are confidently wrong (11–14 nats, worse than uniform guessing), so "lower loss than the first copy" alone would mislead.</p>
+  <div class="panel">
+    <div class="controls">Token ids:
+      <button data-rc="uniform" class="on">uniform random</button>
+      <button data-rc="unigram">sampled at real-text frequency</button>
+    </div>
+    <div class="chart short"><canvas id="c-randcopy"></canvas></div>
+    <figcaption>Copy gain = loss(new segment) − loss(repeated segment), at segment lengths 16 / 32 / 64, final checkpoints. Every TinyStories model gains 0.1–0.7 nats on uniform ids, so at 16-token segments the correct token climbs from rank ~5,000 to ~3,500 of 10,000, but it almost never reaches the top. The 24M Track 2 model (§9) gains 1.1–2.0 nats. Longer segments weaken the effect in every model.</figcaption>
+  </div>
+  <div class="callout fix"><b class="t">Correction: "zero random-token copying" was a metric artefact</b>Copying of random tokens is weak and unreliable in all our models, but it is not absent. We now measure copying by loss against a fresh-segment control, not only by top-1 accuracy.</div>
 </section>
 
 <!-- ============ GROKKING ============ -->
@@ -301,13 +313,13 @@
   </div>
 
   <h3>The control: fresh data every step</h3>
-  <p>If the problem is memorising a fixed dataset, an unlimited supply of new examples should fix it. We retrained the same 4-layer / 6-operation model with a new random batch at every step: 3.07M unique examples, none identical to a validation example.</p>
+  <p>If the problem is memorising a fixed dataset, an unlimited supply of new examples should fix it. We retrained the same 4-layer / 6-operation model with a new random batch at every step for 30,000 steps: 7.68M unique examples, none identical to a validation example.</p>
   <div class="panel">
     <div class="controls">Seed: <button data-seed="43" class="on">43</button><button data-seed="42">42</button></div>
     <div class="chart"><canvas id="c-fresh"></canvas></div>
-    <figcaption>Validation accuracy by dependency depth during the fresh-data run. <b>Seed 43</b> sits on the ~0.25 plateau, then escapes around step 6k. It learns depth-0 first (0.16 → 1.00), then depth 1 (→ 0.82), then depth 2. Overall it reaches 0.59 at 12k steps and is still rising. <b>Seed 42</b> was still on the plateau at 12k steps.</figcaption>
+    <figcaption>Validation accuracy by dependency depth during the fresh-data run. Both seeds first sit on a ~0.25 plateau. <b>Seed 43</b> escapes around step 7k, <b>seed 42</b> around step 13k. After that, each depth is learned in turn: depth 0, then 1, then 2, and so on. Both end at <b>99.5–99.7%</b>, with depths 0–4 at ≥ 0.96. Our earlier 12k-step run stopped just before seed 42 escaped, which made it look as if seed 42 never learns.</figcaption>
   </div>
-  <div class="callout fix"><b class="t">Verdict: the depth-barrier explanation is refuted</b>4 layers <em>can</em> learn 6-operation state tracking. The original failure was memorisation of the fixed 50k examples, combined with a long optimisation plateau whose length depends on the seed. When the model does escape, it learns the hops in order of depth. Still open: whether seed 42 eventually escapes, and how far the deeper hops get with longer training.</div>
+  <div class="callout fix"><b class="t">Verdict: the depth-barrier explanation is refuted</b>4 layers <em>can</em> do 6-operation state tracking, including answers that need 4–5 dependency hops. The original failure was memorisation of the fixed 50k examples, combined with a long optimisation plateau whose length depends on the seed. Once the model escapes the plateau, it learns the hops strictly in order of depth.</div>
 </section>
 
 <!-- ============ TRACK 2 ============ -->
@@ -328,7 +340,7 @@
   <div class="cards">
     <div class="card"><span class="big">1.02 nats</span>order gain on Python code: about 6× the TinyStories models' 0.14–0.18, and still rising at the end.</div>
     <div class="card"><span class="big">0.28</span>random-token induction attention (head L8H2), against at most 0.11 in Track 1.</div>
-    <div class="card warn"><span class="big">0.004</span>random-token copy accuracy. The induction head is forming but still can't copy arbitrary sequences.</div>
+    <div class="card warn"><span class="big">88%</span>of random-token copying disappears when the top 3 induction heads (L8H2, L9H4, L9H5) are knocked out. Random heads: no effect.</div>
     <div class="card"><span class="big">~1%</span>of last-layer neurons specialise in code or prose. Every earlier layer has about 0%.</div>
   </div>
 
@@ -350,7 +362,23 @@
     <div class="chart"><canvas id="c-t2-ind"></canvas></div>
     <figcaption id="t2-ind-cap"></figcaption>
   </div>
-  <div class="callout"><b class="t">What this answers</b>We asked whether code and more varied text would create the induction transition TinyStories never did. Partly. Order-dependent copying is 3–6× stronger, and strongest on code, where almost all of the copy gain depends on order (1.02 of 1.15 nats). A random-token induction head (L8H2) grows steadily to 0.28 attention. But the growth is <b>gradual</b>: nothing until about 130M tokens, then a steady climb with no jump. And within 360M tokens it never turns into random-token copying (accuracy 0.004).</div>
+  <div class="callout"><b class="t">What this answers</b>We asked whether code and more varied text would create the induction transition TinyStories never did. Partly. Order-dependent copying is 3–6× stronger, and strongest on code, where almost all of the copy gain depends on order (1.02 of 1.15 nats). A random-token induction head (L8H2) grows steadily to 0.28 attention. But the growth is <b>gradual</b>: nothing until about 130M tokens, then a steady climb with no jump. Random-token copying is real but weak: 1.6 nats of copy gain at 32-token segments, yet the copied token is the top guess under 1% of the time (9–13% for tokens drawn at real-text frequency).</div>
+
+  <h3>Which heads do the copying? A knockout test</h3>
+  <p>We replaced each head's output with its average (mean-ablation) and re-ran the copying probes. If a head does the copying, knocking it out should remove the copy gain. Knocking out a random head should not.</p>
+  <div class="panel">
+    <div class="controls">Measure:
+      <button data-ab="order" class="on">natural-text order gain</button>
+      <button data-ab="rand">random-token copy gain</button>
+      <button data-ab="loss">val loss increase</button>
+    </div>
+    <div class="chart tall"><canvas id="c-ablate2"></canvas></div>
+    <figcaption>Three late heads (L8H2, L9H4, L9H5) carry most of the in-context copying. Knocking them out removes 70–81% of the natural-text order gain and 88% of the random-token copy gain. Python's loss rises by 0.31 nats, against 0.07 for cosmopedia. The top previous-token heads matter less (22–27%), probably because about five heads share that job. Eight random single heads, and three random heads together, change essentially nothing.</figcaption>
+  </div>
+  <div class="panel">
+    <div class="chart short"><canvas id="c-t2-sweep"></canvas></div>
+    <figcaption>Random-token copy gain against segment length, at the final checkpoint (fresh-segment control). Copying is strongest for short segments and fades with distance. It is larger for ids sampled at real-text frequency, because rare token ids are hard for the model to produce at all.</figcaption>
+  </div>
 
   <h3>Do neurons specialise in code vs prose?</h3>
   <div class="panel">
@@ -375,8 +403,9 @@
       <tr><td>"MLP0 restores 0.893 of the logit diff" (read as a circuit)</td><td><b style="color:var(--bad)">Artefact</b></td><td>Patching at every position puts the token embedding back. At the final position MLP0 restores only 0.07–0.11. 35/200 pairs also had misaligned positions. (§4)</td></tr>
       <tr><td>"Attention heads show redundancy / backup behaviour"</td><td><b style="color:var(--bad)">Not supported</b></td><td>Ablation-and-compensation test: other heads change by −0.90 to +0.11. (§5)</td></tr>
       <tr><td>"100M tokens never forms induction heads"</td><td><b style="color:var(--accent-2)">Too strong</b></td><td>True for random tokens only. Natural-text order gain of 0.14–0.18 nats emerges gradually. (§6)</td></tr>
-      <tr><td>"Track 3B demonstrates the serial depth barrier"</td><td><b style="color:var(--bad)">Refuted</b></td><td>More layers don't help, depth-0 questions fail, longer training memorises, and with fresh data 4 layers learn it. (§8)</td></tr>
+      <tr><td>"Track 3B demonstrates the serial depth barrier"</td><td><b style="color:var(--bad)">Refuted</b></td><td>More layers don't help, depth-0 questions fail, longer training memorises, and with fresh data 4 layers solve it in both seeds (≥ 99.5%). (§8)</td></tr>
       <tr><td>"TinyStories lacks pressure for general induction"</td><td><b style="color:var(--accent-2)">Partly confirmed</b></td><td>With code and web text, random-token induction attention reaches 0.28 and natural-text order gain 0.44–1.02 nats, but copying of random tokens still fails (0.004). (§9)</td></tr>
+      <tr><td>"Random-token copy accuracy 0.000, so no random-token copying"</td><td><b style="color:var(--bad)">Metric artefact</b></td><td>By loss against a fresh-segment control, Track 1 models gain 0.1–0.7 nats and Track 2 1.1–2.0 nats. (§6, §9)</td></tr>
       <tr><td>"GPT-2 learned positions stay at 0.05–0.12 previous-token attention"</td><td><b style="color:var(--accent-2)">Random tokens only</b></td><td>On real text the baseline has a 0.31 previous-token head (L3H4). (§3)</td></tr>
     </tbody>
   </table></div>
@@ -384,6 +413,7 @@
   <ul>
     <li>Patch at specific positions (the changed token or the final position), and only on pairs whose prompts have the same length.</li>
     <li>Report random-token and natural-text induction separately, and give order gain in nats.</li>
+    <li>Measure copying by loss against a fresh-segment control, not only by top-1 accuracy.</li>
     <li>Claim backup heads only after an ablation-and-compensation test.</li>
     <li>Break synthetic-task accuracy down by dependency depth, and run a fresh-data control before blaming architecture.</li>
   </ul>
