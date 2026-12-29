@@ -1,0 +1,76 @@
+{
+ "key": "stories_009",
+ "reply": "[{\"id\":\"S21073\",\"grammar\":4,\"coherence\":2,\"consistency\":3,\"creativity\":2},{\"id\":\"S97192\",\"grammar\":4,\"coherence\":2,\"consistency\":3,\"creativity\":2},{\"id\":\"S59922\",\"grammar\":4,\"coherence\":2,\"consistency\":4,\"creativity\":3},{\"id\":\"S76314\",\"grammar\":4,\"coherence\":3,\"consistency\":3,\"creativity\":2},{\"id\":\"S97889\",\"grammar\":5,\"coherence\":5,\"consistency\":2,\"creativity\":2},{\"id\":\"S46953\",\"grammar\":3,\"coherence\":2,\"consistency\":4,\"creativity\":2},{\"id\":\"S88483\",\"grammar\":4,\"coherence\":3,\"consistency\":3,\"creativity\":2},{\"id\":\"S41747\",\"grammar\":5,\"coherence\":3,\"consistency\":3,\"creativity\":2},{\"id\":\"S48411\",\"grammar\":4,\"coherence\":2,\"consistency\":4,\"creativity\":2},{\"id\":\"S15929\",\"grammar\":4,\"coherence\":3,\"consistency\":4,\"creativity\":2}]",
+ "parsed": [
+  {
+   "id": "S21073",
+   "grammar": 4,
+   "coherence": 2,
+   "consistency": 3,
+   "creativity": 2
+  },
+  {
+   "id": "S97192",
+   "grammar": 4,
+   "coherence": 2,
+   "consistency": 3,
+   "creativity": 2
+  },
+  {
+   "id": "S59922",
+   "grammar": 4,
+   "coherence": 2,
+   "consistency": 4,
+   "creativity": 3
+  },
+  {
+   "id": "S76314",
+   "grammar": 4,
+   "coherence": 3,
+   "consistency": 3,
+   "creativity": 2
+  },
+  {
+   "id": "S97889",
+   "grammar": 5,
+   "coherence": 5,
+   "consistency": 2,
+   "creativity": 2
+  },
+  {
+   "id": "S46953",
+   "grammar": 3,
+   "coherence": 2,
+   "consistency": 4,
+   "creativity": 2
+  },
+  {
+   "id": "S88483",
+   "grammar": 4,
+   "coherence": 3,
+   "consistency": 3,
+   "creativity": 2
+  },
+  {
+   "id": "S41747",
+   "grammar": 5,
+   "coherence": 3,
+   "consistency": 3,
+   "creativity": 2
+  },
+  {
+   "id": "S48411",
+   "grammar": 4,
+   "coherence": 2,
+   "consistency": 4,
+   "creativity": 2
+  },
+  {
+   "id": "S15929",
+   "grammar": 4,
+   "coherence": 3,
+   "consistency": 4,
+   "creativity": 2
+  }
+ ]
+}

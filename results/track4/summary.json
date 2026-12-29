@@ -1,0 +1,417 @@
+{
+ "judge": "Maritime agent (codex template; self-reported model GPT-5)",
+ "n_stories": 500,
+ "models": {
+  "baseline-9m-s42@4M": {
+   "n": 50,
+   "grammar": 1.2,
+   "grammar_ci95": [
+    1.1,
+    1.32
+   ],
+   "coherence": 1.0,
+   "coherence_ci95": [
+    1.0,
+    1.0
+   ],
+   "consistency": 1.1,
+   "consistency_ci95": [
+    1.02,
+    1.18
+   ],
+   "creativity": 1.1,
+   "creativity_ci95": [
+    1.02,
+    1.18
+   ],
+   "overall": 1.1,
+   "overall_ci95": [
+    1.06,
+    1.14
+   ],
+   "tokens": 4014080,
+   "val_loss": 3.394,
+   "diag_acc": 0.585
+  },
+  "baseline-9m-s42@12M": {
+   "n": 50,
+   "grammar": 3.0,
+   "grammar_ci95": [
+    2.74,
+    3.24
+   ],
+   "coherence": 1.62,
+   "coherence_ci95": [
+    1.38,
+    1.9
+   ],
+   "consistency": 2.0,
+   "consistency_ci95": [
+    1.66,
+    2.34
+   ],
+   "creativity": 1.7,
+   "creativity_ci95": [
+    1.56,
+    1.84
+   ],
+   "overall": 2.08,
+   "overall_ci95": [
+    1.91,
+    2.265
+   ],
+   "tokens": 12009472,
+   "val_loss": 2.482,
+   "diag_acc": 0.84
+  },
+  "baseline-9m-s42@50M": {
+   "n": 50,
+   "grammar": 3.88,
+   "grammar_ci95": [
+    3.659,
+    4.12
+   ],
+   "coherence": 2.48,
+   "coherence_ci95": [
+    2.28,
+    2.68
+   ],
+   "consistency": 2.92,
+   "consistency_ci95": [
+    2.64,
+    3.22
+   ],
+   "creativity": 2.0,
+   "creativity_ci95": [
+    1.8,
+    2.2
+   ],
+   "overall": 2.82,
+   "overall_ci95": [
+    2.69,
+    2.955
+   ],
+   "tokens": 50003968,
+   "val_loss": 1.86,
+   "diag_acc": 0.845
+  },
+  "baseline-9m-s42": {
+   "n": 50,
+   "grammar": 4.34,
+   "grammar_ci95": [
+    4.18,
+    4.5
+   ],
+   "coherence": 2.5,
+   "coherence_ci95": [
+    2.28,
+    2.72
+   ],
+   "consistency": 3.0,
+   "consistency_ci95": [
+    2.7,
+    3.3
+   ],
+   "creativity": 2.22,
+   "creativity_ci95": [
+    2.04,
+    2.4
+   ],
+   "overall": 3.015,
+   "overall_ci95": [
+    2.86,
+    3.17
+   ],
+   "tokens": 100000000,
+   "val_loss": 1.689,
+   "diag_acc": 0.86,
+   "params": 8944128
+  },
+  "t1-9m-s101": {
+   "n": 50,
+   "grammar": 4.32,
+   "grammar_ci95": [
+    4.16,
+    4.48
+   ],
+   "coherence": 2.62,
+   "coherence_ci95": [
+    2.38,
+    2.88
+   ],
+   "consistency": 2.88,
+   "consistency_ci95": [
+    2.6,
+    3.16
+   ],
+   "creativity": 2.24,
+   "creativity_ci95": [
+    2.04,
+    2.44
+   ],
+   "overall": 3.015,
+   "overall_ci95": [
+    2.865,
+    3.165
+   ],
+   "tokens": 98304000,
+   "val_loss": 1.695,
+   "diag_acc": 0.81,
+   "params": 8944128
+  },
+  "t1-9m-s202": {
+   "n": 50,
+   "grammar": 4.24,
+   "grammar_ci95": [
+    4.04,
+    4.42
+   ],
+   "coherence": 2.62,
+   "coherence_ci95": [
+    2.34,
+    2.92
+   ],
+   "consistency": 3.0,
+   "consistency_ci95": [
+    2.64,
+    3.38
+   ],
+   "creativity": 2.0,
+   "creativity_ci95": [
+    1.84,
+    2.18
+   ],
+   "overall": 2.965,
+   "overall_ci95": [
+    2.785,
+    3.15
+   ],
+   "tokens": 98304000,
+   "val_loss": 1.699,
+   "diag_acc": 0.93,
+   "params": 8944128
+  },
+  "t1-3m": {
+   "n": 50,
+   "grammar": 4.06,
+   "grammar_ci95": [
+    3.84,
+    4.24
+   ],
+   "coherence": 2.38,
+   "coherence_ci95": [
+    2.2,
+    2.54
+   ],
+   "consistency": 2.74,
+   "consistency_ci95": [
+    2.46,
+    3.02
+   ],
+   "creativity": 2.02,
+   "creativity_ci95": [
+    1.84,
+    2.2
+   ],
+   "overall": 2.8,
+   "overall_ci95": [
+    2.67,
+    2.92
+   ],
+   "tokens": 98304000,
+   "val_loss": 1.79,
+   "diag_acc": 0.885,
+   "params": 4638720
+  },
+  "t1-18m": {
+   "n": 50,
+   "grammar": 4.32,
+   "grammar_ci95": [
+    4.12,
+    4.5
+   ],
+   "coherence": 2.84,
+   "coherence_ci95": [
+    2.58,
+    3.1
+   ],
+   "consistency": 3.32,
+   "consistency_ci95": [
+    3.0,
+    3.62
+   ],
+   "creativity": 2.38,
+   "creativity_ci95": [
+    2.22,
+    2.54
+   ],
+   "overall": 3.215,
+   "overall_ci95": [
+    3.02,
+    3.395
+   ],
+   "tokens": 147456000,
+   "val_loss": 1.561,
+   "diag_acc": 0.94,
+   "params": 15612160
+  },
+  "t1-9m-modern": {
+   "n": 50,
+   "grammar": 4.28,
+   "grammar_ci95": [
+    4.14,
+    4.42
+   ],
+   "coherence": 2.58,
+   "coherence_ci95": [
+    2.38,
+    2.8
+   ],
+   "consistency": 3.04,
+   "consistency_ci95": [
+    2.76,
+    3.34
+   ],
+   "creativity": 2.22,
+   "creativity_ci95": [
+    2.08,
+    2.36
+   ],
+   "overall": 3.03,
+   "overall_ci95": [
+    2.905,
+    3.165
+   ],
+   "tokens": 98304000,
+   "val_loss": 1.653,
+   "diag_acc": 0.95,
+   "params": 8986880
+  },
+  "t1-18m-modern": {
+   "n": 50,
+   "grammar": 4.58,
+   "grammar_ci95": [
+    4.44,
+    4.72
+   ],
+   "coherence": 3.14,
+   "coherence_ci95": [
+    2.879,
+    3.4
+   ],
+   "consistency": 3.56,
+   "consistency_ci95": [
+    3.22,
+    3.88
+   ],
+   "creativity": 2.4,
+   "creativity_ci95": [
+    2.24,
+    2.56
+   ],
+   "overall": 3.42,
+   "overall_ci95": [
+    3.255,
+    3.575
+   ],
+   "tokens": 147456000,
+   "val_loss": 1.523,
+   "diag_acc": 0.975,
+   "params": 15904320
+  }
+ },
+ "paired_comparisons_overall": [
+  {
+   "a": "t1-9m-modern",
+   "b": "baseline-9m-s42",
+   "n": 50,
+   "mean_diff": 0.015,
+   "p_two_sided": 0.9104
+  },
+  {
+   "a": "t1-18m-modern",
+   "b": "t1-18m",
+   "n": 50,
+   "mean_diff": 0.205,
+   "p_two_sided": 0.0924
+  },
+  {
+   "a": "t1-18m",
+   "b": "baseline-9m-s42",
+   "n": 50,
+   "mean_diff": 0.2,
+   "p_two_sided": 0.082
+  },
+  {
+   "a": "baseline-9m-s42",
+   "b": "t1-3m",
+   "n": 50,
+   "mean_diff": 0.215,
+   "p_two_sided": 0.0162
+  },
+  {
+   "a": "baseline-9m-s42",
+   "b": "baseline-9m-s42@12M",
+   "n": 50,
+   "mean_diff": 0.935,
+   "p_two_sided": 0.0
+  },
+  {
+   "a": "baseline-9m-s42@12M",
+   "b": "baseline-9m-s42@4M",
+   "n": 50,
+   "mean_diff": 0.98,
+   "p_two_sided": 0.0
+  },
+  {
+   "a": "t1-18m-modern",
+   "b": "baseline-9m-s42",
+   "n": 50,
+   "mean_diff": 0.405,
+   "p_two_sided": 0.0009
+  }
+ ],
+ "reference_tinystories": {
+  "n": 50,
+  "grammar": 4.82,
+  "coherence": 4.44,
+  "consistency": 4.94,
+  "creativity": 3.3,
+  "overall": 4.375
+ },
+ "test_retest": {
+  "n": 50,
+  "grammar": {
+   "exact": 0.9,
+   "within1": 1.0,
+   "pearson": 0.963
+  },
+  "coherence": {
+   "exact": 0.78,
+   "within1": 1.0,
+   "pearson": 0.911
+  },
+  "consistency": {
+   "exact": 0.8,
+   "within1": 1.0,
+   "pearson": 0.924
+  },
+  "creativity": {
+   "exact": 0.82,
+   "within1": 1.0,
+   "pearson": 0.847
+  },
+  "overall_pearson": 0.954,
+  "overall_mean_abs_diff": 0.165
+ },
+ "neurons": {
+  "n": 40,
+  "detection_acc_mean": 0.87,
+  "detection_acc_by_kind": {
+   "python": 0.82,
+   "prose": 0.92
+  },
+  "chance": 0.5,
+  "frac_acc_ge_0.8": 0.85
+ }
+}

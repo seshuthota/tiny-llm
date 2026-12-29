@@ -1,0 +1,3002 @@
+{
+ "S80333": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 100
+ },
+ "S77473": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 150
+ },
+ "S84789": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 150
+ },
+ "S74829": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 23
+ },
+ "S52866": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 98
+ },
+ "S21725": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 44
+ },
+ "S46577": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 87
+ },
+ "S17540": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 150
+ },
+ "S34031": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 150
+ },
+ "S65747": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 150
+ },
+ "S19491": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 94
+ },
+ "S45248": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 96
+ },
+ "S12206": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 150
+ },
+ "S93157": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 135
+ },
+ "S21608": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 150
+ },
+ "S44151": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 150
+ },
+ "S20976": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 127
+ },
+ "S89715": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 13
+ },
+ "S39151": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 63
+ },
+ "S18732": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 150
+ },
+ "S44662": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 146
+ },
+ "S25948": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 52
+ },
+ "S69477": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 66
+ },
+ "S11513": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 93
+ },
+ "S54453": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 15
+ },
+ "S82491": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 150
+ },
+ "S64756": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 114
+ },
+ "S45108": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 75
+ },
+ "S91487": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 150
+ },
+ "S26937": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 122
+ },
+ "S15663": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 18
+ },
+ "S79063": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 150
+ },
+ "S41252": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 146
+ },
+ "S24346": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 142
+ },
+ "S31161": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 150
+ },
+ "S44327": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 90
+ },
+ "S16603": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 96
+ },
+ "S33743": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 84
+ },
+ "S36446": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 40
+ },
+ "S50893": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 150
+ },
+ "S92401": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 118
+ },
+ "S49977": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 150
+ },
+ "S79610": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S36983": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 150
+ },
+ "S48005": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 137
+ },
+ "S68417": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 143
+ },
+ "S75547": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 150
+ },
+ "S98100": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 48
+ },
+ "S33317": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 150
+ },
+ "S45457": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 150
+ },
+ "S55482": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 150
+ },
+ "S12380": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 57
+ },
+ "S42826": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 87
+ },
+ "S14843": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 85
+ },
+ "S12011": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 98
+ },
+ "S12416": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 134
+ },
+ "S76277": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 20
+ },
+ "S82227": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 150
+ },
+ "S34832": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 150
+ },
+ "S77401": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 150
+ },
+ "S72227": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 150
+ },
+ "S42201": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 115
+ },
+ "S68596": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 150
+ },
+ "S23930": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 150
+ },
+ "S96287": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 142
+ },
+ "S95210": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 126
+ },
+ "S66646": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 144
+ },
+ "S96050": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 150
+ },
+ "S74880": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 150
+ },
+ "S81553": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 150
+ },
+ "S61522": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 112
+ },
+ "S76412": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S50341": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 71
+ },
+ "S38204": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 104
+ },
+ "S40089": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 138
+ },
+ "S54918": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 150
+ },
+ "S36034": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 128
+ },
+ "S93358": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 55
+ },
+ "S28313": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 150
+ },
+ "S63044": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 99
+ },
+ "S55554": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 136
+ },
+ "S17128": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 150
+ },
+ "S27015": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 59
+ },
+ "S11868": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 117
+ },
+ "S19269": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 150
+ },
+ "S91978": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 147
+ },
+ "S43501": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S66458": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 150
+ },
+ "S31397": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 150
+ },
+ "S17261": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 150
+ },
+ "S21073": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 49
+ },
+ "S97192": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 64
+ },
+ "S59922": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 150
+ },
+ "S76314": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 100
+ },
+ "S97889": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 77
+ },
+ "S46953": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 148
+ },
+ "S88483": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 100
+ },
+ "S41747": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 96
+ },
+ "S48411": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 150
+ },
+ "S15929": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 150
+ },
+ "S70221": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 130
+ },
+ "S34294": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 150
+ },
+ "S30648": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 73
+ },
+ "S45263": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 37
+ },
+ "S68435": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S10474": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 149
+ },
+ "S44503": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 150
+ },
+ "S57728": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 113
+ },
+ "S53113": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 142
+ },
+ "S81706": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 149
+ },
+ "S52406": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 27
+ },
+ "S42040": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 150
+ },
+ "S14515": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 55
+ },
+ "S50573": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 146
+ },
+ "S38556": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 96
+ },
+ "S56738": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 94
+ },
+ "S33980": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 150
+ },
+ "S10140": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 101
+ },
+ "S53952": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 81
+ },
+ "S60020": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 46
+ },
+ "S20995": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 150
+ },
+ "S72212": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 29
+ },
+ "S46559": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 51
+ },
+ "S75898": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 133
+ },
+ "S95985": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 43
+ },
+ "S36342": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 150
+ },
+ "S42529": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 49
+ },
+ "S76156": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 150
+ },
+ "S10648": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 150
+ },
+ "S21908": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 150
+ },
+ "S44625": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 117
+ },
+ "S21764": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 122
+ },
+ "S28856": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 135
+ },
+ "S62364": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 150
+ },
+ "S86913": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 150
+ },
+ "S15461": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 20
+ },
+ "S61639": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 116
+ },
+ "S12948": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 150
+ },
+ "S49275": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 92
+ },
+ "S49877": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 122
+ },
+ "S92532": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 150
+ },
+ "S40514": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 61
+ },
+ "S86753": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 150
+ },
+ "S79361": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S30349": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 55
+ },
+ "S96185": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 64
+ },
+ "S88192": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 77
+ },
+ "S61054": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 150
+ },
+ "S52747": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 79
+ },
+ "S74774": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 85
+ },
+ "S29590": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 133
+ },
+ "S47247": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 87
+ },
+ "S91095": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 150
+ },
+ "S94308": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 129
+ },
+ "S28972": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 150
+ },
+ "S15739": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 32
+ },
+ "S77237": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 150
+ },
+ "S92225": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 150
+ },
+ "S66261": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 150
+ },
+ "S76262": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 101
+ },
+ "S28259": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 150
+ },
+ "S78649": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 133
+ },
+ "S76108": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 150
+ },
+ "S84511": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 59
+ },
+ "S12107": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 150
+ },
+ "S99977": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 117
+ },
+ "S86554": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 19
+ },
+ "S99508": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 41
+ },
+ "S94264": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 139
+ },
+ "S40138": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 98
+ },
+ "S21153": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 133
+ },
+ "S14084": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 42
+ },
+ "S15486": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 150
+ },
+ "S27444": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 146
+ },
+ "S93508": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 68
+ },
+ "S57278": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 124
+ },
+ "S23751": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 150
+ },
+ "S59364": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 130
+ },
+ "S69164": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 150
+ },
+ "S83207": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 150
+ },
+ "S16655": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 118
+ },
+ "S92282": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 73
+ },
+ "S12469": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 84
+ },
+ "S92080": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 117
+ },
+ "S79657": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 95
+ },
+ "S99216": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 53
+ },
+ "S42054": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 27
+ },
+ "S74132": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 28
+ },
+ "S44575": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 150
+ },
+ "S10434": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 128
+ },
+ "S69893": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 112
+ },
+ "S19189": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 124
+ },
+ "S75925": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 150
+ },
+ "S80149": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 139
+ },
+ "S22051": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 40
+ },
+ "S96415": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 150
+ },
+ "S78942": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 25
+ },
+ "S18657": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 101
+ },
+ "S72109": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 77
+ },
+ "S43055": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 111
+ },
+ "S19758": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 150
+ },
+ "S44807": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 95
+ },
+ "S40773": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 150
+ },
+ "S36898": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 79
+ },
+ "S40243": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 149
+ },
+ "S95187": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 150
+ },
+ "S70337": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 123
+ },
+ "S74742": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 86
+ },
+ "S60142": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 95
+ },
+ "S20058": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 58
+ },
+ "S72784": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 135
+ },
+ "S99613": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 150
+ },
+ "S47659": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 118
+ },
+ "S16127": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 42
+ },
+ "S90868": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 31
+ },
+ "S92941": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 102
+ },
+ "S94248": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 150
+ },
+ "S35990": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 110
+ },
+ "S20154": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 80
+ },
+ "S88604": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 138
+ },
+ "S29323": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 104
+ },
+ "S53486": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 70
+ },
+ "S43284": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 123
+ },
+ "S95397": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 150
+ },
+ "S49900": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 74
+ },
+ "S91415": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 87
+ },
+ "S84417": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 77
+ },
+ "S27490": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 150
+ },
+ "S11634": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 83
+ },
+ "S73231": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 150
+ },
+ "S17950": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 150
+ },
+ "S73674": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 125
+ },
+ "S45228": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 114
+ },
+ "S98080": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 79
+ },
+ "S23044": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 114
+ },
+ "S38533": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 103
+ },
+ "S98566": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 20
+ },
+ "S74174": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 150
+ },
+ "S48123": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 150
+ },
+ "S77703": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 150
+ },
+ "S47426": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 133
+ },
+ "S70904": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 150
+ },
+ "S71066": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 150
+ },
+ "S71124": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 150
+ },
+ "S25532": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 150
+ },
+ "S81968": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 85
+ },
+ "S36116": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 13
+ },
+ "S50851": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 150
+ },
+ "S21253": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 124
+ },
+ "S71989": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 123
+ },
+ "S12294": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 150
+ },
+ "S47956": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 150
+ },
+ "S70158": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 91
+ },
+ "S20022": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 150
+ },
+ "S76403": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 150
+ },
+ "S68910": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 20
+ },
+ "S45213": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 72
+ },
+ "S60704": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 150
+ },
+ "S37503": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 72
+ },
+ "S37618": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S19779": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 110
+ },
+ "S86214": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 150
+ },
+ "S21836": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 85
+ },
+ "S28578": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 150
+ },
+ "S78690": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 92
+ },
+ "S44315": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 65
+ },
+ "S57127": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 150
+ },
+ "S27380": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 150
+ },
+ "S89084": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 89
+ },
+ "S92794": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 150
+ },
+ "S76682": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 97
+ },
+ "S46643": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 150
+ },
+ "S24768": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 129
+ },
+ "S57865": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S40327": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 150
+ },
+ "S75259": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 30
+ },
+ "S73719": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 150
+ },
+ "S61652": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 150
+ },
+ "S13255": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 150
+ },
+ "S30849": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 150
+ },
+ "S10470": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 139
+ },
+ "S74447": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 101
+ },
+ "S99337": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 132
+ },
+ "S69082": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 21
+ },
+ "S63139": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 136
+ },
+ "S49577": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 150
+ },
+ "S28442": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 150
+ },
+ "S64549": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 150
+ },
+ "S55083": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 150
+ },
+ "S59296": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 124
+ },
+ "S51428": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 132
+ },
+ "S25847": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 150
+ },
+ "S53427": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 96
+ },
+ "S10228": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 136
+ },
+ "S52539": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 150
+ },
+ "S54338": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 139
+ },
+ "S62200": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 46
+ },
+ "S25734": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S35656": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 132
+ },
+ "S11536": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 150
+ },
+ "S47988": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 86
+ },
+ "S43189": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 14
+ },
+ "S58787": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 78
+ },
+ "S18516": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 150
+ },
+ "S61498": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 150
+ },
+ "S61139": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 150
+ },
+ "S87224": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 100
+ },
+ "S20013": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 150
+ },
+ "S66105": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 11
+ },
+ "S46065": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 150
+ },
+ "S16326": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 143
+ },
+ "S46783": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 37
+ },
+ "S23331": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 94
+ },
+ "S16765": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 120
+ },
+ "S96766": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 42
+ },
+ "S47437": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 116
+ },
+ "S93225": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 111
+ },
+ "S29518": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 150
+ },
+ "S42679": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 112
+ },
+ "S44829": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 150
+ },
+ "S67178": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 94
+ },
+ "S76972": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 147
+ },
+ "S51366": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 111
+ },
+ "S34883": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 145
+ },
+ "S58935": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 139
+ },
+ "S66065": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 137
+ },
+ "S13802": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 150
+ },
+ "S92692": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 150
+ },
+ "S62434": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 146
+ },
+ "S82633": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 150
+ },
+ "S81988": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 39
+ },
+ "S36664": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 88
+ },
+ "S20561": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 124
+ },
+ "S16484": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 5
+ },
+ "S63855": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 115
+ },
+ "S69095": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 98
+ },
+ "S90598": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 12
+ },
+ "S28162": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 150
+ },
+ "S94474": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 143
+ },
+ "S47513": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 150
+ },
+ "S73645": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 150
+ },
+ "S16419": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 123
+ },
+ "S82103": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 150
+ },
+ "S26686": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 150
+ },
+ "S32382": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 150
+ },
+ "S71890": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 149
+ },
+ "S64377": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 8
+ },
+ "S55044": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 150
+ },
+ "S46929": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 103
+ },
+ "S49029": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 150
+ },
+ "S43520": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 60
+ },
+ "S95566": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 145
+ },
+ "S44100": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 56
+ },
+ "S63242": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 147
+ },
+ "S95982": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 134
+ },
+ "S41282": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 150
+ },
+ "S49431": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 125
+ },
+ "S73331": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 114
+ },
+ "S83049": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 150
+ },
+ "S97670": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 150
+ },
+ "S61690": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 131
+ },
+ "S25694": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 122
+ },
+ "S31932": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 42
+ },
+ "S94306": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 31
+ },
+ "S31188": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 140
+ },
+ "S19852": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 85
+ },
+ "S37246": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 137
+ },
+ "S75615": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 28,
+  "new_tokens": 150
+ },
+ "S75152": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 12
+ },
+ "S82140": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 128
+ },
+ "S38839": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 150
+ },
+ "S69373": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 8,
+  "new_tokens": 59
+ },
+ "S53625": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 150
+ },
+ "S68977": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 150
+ },
+ "S66023": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 39
+ },
+ "S28297": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 142
+ },
+ "S81799": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 143
+ },
+ "S35219": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 150
+ },
+ "S41992": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 20
+ },
+ "S21890": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 150
+ },
+ "S32897": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 83
+ },
+ "S54820": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 150
+ },
+ "S82859": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 150
+ },
+ "S21939": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 150
+ },
+ "S51849": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 88
+ },
+ "S41342": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 107
+ },
+ "S58274": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 150
+ },
+ "S43863": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 101
+ },
+ "S84660": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 82
+ },
+ "S36495": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 150
+ },
+ "S12632": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 150
+ },
+ "S64104": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 134
+ },
+ "S60179": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 121
+ },
+ "S64248": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 140
+ },
+ "S78703": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 141
+ },
+ "S37525": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 150
+ },
+ "S59396": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 0,
+  "new_tokens": 150
+ },
+ "S45420": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 23
+ },
+ "S54328": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 130
+ },
+ "S18134": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 62
+ },
+ "S75292": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 34,
+  "new_tokens": 150
+ },
+ "S46374": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 150
+ },
+ "S85272": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 12,
+  "new_tokens": 150
+ },
+ "S57204": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 150
+ },
+ "S26498": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 43,
+  "new_tokens": 26
+ },
+ "S75981": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 11,
+  "new_tokens": 150
+ },
+ "S79366": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 143
+ },
+ "S92526": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 117
+ },
+ "S38306": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 121
+ },
+ "S22137": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S45523": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 150
+ },
+ "S42565": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 150
+ },
+ "S60405": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 150
+ },
+ "S62396": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 69
+ },
+ "S94645": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 41,
+  "new_tokens": 110
+ },
+ "S68439": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 150
+ },
+ "S66601": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 150
+ },
+ "S50896": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 70
+ },
+ "S12858": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 147
+ },
+ "S26678": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 6,
+  "new_tokens": 150
+ },
+ "S14226": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 150
+ },
+ "S65731": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 9
+ },
+ "S72032": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 136
+ },
+ "S86962": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 150
+ },
+ "S74202": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 150
+ },
+ "S10023": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 109
+ },
+ "S19586": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 91
+ },
+ "S61317": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 89
+ },
+ "S79187": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 150
+ },
+ "S71361": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 148
+ },
+ "S68844": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 150
+ },
+ "S42566": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 4,
+  "new_tokens": 71
+ },
+ "S24292": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 5,
+  "new_tokens": 150
+ },
+ "S39333": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 16,
+  "new_tokens": 114
+ },
+ "S30234": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 22
+ },
+ "S29931": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 69
+ },
+ "S78467": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 132
+ },
+ "S99400": {
+  "model": "baseline-9m-s42@4M",
+  "checkpoint": "tokens_0004014080.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 150
+ },
+ "S24272": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 94
+ },
+ "S94849": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 150
+ },
+ "S69942": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 40,
+  "new_tokens": 54
+ },
+ "S21141": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 142
+ },
+ "S82286": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 35
+ },
+ "S15183": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 1,
+  "new_tokens": 96
+ },
+ "S10179": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 47,
+  "new_tokens": 84
+ },
+ "S26469": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 136
+ },
+ "S40484": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 150
+ },
+ "S84630": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 150
+ },
+ "S14927": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 5
+ },
+ "S94607": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 36,
+  "new_tokens": 95
+ },
+ "S49817": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 7,
+  "new_tokens": 48
+ },
+ "S26772": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 42,
+  "new_tokens": 150
+ },
+ "S92113": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 10,
+  "new_tokens": 116
+ },
+ "S43003": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 26,
+  "new_tokens": 150
+ },
+ "S79239": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 30
+ },
+ "S93399": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 150
+ },
+ "S67334": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 150
+ },
+ "S24697": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 18,
+  "new_tokens": 119
+ },
+ "S23034": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 115
+ },
+ "S19221": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 95
+ },
+ "S49367": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 103
+ },
+ "S78738": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 150
+ },
+ "S86400": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 25,
+  "new_tokens": 150
+ },
+ "S35126": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 3,
+  "new_tokens": 150
+ },
+ "S60866": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 49,
+  "new_tokens": 150
+ },
+ "S44194": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 45,
+  "new_tokens": 150
+ },
+ "S39305": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 31,
+  "new_tokens": 104
+ },
+ "S88782": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 38,
+  "new_tokens": 32
+ },
+ "S10150": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 21,
+  "new_tokens": 150
+ },
+ "S11371": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 82
+ },
+ "S80448": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 150
+ },
+ "S49520": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 13,
+  "new_tokens": 84
+ },
+ "S70383": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 39,
+  "new_tokens": 150
+ },
+ "S46517": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 150
+ },
+ "S51465": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 30,
+  "new_tokens": 150
+ },
+ "S94485": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 17,
+  "new_tokens": 102
+ },
+ "S41766": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 32,
+  "new_tokens": 133
+ },
+ "S72299": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 46,
+  "new_tokens": 56
+ },
+ "S78980": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 23,
+  "new_tokens": 150
+ },
+ "S40771": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 13
+ },
+ "S81696": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 14,
+  "new_tokens": 150
+ },
+ "S42382": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 22,
+  "new_tokens": 150
+ },
+ "S13837": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 44,
+  "new_tokens": 78
+ },
+ "S63976": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 19,
+  "new_tokens": 57
+ },
+ "S95150": {
+  "model": "t1-9m-s101",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 150
+ },
+ "S50291": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 9,
+  "new_tokens": 127
+ },
+ "S17249": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 138
+ },
+ "S12855": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 29,
+  "new_tokens": 150
+ },
+ "S35443": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 122
+ },
+ "S75314": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 150
+ },
+ "S98403": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 48,
+  "new_tokens": 65
+ },
+ "S94825": {
+  "model": "t1-18m",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 150
+ },
+ "S65052": {
+  "model": "baseline-9m-s42@12M",
+  "checkpoint": "tokens_0012009472.safetensors",
+  "prompt_id": 20,
+  "new_tokens": 36
+ },
+ "S20628": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 37,
+  "new_tokens": 148
+ },
+ "S43719": {
+  "model": "baseline-9m-s42",
+  "checkpoint": "tokens_0100000000.safetensors",
+  "prompt_id": 24,
+  "new_tokens": 150
+ },
+ "S39863": {
+  "model": "t1-18m-modern",
+  "checkpoint": "tokens_0125009920.safetensors",
+  "prompt_id": 33,
+  "new_tokens": 65
+ },
+ "S97471": {
+  "model": "t1-9m-modern",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 2,
+  "new_tokens": 150
+ },
+ "S65616": {
+  "model": "t1-3m",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 27,
+  "new_tokens": 95
+ },
+ "S58525": {
+  "model": "baseline-9m-s42@50M",
+  "checkpoint": "tokens_0050003968.safetensors",
+  "prompt_id": 35,
+  "new_tokens": 26
+ },
+ "S39725": {
+  "model": "t1-9m-s202",
+  "checkpoint": "tokens_0090013696.safetensors",
+  "prompt_id": 15,
+  "new_tokens": 150
+ }
+}

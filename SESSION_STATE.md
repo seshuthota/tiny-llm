@@ -76,6 +76,6 @@
 
 ## 3. Exact Next Steps When Resuming
 1. ~~Confirm all Track 2 VMs are killed~~ **Done 2026-12-29: 0 sandboxes on the account.** Start no new paid cloud runs without the user's approval.
-2. **Optional Track 4:** auto-interpretability / LLM-judge story grading using the separate $50 AI-credit pool. Needs user approval.
+2. **Track 4 done 2026-12-29** (`results/track4/README.md`, REPORT.md §5): `gpt-6.3-astra` via Maritime LLM gateway (stateless calls from a temporary agent VM, agent `tinylm-judge` deleted afterwards), **$2.21 LLM cost**. 500 blinded stories: judged quality rises 2.08 → 3.02 from 12M to 100M tokens while diagnostics are flat; it ranks models exactly by val loss; 18m-modern best (3.42 of 5; real TinyStories 4.38); test-retest r = 0.95. Neuron auto-interp: 40 Track 2 neurons, held-out detection accuracy 0.87.
 3. ~~Optional $0 follow-ups~~ **Done 2026-12-29:** 30k-step fresh-data runs (both seeds solve it, see above); Track 2 head ablation and random-copy sweep (`scripts/track2_followups.py` → `results/track2/followups.json`: top 3 induction heads L8H2/L9H4/L9H5 carry 70–81% of order gain and 88% of random-token copy gain); random-token copying by loss for all models (`scripts/random_copy_all_models.py` → `results/followups/random_copy_by_loss.json`: weak but nonzero in every model, a correction of the "copy acc 0.000" claim). Written up in REPORT.md §2.5, §3.3, §4.5.
 4. **Final audit before Jan 2:** 0 running/paused project VMs; no secrets in the repo (git: https://github.com/seshuthota/tiny-llm, public).

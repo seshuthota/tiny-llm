@@ -142,6 +142,22 @@ def main():
                    for r in v["rows"]]
             for name, v in json.load(open(rp)).items()}
 
+    t4 = REPO / "results/track4/summary.json"
+    if t4.exists():
+        sm = json.load(open(t4))
+        data["track4"] = {"models": sm["models"], "reference": sm.get("reference_tinystories"),
+                          "retest": sm.get("test_retest"), "neurons_summary": sm.get("neurons"),
+                          "comparisons": sm["paired_comparisons_overall"],
+                          "neurons": json.load(open(REPO / "results/track4/neuron_labels.json"))}
+        stories = {json.loads(l)["id"]: json.loads(l) for l in open(REPO / "results/track4/stories_blinded.jsonl")}
+        key = json.load(open(REPO / "results/track4/stories_key.json"))
+        grades = json.load(open(REPO / "results/track4/story_grades.json"))
+        ex = []  # one example per model for prompt 0
+        for sid, k in key.items():
+            if k["prompt_id"] == 3:
+                ex.append({"model": k["model"], "story": stories[sid]["story"], "grades": grades.get(sid)})
+        data["track4"]["examples"] = ex
+
     DOCS.mkdir(exist_ok=True)
     (DOCS / "data.js").write_text("window.DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
     figs = DOCS / "figures"

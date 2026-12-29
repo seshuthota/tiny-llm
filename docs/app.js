@@ -462,6 +462,79 @@
     });
   }
 
+  /* ---------- §10 Track 4 ---------- */
+  if (D.track4) {
+    const M4 = D.track4.models;
+    const ORD = ['baseline-9m-s42@4M', 'baseline-9m-s42@12M', 'baseline-9m-s42@50M', 'baseline-9m-s42', 't1-9m-s101', 't1-9m-s202', 't1-3m', 't1-18m', 't1-9m-modern', 't1-18m-modern'].filter((n) => M4[n]);
+    const lab = (n) => n.replace('baseline-9m-s42@', 'baseline @');
+    const col = (n) => n.includes('@') ? C.muted : isModern(n) ? C.accent2 : C.accent;
+    const errBars = {
+      id: 'errbars',
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart; const ds = chart.data.datasets[0]; if (!ds.ci) return;
+        const meta = chart.getDatasetMeta(0); const y = chart.scales.y;
+        ctx.save(); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2;
+        meta.data.forEach((bar, i) => { const [lo, hi] = ds.ci[i]; const x = bar.x; ctx.beginPath(); ctx.moveTo(x, y.getPixelForValue(lo)); ctx.lineTo(x, y.getPixelForValue(hi)); ctx.moveTo(x - 4, y.getPixelForValue(lo)); ctx.lineTo(x + 4, y.getPixelForValue(lo)); ctx.moveTo(x - 4, y.getPixelForValue(hi)); ctx.lineTo(x + 4, y.getPixelForValue(hi)); ctx.stroke(); });
+        ctx.restore();
+      },
+    };
+    const refLine = {
+      id: 'refline',
+      afterDatasetsDraw(chart) {
+        const v = chart.options.plugins.refline && chart.options.plugins.refline.value; if (v == null) return;
+        const { ctx, chartArea } = chart; const y = chart.scales.y.getPixelForValue(v);
+        ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = C.good; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(chartArea.left, y); ctx.lineTo(chartArea.right, y); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = C.good; ctx.font = '11px sans-serif'; ctx.fillText('real TinyStories ' + v.toFixed(2), chartArea.left + 6, y - 5); ctx.restore();
+      },
+    };
+    const c4 = new Chart(document.getElementById('c-t4'), {
+      type: 'bar', plugins: [errBars, refLine],
+      data: { labels: ORD.map(lab), datasets: [{ data: [], ci: [], backgroundColor: ORD.map(col), borderRadius: 4 }] },
+      options: { plugins: { legend: { display: false }, refline: { value: null } }, scales: { y: { min: 1, max: 5, title: { display: true, text: 'LLM-judge score (1-5)' } } } },
+    });
+    function draw4(k) {
+      c4.data.datasets[0].data = ORD.map((n) => M4[n][k]);
+      c4.data.datasets[0].ci = ORD.map((n) => M4[n][k + '_ci95']);
+      c4.options.plugins.refline.value = D.track4.reference ? D.track4.reference[k] : null;
+      c4.update();
+    }
+    draw4('overall');
+    group('#track4 button[data-t4]', 't4', draw4);
+
+    const devN = ORD.filter((n) => n.startsWith('baseline-9m-s42'));
+    const AX4 = { grammar: '#0f6e8c', coherence: '#2f7d4f', consistency: '#c2571a', creativity: '#8a5cb8' };
+    new Chart(document.getElementById('c-t4-dev'), {
+      type: 'line',
+      data: { datasets: [
+        ...Object.keys(AX4).map((a) => ({ label: a, data: devN.map((n) => ({ x: M4[n].tokens, y: M4[n][a] })), borderColor: AX4[a], backgroundColor: AX4[a], pointRadius: 3, tension: 0.2 })),
+        { label: 'diagnostic accuracy', data: devN.map((n) => ({ x: M4[n].tokens, y: M4[n].diag_acc })), borderColor: C.ink, borderDash: [6, 4], pointRadius: 2, yAxisID: 'y2' },
+      ] },
+      options: { scales: { x: logTokAxis(), y: { min: 1, max: 5, title: { display: true, text: 'judge score' } }, y2: { position: 'right', min: 0.4, max: 1, grid: { display: false }, title: { display: true, text: 'diagnostic acc' } } } },
+    });
+
+    const ex = D.track4.examples;
+    const sel = document.getElementById('sel-t4ex');
+    sel.innerHTML = ORD.filter((n) => ex.find((e) => e.model === n)).map((n) => `<option value="${n}">${lab(n)}</option>`).join('');
+    sel.value = 't1-18m-modern';
+    const esc4 = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    function drawEx() {
+      const e = ex.find((x) => x.model === sel.value);
+      document.getElementById('t4-ex').innerHTML = esc4(e.story);
+      document.getElementById('t4-ex-g').textContent = e.grades ? `Judge: grammar ${e.grades.grammar} · coherence ${e.grades.coherence} · consistency ${e.grades.consistency} · creativity ${e.grades.creativity}` : '';
+    }
+    sel.onchange = drawEx; drawEx();
+
+    const NL = [...D.track4.neurons].sort((a, b) => (a.kind === b.kind ? b.detection_acc - a.detection_acc : a.kind === 'python' ? -1 : 1));
+    new Chart(document.getElementById('c-t4-neur'), {
+      type: 'bar',
+      data: { labels: NL.map((n) => n.id), datasets: [{ data: NL.map((n) => n.detection_acc), backgroundColor: NL.map((n) => n.kind === 'python' ? C.accent2 : C.accent), borderRadius: 2 }] },
+      options: {
+        indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: (it) => `${NL[it.dataIndex].kind}, d=${NL[it.dataIndex].cohens_d}: ${NL[it.dataIndex].explanation}` } } },
+        scales: { x: { min: 0, max: 1, title: { display: true, text: 'held-out detection accuracy (chance 0.5)' } }, y: { ticks: { font: { size: narrow ? 8 : 10 } } } },
+      },
+    });
+  }
+
   /* ---------- gallery ---------- */
   const FIGS = [
     ['loss_curve', 'Baseline 9M loss curve'], ['diagnostic_emergence', 'Diagnostic accuracy by category over training'],
@@ -473,6 +546,7 @@
     ['track3_fourier_spectrum', 'Track 3: Fourier spectrum over training'], ['track3_depth_vs_hops', 'Track 3: depth sweep vs hops'],
     ['track2_domain_scaling', 'Track 2: per-domain loss'], ['track2_natural_text_induction', 'Track 2: natural-text induction by domain'],
     ['track2_induction_phase_transition', 'Track 2: random-token induction probe'], ['track2_code_vs_prose_modularity', 'Track 2: code vs prose modularity'],
+    ['track4_llm_judge_scores', 'Track 4: LLM-judge story scores'],
   ];
   document.getElementById('gallery').innerHTML = FIGS.map(([f, cap]) => `<figure><img loading="lazy" src="figures/${f}.png" alt="${cap}"><figcaption>${cap}</figcaption></figure>`).join('');
   const lb = document.getElementById('lightbox');

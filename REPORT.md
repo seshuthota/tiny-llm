@@ -1,6 +1,6 @@
 # Maritime TinyLM: CPU-Trained Small Language Models and How Their Circuits Form
 
-*DRAFT, 2026-12-29. Tracks 1, 2 and 3 are complete. Track 4 has not been run.*
+*DRAFT, 2026-12-29. All four tracks are complete.*
 
 All numbers below come from files in this repo. Each section names its source. Corrections to earlier claims are recorded in the [appendix](#appendix-corrected-and-negative-results).
 
@@ -13,6 +13,8 @@ All numbers below come from files in this repo. Each section names its source. C
 **Track 2: one 24M model** (RoPE+SwiGLU+RMSNorm, 16k BPE) on cosmopedia / fineweb-edu / Python, trained with DiLoCo across 8 CPU VMs (360M tokens, §4).
 
 **Track 3: synthetic reasoning,** trained locally on the GPU.
+
+**Track 4: LLM judge** (`gpt-6.3-astra`) grading 500 blinded stories, and auto-labelling 40 Track 2 neurons (§5).
 
 | Model | Params | Tokens | Val loss | Diagnostic acc | Entity tracking | Natural-text order gain (nats) | Random-token copy acc |
 |---|---|---|---|---|---|---|---|
@@ -44,6 +46,7 @@ Sources: `results/track1_comparison.json`; `results/followups/natural_text_copyi
 7. **State tracking:** the "serial depth barrier" explanation is refuted.
    - With 50k fixed samples, extra layers don't help, and with 6 ops the model fails even the questions that need no composition.
    - With fresh data every step, the same 4-layer model **solves the task in both seeds**: validation 0.997 and 0.995 at 30k steps, with depths 0–4 at ≥ 0.96. Each seed first sits on a ~0.25 plateau of seed-dependent length (escape at about step 7k and 13k), then learns hops in order of depth (§3.1, §3.3).
+8. **LLM-judged story quality** keeps rising from 12M to 100M tokens (2.08 → 3.02 of 5) while diagnostic accuracy is flat, and it ranks the 7 final models exactly by validation loss. 18m-modern is best (3.42; real TinyStories 4.38). Coherence and creativity are the weak axes. Track 2 neuron explanations predict held-out activations with 0.87 accuracy (§5).
 
 ---
 
@@ -66,6 +69,7 @@ Setup:
 
 - Pronoun accuracy reaches 0.96 by 6M tokens; causal continuation reaches 1.00 by 12M; narrative consistency 0.88 by 50M.
 - Entity tracking never rises above its starting level (0.58–0.70).
+- The plateau is in the diagnostics only: LLM-judged story quality keeps rising from 12M to 100M tokens (2.08 → 3.02 of 5, §5.1).
 - Logit lens: pronoun information appears suddenly at layer 2. Entity information peaks at layer 6 and the last layer *reduces* it.
 
 ### 2.2 Architecture and scale
@@ -272,9 +276,38 @@ Sources: `scripts/track2_followups.py` → `results/track2/followups.json`; `scr
 
 ---
 
-## 5. Track 4: LLM-judge and automated neuron labelling
+## 5. Track 4: LLM-judge story grading and neuron auto-interpretability
 
-*Not run. It needs the separate $50 AI-credit pool and the user's approval.*
+Source: `results/track4/README.md`, `results/track4/summary.json`, `results/figures/track4_llm_judge_scores.png`.
+
+**Judge:** `gpt-6.3-astra` via Maritime's LLM gateway (Maritime AI credits). Requests were stateless and blinded, and the model id was checked on every response. Total LLM cost **$2.21**. A first partial pass on the Codex template's default `gpt-5.5` was discarded.
+
+### 5.1 Story quality (500 blinded stories, 50 fixed prompts × 10 models; 1–5 per axis)
+
+![track4](results/figures/track4_llm_judge_scores.png)
+
+| Model | Grammar | Coherence | Consistency | Creativity | Overall |
+|---|---|---|---|---|---|
+| baseline-9m @ 4M / 12M / 50M | 1.20 / 3.00 / 3.88 | 1.00 / 1.62 / 2.48 | 1.10 / 2.00 / 2.92 | 1.10 / 1.70 / 2.00 | 1.10 / 2.08 / 2.82 |
+| baseline-9m-s42 | 4.34 | 2.50 | 3.00 | 2.22 | 3.02 |
+| t1-9m-s101 / s202 | 4.32 / 4.24 | 2.62 / 2.62 | 2.88 / 3.00 | 2.24 / 2.00 | 3.02 / 2.96 |
+| t1-3m | 4.06 | 2.38 | 2.74 | 2.02 | 2.80 |
+| t1-18m | 4.32 | 2.84 | 3.32 | 2.38 | 3.21 |
+| t1-9m-modern | 4.28 | 2.58 | 3.04 | 2.22 | 3.03 |
+| t1-18m-modern | **4.58** | **3.14** | **3.56** | **2.40** | **3.42** |
+| real TinyStories (reference) | 4.82 | 4.44 | 4.94 | 3.30 | 4.38 |
+
+- **Quality keeps improving after the behavioural plateau.** Diagnostic accuracy is flat from 12M to 100M tokens (0.84 → 0.86), but judged quality rises from 2.08 to 3.02 (p < 0.001, paired by prompt). §2.1's "plateau" is a plateau of the 200 diagnostic pairs, not of story quality.
+- **Judged quality tracks validation loss, not diagnostic accuracy.** Across the 7 final models the rank correlation is −1.0 with val loss and 0.68 with diagnostic accuracy. Seed differences in entity-tracking accuracy (0.60–0.80) do not show up as judged consistency (2.88–3.00).
+- **18m-modern is best** (+0.41 over the baseline, p = 0.001); 3m is worst (−0.22, p = 0.016). Modern blocks give no judged gain at 9M (+0.02, p = 0.91). At 18M they give +0.21 (p = 0.09).
+- **The weak axes are coherence and creativity** (2.4–3.1 and 2.0–2.4, against 4.4 and 3.3 for real stories). Grammar is nearly at the reference level.
+- **Judge reliability:** a blind re-grade of 50 stories matches exactly 78–90% of the time, always within ±1; overall r = 0.95.
+
+### 5.2 Neuron auto-interpretability (Track 2: 20 Python-preferring + 20 prose-preferring MLP neurons)
+
+- The judge explains each neuron from its 15 top-activating snippets. In a separate request, given only that explanation, it picks the 5 top-activating snippets among 10 held-out ones (chance 0.50).
+- **Detection accuracy 0.87** (Python 0.82, prose 0.92); 85% of neurons reach ≥ 0.8. Explanations are specific, for example "commas separating arguments in Python function calls" (L9N803) and "'and' linking bounds in 'between X and Y'" (L5N977).
+- Several prose-preferring neurons are explained as code tokens, so the code/prose split of §4.3 is a tendency, not a partition. The random half of the held-out set is easy to reject, so 0.87 is lenient.
 
 ---
 
@@ -298,6 +331,7 @@ Sources: `scripts/track2_followups.py` → `results/track2/followups.json`; `scr
 - Break synthetic-task accuracy down by dependency depth.
 
 **Known gaps:**
+- Track 4 uses one LLM judge (no human ratings) and 50 prompts per model, so differences of about 0.2 points are at the edge of significance.
 - No error bars beyond 2–3 seeds.
 - For the 18m runs, loss and diagnostics in the summary table are reported at 147M tokens (end of training), but the checkpoint-based analyses (patching, copying, backup heads) use the last downloaded checkpoint, 125M tokens.
 - Narrative pairs also change the final token, so they partly test the last word itself.

@@ -1,0 +1,362 @@
+[
+ {
+  "id": "L9N545",
+  "kind": "python",
+  "cohens_d": 1.299,
+  "explanation": "Formatting and punctuation in Python docstrings, especially parameter annotations, doctest outputs, and aligned comments.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N927",
+  "kind": "python",
+  "cohens_d": 1.17,
+  "explanation": "Tokens completing Python identifiers, especially variable and function names in definitions and expressions.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N688",
+  "kind": "python",
+  "cohens_d": 1.149,
+  "explanation": "Forms of \u201cbe\u201d in Python docstrings, comments, and error messages describing program behavior.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N803",
+  "kind": "python",
+  "cohens_d": 1.123,
+  "explanation": "Commas separating arguments in Python function calls, especially type and attribute checks.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N435",
+  "kind": "python",
+  "cohens_d": 1.075,
+  "explanation": "Words introducing precautions, alternatives, or additional considerations in explanatory and instructional text.",
+  "detection_acc": 0.6,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N785",
+  "kind": "python",
+  "cohens_d": 1.073,
+  "explanation": "Python code and docstring syntax, especially type-related identifiers and punctuation marking documentation boundaries.",
+  "detection_acc": 0.6,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N342",
+  "kind": "python",
+  "cohens_d": 1.055,
+  "explanation": "Tokens completing technical strings, especially Python format specifiers, code literals, and Wikipedia URL components.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N261",
+  "kind": "python",
+  "cohens_d": 1.035,
+  "explanation": "Newlines followed by indentation in Python code, especially before statements inside nested blocks.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N603",
+  "kind": "python",
+  "cohens_d": 1.015,
+  "explanation": "Python syntax tokens in indented code, especially assignments, conditionals, returns, and argument separators.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N339",
+  "kind": "python",
+  "cohens_d": 0.988,
+  "explanation": "Fragments of multibyte characters and punctuation within technical notation or code.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N565",
+  "kind": "python",
+  "cohens_d": 0.976,
+  "explanation": "Short mathematical variable names in Python code and inline mathematical expressions.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N66",
+  "kind": "python",
+  "cohens_d": 0.973,
+  "explanation": "Python library imports, installation commands, and module or machine learning identifiers.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N709",
+  "kind": "python",
+  "cohens_d": 0.958,
+  "explanation": "Python identifiers, especially self references, attribute names, and variables in indented code.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N678",
+  "kind": "python",
+  "cohens_d": 0.952,
+  "explanation": "Tokens completing technical identifiers, parameter names, or abbreviated labels in code and documentation.",
+  "detection_acc": 0.6,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N794",
+  "kind": "python",
+  "cohens_d": 0.95,
+  "explanation": "Python code tokens, especially repeated matrix variable names preceding multidimensional slice assignments.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N275",
+  "kind": "python",
+  "cohens_d": 0.941,
+  "explanation": "Subword fragments within Python identifiers, especially components of underscore-separated variable and function names.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N695",
+  "kind": "python",
+  "cohens_d": 0.919,
+  "explanation": "Indented Args headings introducing parameter descriptions in Python docstrings.",
+  "detection_acc": 0.4,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L7N3",
+  "kind": "python",
+  "cohens_d": 0.899,
+  "explanation": "Python attribute-access dots preceding method or function calls, especially in assignment statements.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L4N239",
+  "kind": "python",
+  "cohens_d": 0.896,
+  "explanation": "Python statement keywords at line beginnings, especially indented except clauses following try blocks.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N367",
+  "kind": "python",
+  "cohens_d": 0.884,
+  "explanation": "Underscores separating words in Python snake_case function, variable, and attribute names.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N740",
+  "kind": "prose",
+  "cohens_d": -1.15,
+  "explanation": "Words introducing examples, concepts, or summaries in explanatory and instructional text.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N711",
+  "kind": "prose",
+  "cohens_d": -1.135,
+  "explanation": "Sentence-ending periods in explanatory textbook prose, especially about interpersonal communication and military operations.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N379",
+  "kind": "prose",
+  "cohens_d": -1.045,
+  "explanation": "Markdown code fences and subword fragments beginning or continuing multisyllabic words.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N509",
+  "kind": "prose",
+  "cohens_d": -1.042,
+  "explanation": "Tokens introducing or completing clause subjects, often plural nouns following introductory phrases.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L5N977",
+  "kind": "prose",
+  "cohens_d": -0.966,
+  "explanation": "Connective words in explanatory text, especially \u201cand\u201d linking numerical bounds in \u201cbetween X and Y.\u201d",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N113",
+  "kind": "prose",
+  "cohens_d": -0.95,
+  "explanation": "Initial letters or fragments of words and Python identifiers, especially after dots or underscores.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N295",
+  "kind": "prose",
+  "cohens_d": -0.923,
+  "explanation": "Python line endings, especially spaces before inline comments, closing parentheses, and exception-handler colons.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N906",
+  "kind": "prose",
+  "cohens_d": -0.917,
+  "explanation": "Word-final tokens completing multi-token nouns, especially capitalized terms and compound words.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N478",
+  "kind": "prose",
+  "cohens_d": -0.914,
+  "explanation": "Words introducing goals, challenges, or consequences in explanatory and historical prose.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L8N669",
+  "kind": "prose",
+  "cohens_d": -0.9,
+  "explanation": "Punctuation and function words introducing examples, comparisons, or additional items in lists.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N559",
+  "kind": "prose",
+  "cohens_d": -0.866,
+  "explanation": "Subword fragments and separators in compound technical terms, Python identifiers, and documentation.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N90",
+  "kind": "prose",
+  "cohens_d": -0.854,
+  "explanation": "Verbs and clause boundaries in explanatory prose, especially descriptions of mathematical or computational operations.",
+  "detection_acc": 0.8,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N600",
+  "kind": "prose",
+  "cohens_d": -0.852,
+  "explanation": "Tokens introducing elaborations, examples, or descriptions in explanatory prose.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N869",
+  "kind": "prose",
+  "cohens_d": -0.84,
+  "explanation": "Conversational prompts inviting readers to imagine hypothetical scenarios or consider illustrative examples.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N241",
+  "kind": "prose",
+  "cohens_d": -0.831,
+  "explanation": "The conjunction \u201cand\u201d linking related adjectives or nouns in common conceptual pairs.",
+  "detection_acc": 0.6,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N269",
+  "kind": "prose",
+  "cohens_d": -0.823,
+  "explanation": "Initial subword tokens of predictable technical terms, proper names, and abbreviations in formal prose.",
+  "detection_acc": 0.6,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N788",
+  "kind": "prose",
+  "cohens_d": -0.822,
+  "explanation": "Subject pronouns and nouns introducing verb phrases in explanatory or instructional text.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N237",
+  "kind": "prose",
+  "cohens_d": -0.808,
+  "explanation": "Function words introducing details in historical narratives, especially about warfare and military technology.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N597",
+  "kind": "prose",
+  "cohens_d": -0.806,
+  "explanation": "Phrase-opening tokens in Python docstrings, for-loops, and introductory educational prose.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ },
+ {
+  "id": "L9N396",
+  "kind": "prose",
+  "cohens_d": -0.8,
+  "explanation": "Connective words in conversational instructional prose, especially tutorials on drawing and pencil sharpening.",
+  "detection_acc": 1.0,
+  "n_holdout": 10,
+  "n_picked": 5
+ }
+]

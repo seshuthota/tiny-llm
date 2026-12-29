@@ -1,0 +1,24 @@
+{
+ "key": "explain_L9N90",
+ "model": "gpt-6.3-astra",
+ "reply": "{\"explanation\":\"Verbs and clause boundaries in explanatory prose, especially descriptions of mathematical or computational operations.\"}",
+ "parsed": {
+  "explanation": "Verbs and clause boundaries in explanatory prose, especially descriptions of mathematical or computational operations."
+ },
+ "usage": {
+  "input_tokens": 542,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 54,
+  "output_tokens_details": {
+   "reasoning_tokens": 26
+  },
+  "total_tokens": 596
+ }
+}

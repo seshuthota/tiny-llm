@@ -1,0 +1,49 @@
+  [budget] account LLM cost so far: 159.1 cents
+L9N545    python acc=0.80  Formatting and punctuation in Python docstrings, especially parameter annotations, doctest outputs, and aligned comments.
+L9N927    python acc=1.00  Tokens completing Python identifiers, especially variable and function names in definitions and expressions.
+L9N688    python acc=0.80  Forms of “be” in Python docstrings, comments, and error messages describing program behavior.
+L9N803    python acc=1.00  Commas separating arguments in Python function calls, especially type and attribute checks.
+L9N435    python acc=0.60  Words introducing precautions, alternatives, or additional considerations in explanatory and instructional text.
+  [budget] account LLM cost so far: 164.3 cents
+L9N785    python acc=0.60  Python code and docstring syntax, especially type-related identifiers and punctuation marking documentation boundaries.
+L9N342    python acc=1.00  Tokens completing technical strings, especially Python format specifiers, code literals, and Wikipedia URL components.
+L9N261    python acc=0.80  Newlines followed by indentation in Python code, especially before statements inside nested blocks.
+L9N603    python acc=0.80  Python syntax tokens in indented code, especially assignments, conditionals, returns, and argument separators.
+L9N339    python acc=1.00  Fragments of multibyte characters and punctuation within technical notation or code.
+  [budget] account LLM cost so far: 169.0 cents
+L9N565    python acc=0.80  Short mathematical variable names in Python code and inline mathematical expressions.
+L9N66     python acc=0.80  Python library imports, installation commands, and module or machine learning identifiers.
+L9N709    python acc=1.00  Python identifiers, especially self references, attribute names, and variables in indented code.
+L9N678    python acc=0.60  Tokens completing technical identifiers, parameter names, or abbreviated labels in code and documentation.
+L9N794    python acc=1.00  Python code tokens, especially repeated matrix variable names preceding multidimensional slice assignments.
+  [budget] account LLM cost so far: 174.0 cents
+L9N275    python acc=0.80  Subword fragments within Python identifiers, especially components of underscore-separated variable and function names.
+L9N695    python acc=0.40  Indented Args headings introducing parameter descriptions in Python docstrings.
+L7N3      python acc=0.80  Python attribute-access dots preceding method or function calls, especially in assignment statements.
+L4N239    python acc=1.00  Python statement keywords at line beginnings, especially indented except clauses following try blocks.
+L9N367    python acc=0.80  Underscores separating words in Python snake_case function, variable, and attribute names.
+  [budget] account LLM cost so far: 178.6 cents
+L9N740    prose  acc=0.80  Words introducing examples, concepts, or summaries in explanatory and instructional text.
+L9N711    prose  acc=1.00  Sentence-ending periods in explanatory textbook prose, especially about interpersonal communication and military operations.
+L9N379    prose  acc=1.00  Markdown code fences and subword fragments beginning or continuing multisyllabic words.
+L9N509    prose  acc=1.00  Tokens introducing or completing clause subjects, often plural nouns following introductory phrases.
+L5N977    prose  acc=1.00  Connective words in explanatory text, especially “and” linking numerical bounds in “between X and Y.”
+  [budget] account LLM cost so far: 183.3 cents
+L9N113    prose  acc=1.00  Initial letters or fragments of words and Python identifiers, especially after dots or underscores.
+L9N295    prose  acc=0.80  Python line endings, especially spaces before inline comments, closing parentheses, and exception-handler colons.
+L9N906    prose  acc=0.80  Word-final tokens completing multi-token nouns, especially capitalized terms and compound words.
+L9N478    prose  acc=1.00  Words introducing goals, challenges, or consequences in explanatory and historical prose.
+L8N669    prose  acc=1.00  Punctuation and function words introducing examples, comparisons, or additional items in lists.
+  [budget] account LLM cost so far: 188.3 cents
+L9N559    prose  acc=1.00  Subword fragments and separators in compound technical terms, Python identifiers, and documentation.
+L9N90     prose  acc=0.80  Verbs and clause boundaries in explanatory prose, especially descriptions of mathematical or computational operations.
+L9N600    prose  acc=1.00  Tokens introducing elaborations, examples, or descriptions in explanatory prose.
+L9N869    prose  acc=1.00  Conversational prompts inviting readers to imagine hypothetical scenarios or consider illustrative examples.
+L9N241    prose  acc=0.60  The conjunction “and” linking related adjectives or nouns in common conceptual pairs.
+  [budget] account LLM cost so far: 193.3 cents
+L9N269    prose  acc=0.60  Initial subword tokens of predictable technical terms, proper names, and abbreviations in formal prose.
+L9N788    prose  acc=1.00  Subject pronouns and nouns introducing verb phrases in explanatory or instructional text.
+L9N237    prose  acc=1.00  Function words introducing details in historical narratives, especially about warfare and military technology.
+L9N597    prose  acc=1.00  Phrase-opening tokens in Python docstrings, for-loops, and introductory educational prose.
+L9N396    prose  acc=1.00  Connective words in conversational instructional prose, especially tutorials on drawing and pencil sharpening.
+new calls this run: 79; account LLM cost now 197.7 cents

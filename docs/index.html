@@ -26,6 +26,7 @@
   <a href="#grokking">Grokking</a>
   <a href="#state">State tracking</a>
   <a href="#track2">Track 2</a>
+  <a href="#track4">Track 4</a>
   <a href="#corrections">Corrections</a>
   <a href="#figures">Figures</a>
   <a href="#reproduce">Reproduce</a>
@@ -50,10 +51,11 @@
     <div class="card"><span class="big">0</span>backup heads. Models survive single-head ablation because their margins are large, not because other heads take over.</div>
     <div class="card"><span class="big">0.15 → 1.0 nats</span>of order-dependent copying: TinyStories models vs the 24M code-and-web model. It emerges gradually in both. Random-token copying is weak in every model, but not zero.</div>
     <div class="card"><span class="big">8 of 48</span>Fourier frequencies run the mod-97 addition circuit. Removing the top 5 drops accuracy from 100% to 1.6%.</div>
+    <div class="card"><span class="big">2.1 → 3.0</span>LLM-judged story quality from 12M to 100M tokens. The diagnostics plateau, but the stories keep getting better.</div>
     <div class="card warn"><span class="big">Refuted</span>the "serial depth barrier" story for state tracking. It was memorisation plus a long plateau; with fresh data, 4 layers solve it (99.5%+).</div>
     <div class="card warn"><span class="big">4</span>of our own early claims retracted: the MLP0 "circuit", "backup heads", "no induction at all", and "zero random-token copying".</div>
   </div>
-  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 CPU workers (360M tokens). <b>Track 4</b> (LLM-judged evaluations) has not been run.</p>
+  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 CPU workers (360M tokens). <b>Track 4</b> had an LLM (<code>gpt-6.3-astra</code>) grade 500 blinded stories and explain 40 neurons.</p>
 </section>
 
 <!-- ============ SETUP ============ -->
@@ -152,7 +154,7 @@
     <div class="chart" id="c-dev-wrap"><canvas id="c-dev"></canvas></div>
     <figcaption>Validation loss (right axis, dashed) and diagnostic accuracy by category (left axis). The x-axis is tokens seen, on a log scale. Pronouns are learned first (96% by 6M tokens), then cause-and-effect (100% by 12M), then narrative consistency. Entity tracking stays near its starting level for the whole run.</figcaption>
   </div>
-  <div class="callout"><b class="t">The plateau</b>Behaviour reaches its ceiling around <b>12M tokens</b> (84% accuracy). The remaining 88M tokens lower loss from 2.48 to 1.69 but raise diagnostic accuracy only from 0.84 to 0.86. Loss keeps improving on things these diagnostics don't measure, such as fluency and word choice.</div>
+  <div class="callout"><b class="t">The plateau</b>Behaviour reaches its ceiling around <b>12M tokens</b> (84% accuracy). The remaining 88M tokens lower loss from 2.48 to 1.69 but raise diagnostic accuracy only from 0.84 to 0.86. Loss keeps improving on things these diagnostics don't measure: an LLM judge scores the stories 2.08 → 3.02 out of 5 over the same stretch (§10).</div>
   <p>A <b>logit lens</b> (decoding the residual stream at each layer as if it were the last) shows <em>where</em> each answer appears. The pronoun answer shows up suddenly at layer 2. The entity answer peaks at layer 6 and then the last layer <em>weakens</em> it. That was the first hint of the late-arrival story in §4.</p>
 </section>
 
@@ -389,13 +391,56 @@
   <h3>What it writes</h3>
   <div class="panel" id="t2-gen"></div>
 
-  <h3>Track 4: LLM-judged evaluation and automatic neuron labelling <span class="badge">not started</span></h3>
-  <p>This is planned, and waits on a separate budget decision.</p>
+</section>
+
+<!-- ============ TRACK 4 ============ -->
+<section id="track4">
+  <h2><span class="num">10</span>Track 4: an LLM grades the stories</h2>
+  <p class="sub">500 blinded stories graded by <code>gpt-6.3-astra</code>, and 40 Track 2 neurons explained automatically. Total LLM cost $2.21. <span class="badge done">finished</span></p>
+  <p>Each model wrote one story for each of 50 fixed prompts. That covers the 7 final Track 1 models, plus the 9M baseline at 4M, 12M and 50M tokens to see how quality develops. We shuffled the stories, hid which model wrote which, and sent them in batches of 10 to <code>gpt-6.3-astra</code>, OpenAI's newest generally available model, through Maritime's LLM gateway. It scored grammar, coherence, consistency and creativity from 1 to 5. To calibrate the scores, we mixed in 50 real TinyStories stories and re-graded 50 model stories in different batches.</p>
+
+  <div class="cards">
+    <div class="card"><span class="big">2.1 → 3.0</span>judged quality of the baseline from 12M to 100M tokens, while diagnostic accuracy stays flat (0.84 → 0.86).</div>
+    <div class="card"><span class="big">ρ = −1.0</span>rank correlation between judged quality and validation loss across the 7 final models. For diagnostic accuracy it is only 0.68.</div>
+    <div class="card"><span class="big">3.42 / 4.38</span>best model (18m-modern) vs real TinyStories stories. Coherence and creativity are the gap.</div>
+    <div class="card"><span class="big">r = 0.95</span>the judge's agreement with itself when re-grading 50 stories blind; always within ±1 point.</div>
+  </div>
+
+  <div class="panel">
+    <div class="controls">Axis:
+      <button data-t4="overall" class="on">overall</button>
+      <button data-t4="grammar">grammar</button>
+      <button data-t4="coherence">coherence</button>
+      <button data-t4="consistency">consistency</button>
+      <button data-t4="creativity">creativity</button>
+    </div>
+    <div class="chart"><canvas id="c-t4"></canvas></div>
+    <figcaption>Mean judge score with 95% bootstrap intervals (50 stories each). The dashed line is real TinyStories stories. Grey bars are the 9M baseline at earlier checkpoints. The modern 9M model is no better than the GPT-2-style baseline (+0.02, p = 0.91). 18m-modern beats the baseline by 0.41 (p = 0.001), and the 3M model is worst.</figcaption>
+  </div>
+  <div class="panel">
+    <div class="chart short"><canvas id="c-t4-dev"></canvas></div>
+    <figcaption>The 9M baseline over training: judged quality (solid, left axis) vs diagnostic accuracy (dashed, right axis). The "plateau after 12M tokens" in §2 is a plateau of our 200 test prompts, not of story quality. Grammar and consistency keep improving all the way to 100M tokens.</figcaption>
+  </div>
+  <div class="callout"><b class="t">What this adds</b>Validation loss is a better guide to how good the stories are than our targeted diagnostics. Seeds that differ by 0.20 in entity-tracking accuracy write equally consistent stories in the judge's eyes. The diagnostics are still useful for finding <em>circuits</em>, but they are not a quality score.</div>
+
+  <h3>Same prompt, different models</h3>
+  <div class="panel">
+    <div class="controls">Model: <select id="sel-t4ex"></select></div>
+    <pre id="t4-ex" style="white-space:pre-wrap"></pre>
+    <div class="caption" id="t4-ex-g"></div>
+  </div>
+
+  <h3>Automatic neuron labelling</h3>
+  <p>For the 20 most code-preferring and 20 most prose-preferring neurons of the Track 2 model, the judge read the 15 snippets where each neuron fires most and wrote a short explanation. Then, in a separate request and given <em>only</em> that explanation, it had to pick the 5 snippets the neuron fires on from 10 unseen ones. Chance is 50%.</p>
+  <div class="panel">
+    <div class="chart tall"><canvas id="c-t4-neur"></canvas></div>
+    <figcaption>Held-out detection accuracy per neuron (orange: fires more on Python, blue: fires more on prose). The mean is 0.87, and 85% of neurons reach ≥ 0.8. Hover a bar to read its explanation. Several "prose" neurons turn out to fire on code tokens too, so the code/prose split is a tendency, not a clean partition. The test is lenient, because the decoy snippets are random positions.</figcaption>
+  </div>
 </section>
 
 <!-- ============ CORRECTIONS ============ -->
 <section id="corrections">
-  <h2><span class="num">10</span>What we got wrong, and how we checked</h2>
+  <h2><span class="num">11</span>What we got wrong, and how we checked</h2>
   <p>Several claims from earlier analysis sessions didn't hold up when tested more carefully. We kept the record here instead of quietly deleting them.</p>
   <div class="scroll"><table>
     <thead><tr><th>Original claim</th><th>Status</th><th>What showed it</th></tr></thead>
@@ -428,14 +473,14 @@
 
 <!-- ============ FIGURES ============ -->
 <section id="figures">
-  <h2><span class="num">11</span>Figure gallery</h2>
+  <h2><span class="num">12</span>Figure gallery</h2>
   <p class="sub">The static figures produced by the analysis scripts (<code>results/figures/</code>). Click to enlarge.</p>
   <div class="gallery" id="gallery"></div>
 </section>
 
 <!-- ============ REPRODUCE ============ -->
 <section id="reproduce">
-  <h2><span class="num">12</span>Reproduce it</h2>
+  <h2><span class="num">13</span>Reproduce it</h2>
   <pre><code># environment
 python -m venv .venv && .venv/bin/pip install -e .
 
@@ -452,6 +497,10 @@ PYTHONPATH=. python scripts/analyze_track3_fourier.py
 # Track 2 evaluation (needs runs/tinylm-25m-diloco and data/artifacts_multidomain)
 PYTHONPATH=. python scripts/eval_track2.py --run-dir runs/tinylm-25m-diloco \
     --config configs/tinylm_25m_diloco.yaml --data-dir data/artifacts_multidomain --out-dir results/track2
+
+# Track 4 (local prep, then LLM judge via Maritime's gateway)
+PYTHONPATH=. python scripts/track4_prepare.py && python scripts/track4_extra.py
+python scripts/track4_judge.py && python scripts/track4_analyze.py
 
 # rebuild this site's data from results/
 python scripts/build_site_data.py</code></pre>

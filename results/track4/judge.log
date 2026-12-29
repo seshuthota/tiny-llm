@@ -1,0 +1,70 @@
+stories batch 1/50 done
+  [budget] account LLM cost so far: 41.9 cents
+stories batch 2/50 done
+stories batch 3/50 done
+stories batch 4/50 done
+stories batch 5/50 done
+stories batch 6/50 done
+stories batch 7/50 done
+stories batch 8/50 done
+stories batch 9/50 done
+stories batch 10/50 done
+stories batch 11/50 done
+  [budget] account LLM cost so far: 65.5 cents
+stories batch 12/50 done
+stories batch 13/50 done
+stories batch 14/50 done
+stories batch 15/50 done
+stories batch 16/50 done
+stories batch 17/50 done
+stories batch 18/50 done
+stories batch 19/50 done
+stories batch 20/50 done
+stories batch 21/50 done
+  [budget] account LLM cost so far: 88.0 cents
+stories batch 22/50 done
+stories batch 23/50 done
+stories batch 24/50 done
+stories batch 25/50 done
+stories batch 26/50 done
+stories batch 27/50 done
+stories batch 28/50 done
+stories batch 29/50 done
+stories batch 30/50 done
+stories batch 31/50 done
+  [budget] account LLM cost so far: 111.2 cents
+stories batch 32/50 done
+stories batch 33/50 done
+stories batch 34/50 done
+stories batch 35/50 done
+stories batch 36/50 done
+stories batch 37/50 done
+stories batch 38/50 done
+stories batch 39/50 done
+stories batch 40/50 done
+stories batch 41/50 done
+  [budget] account LLM cost so far: 134.4 cents
+stories batch 42/50 done
+stories batch 43/50 done
+stories batch 44/50 done
+stories batch 45/50 done
+stories batch 46/50 done
+stories batch 47/50 done
+stories batch 48/50 done
+stories batch 49/50 done
+stories batch 50/50 done
+  [budget] account LLM cost so far: 155.8 cents
+  detect_L9N545: bad reply (); retry 1
+  detect_L9N545: bad reply (); retry 2
+  detect_L9N545: bad reply (); retry 3
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/maritime-tiny-llm/scripts/track4_judge.py", line 203, in <module>
+    main()
+  File "/home/curious/Documents/hermes-projects/maritime-tiny-llm/scripts/track4_judge.py", line 195, in main
+    label_neurons(args.agent, args.budget_cents, state, limit=args.limit)
+  File "/home/curious/Documents/hermes-projects/maritime-tiny-llm/scripts/track4_judge.py", line 172, in label_neurons
+    det = cached_call(agent, f"detect_{n['id']}", DETECT_PROMPT.format(explanation=expl, n=len(hold), k=k, snippets=hs),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/curious/Documents/hermes-projects/maritime-tiny-llm/scripts/track4_judge.py", line 126, in cached_call
+    raise RuntimeError(f"{key}: no valid reply after 3 attempts")
+RuntimeError: detect_L9N545: no valid reply after 3 attempts

@@ -1,0 +1,4762 @@
+[
+ {
+  "id": "L9N545",
+  "kind": "python",
+  "cohens_d": 1.299,
+  "explain_contexts": [
+   {
+    "text": "name': 'a', 'age': 2}}\n       [[ True]]\n        \"\"\"\n       ",
+    "activation": 37.259
+   },
+   {
+    "text": "\\text{Ryt}`\n    medium_index[[:]] float\n        Ref",
+    "activation": 36.547
+   },
+   {
+    "text": "Ryt}` and `sphere_index`[[ :]]math:`n",
+    "activation": 35.909
+   },
+   {
+    "text": " Row(age=2, name='a')}\n       [[ True]]\n        >>> row",
+    "activation": 35.317
+   },
+   {
+    "text": " -self.a3   self.a2\n        #[[ ]] self.a",
+    "activation": 35.022
+   },
+   {
+    "text": " self.a2\n        #  self.a3   [[ 0]]        -self",
+    "activation": 34.176
+   },
+   {
+    "text": " object that we want to check against module.\n\n    Returns:[[\n     ]] True if the",
+    "activation": 34.16
+   },
+   {
+    "text": "_index: float\n        Refractive index of the surrounding medium[[ :]]math:`n",
+    "activation": 33.798
+   },
+   {
+    "text": "asDict() == {'key': 1, 'value[[':]] Row(age",
+    "activation": 33.521
+   },
+   {
+    "text": "matrix_multiplication\n        \"\"\"\n        #  0[[        ]] -self.",
+    "activation": 33.407
+   },
+   {
+    "text": "istic_enable_notifications_succeeded[[`]]\n        or `",
+    "activation": 32.934
+   },
+   {
+    "text": "[:-1]))def find_python(ignores[[,]] paths, explicit",
+    "activation": 32.916
+   },
+   {
+    "text": "Ryt}` [m]\n    sphere_index[[:]] float\n        F",
+    "activation": 32.64
+   },
+   {
+    "text": "(module.__file__)[0]\n\n    # The[[ simple]] case.\n   ",
+    "activation": 32.582
+   },
+   {
+    "text": "(part, alphabet)def get_self_ip[[():]]\n    \"\"\"\ufffd",
+    "activation": 32.58
+   }
+  ],
+  "holdout": [
+   {
+    "text": ":\n        #         while not response_queue.empty[[():]]\n        #        ",
+    "activation": 35.008,
+    "label": 1
+   },
+   {
+    "text": "[[append]](server)",
+    "activation": 5.643,
+    "label": 0
+   },
+   {
+    "text": " story objects list\n\n        params :\n            comment_[[id]] = the id",
+    "activation": 35.684,
+    "label": 1
+   },
+   {
+    "text": " 5) number of story objects needed\n            set limit it to[[ None]] to get all",
+    "activation": 35.966,
+    "label": 1
+   },
+   {
+    "text": ":  always passes>]\n\n\n        `repeat[[`]] will add multiple",
+    "activation": 34.762,
+    "label": 1
+   },
+   {
+    "text": ".\nFrequently Asked Questions\nQ: Why[[ does]] my dog get",
+    "activation": -0.542,
+    "label": 0
+   },
+   {
+    "text": " every few days?\nA: Recurring diarrhea[[ can]] be a sign",
+    "activation": 0.574,
+    "label": 0
+   },
+   {
+    "text": " about 30 minutes after a full meal. Still, each dog[[ is]] different, and",
+    "activation": 0.531,
+    "label": 0
+   },
+   {
+    "text": "\") % self.__dict__)\n    Okay: print(\"[[%]](something",
+    "activation": 5.508,
+    "label": 0
+   },
+   {
+    "text": ":\n        #         while not response_queue.empty[[():]]\n        #        ",
+    "activation": 37.302,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N927",
+  "kind": "python",
+  "cohens_d": 1.17,
+  "explain_contexts": [
+   {
+    "text": "(Not)Equal()'def face_loc[[ations]](img,",
+    "activation": 38.384
+   },
+   {
+    "text": " Set the parameters of the estimator.\n\n\t\tAr[[gs]]:\n\t\t",
+    "activation": 32.523
+   },
+   {
+    "text": "hypothesis, 1)\ncorrect_pred[[iction]] = tf",
+    "activation": 32.298
+   },
+   {
+    "text": "ord(current)\n\n  depth = 0\n  while current and[[ depth]] < _MA",
+    "activation": 31.759
+   },
+   {
+    "text": " else:\n        assert len(paths) == 1\n       [[ files]], modules,",
+    "activation": 29.261
+   },
+   {
+    "text": " != y)\n    \"\"\"\n    if noqa:\n        return\n\n   [[ methods]] = ['assert",
+    "activation": 29.227
+   },
+   {
+    "text": ".decode())\n\n        if 'connect_urls' in[[ info]]:\n            if",
+    "activation": 28.763
+   },
+   {
+    "text": "v)def hacking_no_assert_equ[[als]](logical_",
+    "activation": 28.713
+   },
+   {
+    "text": "\n        assert len(paths) == 1\n        files,[[ modules]], directories",
+    "activation": 28.582
+   },
+   {
+    "text": "' in info:\n            if info['connect_urls[[']]]:\n                connect",
+    "activation": 28.232
+   },
+   {
+    "text": "Discovery[[()]]\n        except db",
+    "activation": 28.072
+   },
+   {
+    "text": "(Y_one_hot, 1))\naccur[[acy]] = tf",
+    "activation": 27.899
+   },
+   {
+    "text": "ul(X, W) + b\nhypothes[[is]] = tf",
+    "activation": 27.781
+   },
+   {
+    "text": " new_current\n    depth += 1\n\n  return code_object[[s]]def config",
+    "activation": 27.676
+   },
+   {
+    "text": " ['assertTrue', 'assertFalse']\n    for method in[[ methods]]:\n        start",
+    "activation": 27.53
+   }
+  ],
+  "holdout": [
+   {
+    "text": "n1, n2, a, n1_next[[,]] n2_",
+    "activation": 0.458,
+    "label": 0
+   },
+   {
+    "text": "grid_z zspan_min[um] zspan[[_]]max[um",
+    "activation": 1.991,
+    "label": 0
+   },
+   {
+    "text": " just one blow, then whatever you wished will come true[[!]]\n\n###",
+    "activation": 0.381,
+    "label": 0
+   },
+   {
+    "text": ")\n\n    if arp:\n        kwargs[\"mpdigit[[\"]]] = 16\n   ",
+    "activation": 29.899,
+    "label": 1
+   },
+   {
+    "text": "(jc)def _raw_face_loc[[ations]](img,",
+    "activation": 32.405,
+    "label": 1
+   },
+   {
+    "text": "or in 1865!\n\nConclusion:\n-----------[[\n]]\nAlthough the",
+    "activation": -0.014,
+    "label": 0
+   },
+   {
+    "text": "(my_batch, other_batch)\n            if batch[[Size]] <= 0:",
+    "activation": 27.989,
+    "label": 1
+   },
+   {
+    "text": "dir(wdir)\n\n    kwargs[\"pathbhfield[[\"]]] = get_",
+    "activation": 27.478,
+    "label": 1
+   },
+   {
+    "text": ":\n            # Update the value function\n            delta =[[ 0]]\n            for n",
+    "activation": 0.657,
+    "label": 0
+   },
+   {
+    "text": "\n        \"\"\"\n        return cls._train(data, \"class[[ification]]\", numClass",
+    "activation": 30.394,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N688",
+  "kind": "python",
+  "cohens_d": 1.149,
+  "explain_contexts": [
+   {
+    "text": "(cls):\n    \"\"\"Returns True if the class[[ is]] definitely not coming",
+    "activation": 21.686
+   },
+   {
+    "text": " bool\n        @raise RuntimeError: When the loop[[ is]] already running\n       ",
+    "activation": 20.499
+   },
+   {
+    "text": " return\n        # It may not be us, but we must[[ be]] quite sure about",
+    "activation": 20.381
+   },
+   {
+    "text": " helper method to return an argparse parser, to\n   [[ be]] used with the",
+    "activation": 20.152
+   },
+   {
+    "text": "index[1],\n                       \"H234: %s[[ is]] deprecated",
+    "activation": 19.453
+   },
+   {
+    "text": " no-op if run() has been called before.\n\n       [[ Store]] in a global",
+    "activation": 19.432
+   },
+   {
+    "text": "self):\n        \"\"\"Make run a no-op if[[ run]]() has been",
+    "activation": 19.277
+   },
+   {
+    "text": " get_parser():\n    \"\"\"\n    This is a hel[[per]] method to return",
+    "activation": 19.241
+   },
+   {
+    "text": " permissions to run the daemon this will\n                #[[ be]] catched latter",
+    "activation": 19.124
+   },
+   {
+    "text": " authority = None\n    # bugfix: '#' might[[ be]] a legal character",
+    "activation": 19.076
+   },
+   {
+    "text": "def ensure_utf8_streams():\n        \"\"\"For[[ces]] UTF",
+    "activation": 19.021
+   },
+   {
+    "text": "func_(self):\n        \"Special property containing functions to[[ be]] lazily",
+    "activation": 19.001
+   },
+   {
+    "text": " i_am)\n            return\n        # Ok to remove the[[ previously]] existing pid",
+    "activation": 18.713
+   },
+   {
+    "text": " and stderr; in some crazy environments,\n        they[[ use]] 'asci",
+    "activation": 18.555
+   },
+   {
+    "text": "):\n        \"\"\"Will return `True` if plugins have[[ been]] loaded. For",
+    "activation": 18.402
+   }
+  ],
+  "holdout": [
+   {
+    "text": " = Schema({\n        Required('attr_1[['):]] str,\n       ",
+    "activation": 18.814,
+    "label": 1
+   },
+   {
+    "text": "\n            optionally returns a HookResult namedtu[[ple]] for reporting the",
+    "activation": 23.974,
+    "label": 1
+   },
+   {
+    "text": " n2, a, n1_next, n2[[_]]next)",
+    "activation": -0.446,
+    "label": 0
+   },
+   {
+    "text": " moved from draining to closed.\n\n        If a sid[[ is]] passed, just",
+    "activation": 19.186,
+    "label": 1
+   },
+   {
+    "text": "iles. Talk about taking boredom into your own[[ hands]]!\n\n",
+    "activation": -0.44,
+    "label": 0
+   },
+   {
+    "text": " os\\r\\nimport sys\n    \"\"\"\n    pos =[[ physical]]_line.",
+    "activation": 7.734,
+    "label": 0
+   },
+   {
+    "text": "def _next_server(self):\n        \"\"\"\n        Cho[[oses]] next available server",
+    "activation": 18.611,
+    "label": 1
+   },
+   {
+    "text": ")\n\n        :param callback function: The callback function\n            for[[ asynchronous]] request. (",
+    "activation": 21.427,
+    "label": 1
+   },
+   {
+    "text": "MAP.items():\n                if text == k and v[[ in]] logical_line",
+    "activation": 1.063,
+    "label": 0
+   },
+   {
+    "text": " more familiar with this spice and are looking to include it[[ in]]",
+    "activation": 0.2,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N803",
+  "kind": "python",
+  "cohens_d": 1.123,
+  "explain_contexts": [
+   {
+    "text": "py_dtypes.insert(0, 'i[[',]] range(df",
+    "activation": 24.323
+   },
+   {
+    "text": "c]\n              .map(lambda v: isinstance(v[[,]] str)).",
+    "activation": 22.725
+   },
+   {
+    "text": " for obj in referents:\n        if isinstance(obj[[,]] _BF",
+    "activation": 22.545
+   },
+   {
+    "text": "(key=1, value=Row(name='a[[',]] age=2",
+    "activation": 21.903
+   },
+   {
+    "text": "PROC, str(pid_maydaemon[[),]] PROG",
+    "activation": 21.9
+   },
+   {
+    "text": " installed\n\n  _real_import = getattr(builtins[[,]] '__import",
+    "activation": 21.7
+   },
+   {
+    "text": "ObjectsReferents(module, start_objects[[,]] visit_rec",
+    "activation": 21.622
+   },
+   {
+    "text": "self).__module__,\n                    '__slots__[[':]] ()\n               ",
+    "activation": 21.503
+   },
+   {
+    "text": ":\n            def conv(obj):\n                if isinstance(obj[[,]] Row):\n                   ",
+    "activation": 21.208
+   },
+   {
+    "text": "}}\n        True\n        \"\"\"\n        if not hasattr(self[[,]] \"__fields",
+    "activation": 20.995
+   },
+   {
+    "text": ":]\n\n    hash_parts = _split(hashid[[,]] separators)",
+    "activation": 20.868
+   },
+   {
+    "text": "output(radius, sphere_index, medium_index[[,]] radius_s",
+    "activation": 20.695
+   },
+   {
+    "text": " >>> row = Row(key=1[[,]] value=Row",
+    "activation": 20.62
+   },
+   {
+    "text": "Record(obj):\n          continue\n\n        if isinstance(obj[[,]] types.C",
+    "activation": 20.482
+   },
+   {
+    "text": "age=2, name='a')}\n        True\n       [[ >>>]] row.as",
+    "activation": 20.173
+   }
+  ],
+  "holdout": [
+   {
+    "text": ". Furthermore, ongoing research endeavors seek to improve scalability,[[ rep]]roducibility",
+    "activation": 0.287,
+    "label": 0
+   },
+   {
+    "text": " '__module__': type(self).__module__[[,]]\n                    '__",
+    "activation": 20.262,
+    "label": 1
+   },
+   {
+    "text": " exactly what happened to many young people during the American Civil War[[,]] which took place",
+    "activation": -2.292,
+    "label": 0
+   },
+   {
+    "text": "r_summary = self._call_java(\"evaluate[[\",]] dataset)\n       ",
+    "activation": 21.997,
+    "label": 1
+   },
+   {
+    "text": " there is a familiar sweet, smoky flavor to papri[[ka]] that can relate",
+    "activation": -0.153,
+    "label": 0
+   },
+   {
+    "text": " not isinstance(dataset[[,]] DataFrame):\n           ",
+    "activation": 20.482,
+    "label": 1
+   },
+   {
+    "text": "self).__module__,\n                    '__slots__[[':]] ()\n               ",
+    "activation": 25.966,
+    "label": 1
+   },
+   {
+    "text": " experiencing diarrhea, it\u2019s crucial to increase its fluid[[ intake]]. This is",
+    "activation": 0.153,
+    "label": 0
+   },
+   {
+    "text": "adders.\nThese fronds measure 0.5 to[[ 2]]cm in length",
+    "activation": 3.076,
+    "label": 0
+   },
+   {
+    "text": "Point\n        >>> from pyspark.mllib.tree[[ import]] DecisionT",
+    "activation": 21.739,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N435",
+  "kind": "python",
+  "cohens_d": 1.075,
+  "explain_contexts": [
+   {
+    "text": " point of view. Clear messaging entails using concise language,[[ avoiding]] jargon",
+    "activation": 14.415
+   },
+   {
+    "text": " Some even have a free trial \u2013 which makes them even more[[ econom]]ical.List",
+    "activation": 7.804
+   },
+   {
+    "text": " things to remember. The first is to keep the microphone[[ from]] being too close",
+    "activation": 7.777
+   },
+   {
+    "text": " of sharpness? They may sketch initial drafts with[[ almost]] flat points for",
+    "activation": 7.597
+   },
+   {
+    "text": " opens our eyes to new perspectives and reminds us that everyone[[ faces]] challenges. By",
+    "activation": 7.569
+   },
+   {
+    "text": ", it is crucial to recognize cognitive biases (such as confirm[[ation]] bias or att",
+    "activation": 7.272
+   },
+   {
+    "text": "ational factors (e.g., trust and rapport).[[ Addressing]] these elements pro",
+    "activation": 7.243
+   },
+   {
+    "text": " using concise language, avoiding jargon or technical terms,[[ and]] being transparent about",
+    "activation": 7.132
+   },
+   {
+    "text": " pressure until you see a clean point emerging. Be careful not[[ to]] press too hard",
+    "activation": 6.677
+   },
+   {
+    "text": "prog_name = lambda arg: os.path.[[bas]]ename(re",
+    "activation": 6.606
+   },
+   {
+    "text": " is crucial to recognize cognitive biases (such as confirmation bias[[ or]] attribution error",
+    "activation": 6.511
+   },
+   {
+    "text": "K))\n            lock_pgm = os.path.[[bas]]ename(full",
+    "activation": 6.427
+   },
+   {
+    "text": "aired?\n\nWhen someone has trouble seeing even with glasses[[ or]] contacts,",
+    "activation": 6.393
+   },
+   {
+    "text": " the planar surface 12 of the lid member 2 that is[[ b]]ordered by",
+    "activation": 6.363
+   },
+   {
+    "text": ".unlink(pidfile)\n        return\n    except Exception[[:]] # pyl",
+    "activation": 6.354
+   }
+  ],
+  "holdout": [
+   {
+    "text": " reasons why your dog has diarrhea:\n- Eating[[ spo]]iled food.",
+    "activation": 8.397,
+    "label": 1
+   },
+   {
+    "text": "\n        def decorator(test_func):\n            if repeat[[:]]\n                for set",
+    "activation": -2.855,
+    "label": 0
+   },
+   {
+    "text": " to dodge incoming projectiles. Talk about taking[[ b]]oredom into",
+    "activation": 9.014,
+    "label": 1
+   },
+   {
+    "text": " cookie jar, you're figuring out what's[[ b]]othering your",
+    "activation": 10.887,
+    "label": 1
+   },
+   {
+    "text": "Espelette.\nAs with all of our[[ spices]], Piment",
+    "activation": -13.235,
+    "label": 0
+   },
+   {
+    "text": "-follow instructions for various types of candies. Don[['t]] worry if things",
+    "activation": 7.678,
+    "label": 1
+   },
+   {
+    "text": "ied about their age so they could join up and defend their[[ beliefs]]. Once they",
+    "activation": -3.792,
+    "label": 0
+   },
+   {
+    "text": ". By engaging in cutting-edge research projects, students acquire[[ essential]] skills such as",
+    "activation": -0.024,
+    "label": 0
+   },
+   {
+    "text": ":\n\n### **Candles:**\n\nAn[[cient]] Greeks used",
+    "activation": -8.476,
+    "label": 0
+   },
+   {
+    "text": "ent basic training where they learned how to shoot guns, use[[ b]]ayonets",
+    "activation": 10.597,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N785",
+  "kind": "python",
+  "cohens_d": 1.073,
+  "explain_contexts": [
+   {
+    "text": "_dtypes.dtype == object, 'd[[type]]'] = \\",
+    "activation": 21.623
+   },
+   {
+    "text": "` if plugins have been loaded. For pylint[[>]]=1.",
+    "activation": 21.156
+   },
+   {
+    "text": "[[\t]]\t\tself",
+    "activation": 21.095
+   },
+   {
+    "text": " six.[[class]]_types)",
+    "activation": 21.017
+   },
+   {
+    "text": " a check on a git commit message over and over again[[.]]\n        \"\"\"\n       ",
+    "activation": 20.938
+   },
+   {
+    "text": " whose only attribute \"v\" represents the flattened vertices[[.\"\"\"]]\n\n    if normal",
+    "activation": 20.523
+   },
+   {
+    "text": "_dtypes.d[[type]] == object,",
+    "activation": 20.467
+   },
+   {
+    "text": " loop which will pump any events for the TTS engine properly[[.]]\n        @type",
+    "activation": 20.251
+   },
+   {
+    "text": "er according to STD66 aka RFC3986[[\n]]\n       >>> ur",
+    "activation": 19.854
+   },
+   {
+    "text": " or `enable_notifications_failed` respectively[[.]]\n\n        Each time",
+    "activation": 19.758
+   },
+   {
+    "text": "__[[name]]__, '",
+    "activation": 19.364
+   },
+   {
+    "text": "__name__, 'EmptyFuncs[[']]]),\n                (",
+    "activation": 19.357
+   },
+   {
+    "text": "):\n    \"\"\"Records the object as visited.\n\n    Args[[:]]\n      obj:",
+    "activation": 19.346
+   },
+   {
+    "text": " just strip extension\n    altogether to work around it.\n\n    Args[[:]]\n      code_",
+    "activation": 19.313
+   },
+   {
+    "text": " pylint>=1.5. Else `[[False]]`.\"\"\"\n       ",
+    "activation": 19.21
+   }
+  ],
+  "holdout": [
+   {
+    "text": " the creator of a project. For example, in the URL[[:]] [https://",
+    "activation": 26.009,
+    "label": 1
+   },
+   {
+    "text": " the current drops object has attribute **__drops__**[[ :]]:\n\n            drops",
+    "activation": 24.258,
+    "label": 1
+   },
+   {
+    "text": " three hours that the heavens became dark. This darkness continued[[ for]] an additional three",
+    "activation": -0.42,
+    "label": 0
+   },
+   {
+    "text": "ant to[[ a]] specific food ingredient",
+    "activation": -0.156,
+    "label": 0
+   },
+   {
+    "text": " unique identifier of the project. For example, in the URL[[:]] [https://",
+    "activation": 28.949,
+    "label": 1
+   },
+   {
+    "text": "Type):\n        \"\"\" Convert the column into type ``data[[Type]]``.\n\n        >>>",
+    "activation": 22.449,
+    "label": 1
+   },
+   {
+    "text": "\n        Function decorator which adds a TestCase to the[[ Su]]ite\n\n            >>>",
+    "activation": 1.625,
+    "label": 0
+   },
+   {
+    "text": " \"\"\"\n        if shuffle:\n            # Decrease[[ the]] batch size in",
+    "activation": -0.169,
+    "label": 0
+   },
+   {
+    "text": " repo.\n            api: An instance of :py:[[class]]:`repob",
+    "activation": 23.96,
+    "label": 1
+   },
+   {
+    "text": " widespread discontent among the population. Moreover, the restrict[[ive]] policies imposed by",
+    "activation": 0.116,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N342",
+  "kind": "python",
+  "cohens_d": 1.055,
+  "explain_contexts": [
+   {
+    "text": "[[ 1]]:\n            num",
+    "activation": 36.555
+   },
+   {
+    "text": "wikipedia.org/wiki/Screenwrit[[ings]]oftware",
+    "activation": 34.255
+   },
+   {
+    "text": "idfile %r already exists (contains pid %[[d]]) but the",
+    "activation": 32.485
+   },
+   {
+    "text": "idfile %r already exists (contains pid %[[d]]) and the",
+    "activation": 31.548
+   },
+   {
+    "text": "idfile %r already exists (contains pid %[[d]]) and an",
+    "activation": 30.512
+   },
+   {
+    "text": "],\n                       \"H234: %s is deprec[[ated]], use %",
+    "activation": 29.629
+   },
+   {
+    "text": "])\n        authority = None\n    # bugfix: '[[#]]' might be",
+    "activation": 27.177
+   },
+   {
+    "text": ".wikipedia.org/wiki/Screen[[writing]]_software",
+    "activation": 26.888
+   },
+   {
+    "text": "arser according to STD66 aka RFC39[[86]]\n\n       >>>",
+    "activation": 26.851
+   },
+   {
+    "text": "e\" if we could previously access\n                # \"/pro[[c]]/<pid",
+    "activation": 26.423
+   },
+   {
+    "text": " and Technique, TutorialComments are off Read More[[ 1]]. Pick",
+    "activation": 26.366
+   },
+   {
+    "text": "basename(re.sub(r'\\.py[[$]]', '',",
+    "activation": 25.945
+   },
+   {
+    "text": "ipedia.org/wiki/Screenwriting_soft[[ware]]BOO",
+    "activation": 25.847
+   },
+   {
+    "text": "\", stream))\n                stream.encoding = \"utf-[[8]]\"\n            return",
+    "activation": 25.795
+   },
+   {
+    "text": "Graw-Hill Yearbook of Science & Technology\n[[1]]15,000",
+    "activation": 25.789
+   }
+  ],
+  "holdout": [
+   {
+    "text": "2>, <TestCase:  a=[[3]] b=4",
+    "activation": 28.391,
+    "label": 1
+   },
+   {
+    "text": ":\n                drops = load_object('%s.%[[s]]' % (",
+    "activation": 28.663,
+    "label": 1
+   },
+   {
+    "text": " material offers unique advantages and challenges regarding availability, consistency, l[[umin]]osity, and",
+    "activation": 0.113,
+    "label": 0
+   },
+   {
+    "text": "r in strings, will work on an\n    # upstream[[ fix]]\n    H90",
+    "activation": 17.953,
+    "label": 0
+   },
+   {
+    "text": "   _INBOX.2007314fe0[[f]]cb2c",
+    "activation": 35.021,
+    "label": 1
+   },
+   {
+    "text": "ov Decision Processes (MDPs) are a mathematical[[ framework]] for modeling decision",
+    "activation": -0.354,
+    "label": 0
+   },
+   {
+    "text": ". For example, if only a couple of caterpillars[[ show]] up, maybe",
+    "activation": -0.166,
+    "label": 0
+   },
+   {
+    "text": " s = Suite()\n            >>> @s.it('[[a]]={} b",
+    "activation": 28.319,
+    "label": 1
+   },
+   {
+    "text": "b %Y %H:%M:%S G[[MT]]\"\n                )",
+    "activation": 30.29,
+    "label": 1
+   },
+   {
+    "text": " social characteristics of people and environments influence task performance\". Let\u2019[[s]] relate this to",
+    "activation": 1.693,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N261",
+  "kind": "python",
+  "cohens_d": 1.035,
+  "explain_contexts": [
+   {
+    "text": "options[\"dont_randomize\"] is not True:[[\n                   ]] shuffle",
+    "activation": 27.187
+   },
+   {
+    "text": "_am)\n            return\n        # Ok to remove the previously[[ existing]] pidfile",
+    "activation": 25.897
+   },
+   {
+    "text": "d', 3)]\n        \"\"\"\n        starts = [0][[\n       ]] if self.",
+    "activation": 24.954
+   },
+   {
+    "text": ".encoding = \"utf-8\"\n            return stream[[\n\n       ]] sys.std",
+    "activation": 24.487
+   },
+   {
+    "text": "no_assert_equals(logical_line, tokens[[,]] noqa):\n   ",
+    "activation": 23.826
+   },
+   {
+    "text": "getattr(stream, \"buffer\", stream))[[\n               ]] stream.enc",
+    "activation": 23.753
+   },
+   {
+    "text": "\n        log.info(\"Splitted command line of the[[ other]] process: %",
+    "activation": 23.609
+   },
+   {
+    "text": "file)\n                lock_pgm = None\n            else:[[\n               ]] raise\n        if",
+    "activation": 23.244
+   },
+   {
+    "text": "split(hashid, separators)\n    for part[[ in]] hash_parts",
+    "activation": 22.814
+   },
+   {
+    "text": " raise\n        if i_am == lock_pgm:[[\n           ]] log.w",
+    "activation": 22.725
+   },
+   {
+    "text": ")\n                for srv in connect_urls:[[\n                   ]] self._server",
+    "activation": 22.573
+   },
+   {
+    "text": "find_paths(ignores, paths[0[[],]] workdir)",
+    "activation": 22.468
+   },
+   {
+    "text": "a', 'age': 2}}\n        True\n        \"\"\"[[\n       ]] if not hasattr",
+    "activation": 22.356
+   },
+   {
+    "text": "). If False, assumes the caller will enter its own[[\n           ]] run loop which",
+    "activation": 22.03
+   },
+   {
+    "text": " RuntimeError: When the loop is already running\n        \"\"\"[[\n       ]] if self._",
+    "activation": 21.656
+   }
+  ],
+  "holdout": [
+   {
+    "text": " drops was found, an empty list is returned.\n\n        \"\"\"[[\n       ]] obj = load",
+    "activation": 24.252,
+    "label": 1
+   },
+   {
+    "text": ":\n            yield tornado.gen.with_timeout([[\n               ]] timedelta",
+    "activation": 23.654,
+    "label": 1
+   },
+   {
+    "text": " best friends named Sammy the Salamander and Da[[is]]y the De",
+    "activation": -0.033,
+    "label": 0
+   },
+   {
+    "text": " = V[n1, n2]\n\n                # Comput[[e]] the expected value",
+    "activation": 2.016,
+    "label": 0
+   },
+   {
+    "text": "Since intestinal worms are also culprits to loose[[ st]]ools, de",
+    "activation": -0.053,
+    "label": 0
+   },
+   {
+    "text": " History of Birthdays through Sweets and Candies[[\n]]\nImagine blow",
+    "activation": 0.394,
+    "label": 0
+   },
+   {
+    "text": " dropin.articles.models as drops\n\n        if[[ the]] current drops object",
+    "activation": 23.872,
+    "label": 1
+   },
+   {
+    "text": " $$V(s)$$, which represents the expected cum[[ulative]] reward for starting",
+    "activation": -0.783,
+    "label": 0
+   },
+   {
+    "text": "\n\n        if anything goes wrong, next try is ::\n\n           [[ import]] dropin.",
+    "activation": 24.464,
+    "label": 1
+   },
+   {
+    "text": "gen.multi(drain_tasks)[[\n       ]] try:\n           ",
+    "activation": 24.135,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N603",
+  "kind": "python",
+  "cohens_d": 1.015,
+  "explain_contexts": [
+   {
+    "text": ":\n          new_current.append(obj)\n\n    current[[ =]] new_current",
+    "activation": 33.725
+   },
+   {
+    "text": "_objectsdef config_from_file(self[[,]] config_file",
+    "activation": 33.722
+   },
+   {
+    "text": "modules.get(cls.__module__)\n    if[[ not]] cls_module",
+    "activation": 32.793
+   },
+   {
+    "text": "=1.5. Else `False`.\"\"\"\n       [[ if]] PYL",
+    "activation": 31.368
+   },
+   {
+    "text": "ins)\n            self.load_config_file()\n           [[ return]] True\n\n        self",
+    "activation": 30.637
+   },
+   {
+    "text": "pr>'):\n      return True\n\n    code_object_file[[ =]] os.path",
+    "activation": 30.583
+   },
+   {
+    "text": "('MASTER', 'load-plugins'):[[\n               ]] # pyl",
+    "activation": 30.549
+   },
+   {
+    "text": ".read_config_file(config_file)\n           [[ if]] self.c",
+    "activation": 29.735
+   },
+   {
+    "text": "real_import_module\n    _real_import_module[[ =]] importlib.",
+    "activation": 29.474
+   },
+   {
+    "text": " # pylint: disable=protected-access[[\n               ]] plugins =",
+    "activation": 28.848
+   },
+   {
+    "text": " code object can be ignored, False otherwise.\n    \"\"\"\n   [[ if]] code_object",
+    "activation": 28.494
+   },
+   {
+    "text": "real_import_module = importlib.import_module[[\n   ]] assert _real",
+    "activation": 28.21
+   },
+   {
+    "text": "_parser.has_option('MASTER[[',]] 'load-",
+    "activation": 28.095
+   },
+   {
+    "text": "module is not module and\n        getattr(cls_module[[,]] '__file",
+    "activation": 28.038
+   },
+   {
+    "text": "from_file(self, config_file=None):[[\n       ]] \"\"\"Will return",
+    "activation": 28.009
+   }
+  ],
+  "holdout": [
+   {
+    "text": "ids = requests.get(\n                API_BASE[[ +]] \"item/",
+    "activation": 28.132,
+    "label": 1
+   },
+   {
+    "text": " different heat levels, but there is a familiar sweet, smo[[ky]] flavor to pap",
+    "activation": -0.281,
+    "label": 0
+   },
+   {
+    "text": "[1]\n    file = urlopen(url)\n   [[ with]] open(file",
+    "activation": 28.751,
+    "label": 1
+   },
+   {
+    "text": " the real LEGO bricks, this game is[[ drawing]] in an older",
+    "activation": 0.242,
+    "label": 0
+   },
+   {
+    "text": "riage returns.\n\n    Okay: import os\\nimport sys[[\n   ]] # pep",
+    "activation": 28.135,
+    "label": 1
+   },
+   {
+    "text": " urlopen(url)\n    with open(file_name[[,]] 'wb",
+    "activation": 32.349,
+    "label": 1
+   },
+   {
+    "text": " looking for a hands-on way to practice addition or you[[ need]] a fun L",
+    "activation": 0.014,
+    "label": 0
+   },
+   {
+    "text": "parking + 1), dtype=int)\n        for[[ n]]1, n",
+    "activation": -3.378,
+    "label": 0
+   },
+   {
+    "text": " as f:\n        f.write(file.read())[[\n       ]] print(\"\ufffd",
+    "activation": 29.526,
+    "label": 1
+   },
+   {
+    "text": " if self.is_closed:\n            raise ErrCon[[nection]]Closed\n\n       ",
+    "activation": 0.997,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N339",
+  "kind": "python",
+  "cohens_d": 0.988,
+  "explain_contexts": [
+   {
+    "text": ")def get_self_ip():\n    \"\"\"\ufffd[[\ufffd]]\ufffd\ufffd",
+    "activation": 21.826
+   },
+   {
+    "text": "]` and `y` in the range `[1[[,]]20]`,",
+    "activation": 19.414
+   },
+   {
+    "text": "order_objects) >= _MAX_VIS[[IT]]_OB",
+    "activation": 18.265
+   },
+   {
+    "text": "\ufffd\ufffd\u516c\u7f51ip\u5730[[\ufffd]]\ufffd\ufffd\"\"\"",
+    "activation": 17.808
+   },
+   {
+    "text": " 0\n  while current and depth < _MAX_RE[[F]]ERENTS",
+    "activation": 17.567
+   },
+   {
+    "text": "raddled by the raised rib periphery 3, 3[[\ufffd]]\ufffd and sit",
+    "activation": 17.413
+   },
+   {
+    "text": "\ufffd\ufffd\u53d6\u672c\u673a\ufffd[[\ufffd]]\ufffd\ufffd",
+    "activation": 17.001
+   },
+   {
+    "text": " tray member 4. The raised ribs 38, 38[[\ufffd]]\ufffd as shown",
+    "activation": 16.69
+   },
+   {
+    "text": "\ufffd\ufffd\u673a\u516c\u7f51ip[[\ufffd]]\ufffd\ufffd\ufffd",
+    "activation": 16.673
+   },
+   {
+    "text": " the lid member, the raised rib periphery 3, 3[[\ufffd]]\ufffd serves to",
+    "activation": 16.327
+   },
+   {
+    "text": ")` for `x` in the range `[-10[[,]]10]`",
+    "activation": 16.118
+   },
+   {
+    "text": " angled relative to each other making a concave with angle[[ \ufffd]]\ufffd between the",
+    "activation": 16.054
+   },
+   {
+    "text": "other_cmdline) and other_cmdline[-1[[]]] == \"\":",
+    "activation": 15.984
+   },
+   {
+    "text": " tray footing 40. The slope is at an angle[[ \ufffd]]\ufffd from the",
+    "activation": 15.864
+   },
+   {
+    "text": "ensate. The raised retaining ribs 38, 38[[\ufffd]]\ufffd is designed",
+    "activation": 15.861
+   }
+  ],
+  "holdout": [
+   {
+    "text": " transition probabilities\n        T = np.zeros((self[[.]]max_par",
+    "activation": 0.345,
+    "label": 0
+   },
+   {
+    "text": "\n        if not os.path.exists(d):[[\n           ]] os.m",
+    "activation": -0.416,
+    "label": 0
+   },
+   {
+    "text": "\nASSIGNMENT: Matthew 20:[[28]]; 27:",
+    "activation": -0.337,
+    "label": 0
+   },
+   {
+    "text": ".read())\n        print(\"\u6587\u4ef6[[\ufffd]]\ufffd\ufffd\ufffd",
+    "activation": 22.974,
+    "label": 1
+   },
+   {
+    "text": " pandemic. Moving forward, it remains essential for European states[[ to]] prioritize collaborative,",
+    "activation": -1.756,
+    "label": 0
+   },
+   {
+    "text": "[[\ufffd]]\ufffd\ufffd\ufffd",
+    "activation": 20.844,
+    "label": 1
+   },
+   {
+    "text": "):\n    \"\"\"\u8f93\u5165\u6587[[\ufffd]]\ufffd\ufffdurl",
+    "activation": 24.542,
+    "label": 1
+   },
+   {
+    "text": "\u8f7d\u8be5\u6587[[\ufffd]]\ufffd\ufffd\"\"\"",
+    "activation": 28.124,
+    "label": 1
+   },
+   {
+    "text": "\ufffd\ufffd\u6587\u4ef6url\uff0c[[\ufffd]]\ufffd\ufffd",
+    "activation": 25.281,
+    "label": 1
+   },
+   {
+    "text": "s(self, dropin):\n        \"\"\"Load `[[drop]]s` from",
+    "activation": 0.664,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N565",
+  "kind": "python",
+  "cohens_d": 0.976,
+  "explain_contexts": [
+   {
+    "text": "evalf` method. For example, to evaluate `[[df]](x)",
+    "activation": 44.955
+   },
+   {
+    "text": "[:, 2, 0] = -self.a2\n       [[ m]][:, 2,",
+    "activation": 40.78
+   },
+   {
+    "text": "[:, 1, 2] = -self.a1\n       [[ m]][:, 2,",
+    "activation": 40.775
+   },
+   {
+    "text": ", 1] = +self.a1        \n        return[[ m]]def z",
+    "activation": 40.291
+   },
+   {
+    "text": "[:, 1, 0] = +self.a3\n       [[ m]][:, 1,",
+    "activation": 39.778
+   },
+   {
+    "text": "[:, 0, 2] = +self.a2\n       [[ m]][:, 1,",
+    "activation": 39.049
+   },
+   {
+    "text": "3(x)\n    else:\n        nm = lambda[[ x]] : x\n\n   ",
+    "activation": 38.973
+   },
+   {
+    "text": "\nIn this code, we first define the range of `[[x]]` values that",
+    "activation": 38.595
+   },
+   {
+    "text": "[:, 0, 1] = -self.a3\n       [[ m]][:, 0,",
+    "activation": 37.792
+   },
+   {
+    "text": " in the range `[-10,10]` and `[[y]]` in the",
+    "activation": 36.755
+   },
+   {
+    "text": ",y)` for `x = 5` and `[[y]] = 3`,",
+    "activation": 35.5
+   },
+   {
+    "text": " example, to define the expression `f(x) =[[ x]]^2 +",
+    "activation": 35.462
+   },
+   {
+    "text": "ative of `f(x)` with respect to `[[x]]`, we can",
+    "activation": 35.283
+   },
+   {
+    "text": " to define the expression `g(x,y) =[[ x]]*y +",
+    "activation": 34.396
+   },
+   {
+    "text": "its are calculated as the matrix multiplication of the input features ($[[X]]$) and",
+    "activation": 34.287
+   }
+  ],
+  "holdout": [
+   {
+    "text": "` array represents the value function for each state. The `[[pi]]` array represents",
+    "activation": 37.068,
+    "label": 1
+   },
+   {
+    "text": "ting suicide.\nDrug and alcohol misuse, family breakdown[[,]] and social isolation",
+    "activation": 0.153,
+    "label": 0
+   },
+   {
+    "text": ".parallelize(range(1000, 1005))\n        >>>[[ x]].zip",
+    "activation": 47.337,
+    "label": 1
+   },
+   {
+    "text": "ifier of depth 1 with 3 nodes\n          If (feature[[ 0]] <= 0.",
+    "activation": 16.819,
+    "label": 0
+   },
+   {
+    "text": " sc.parallelize(range(0,5))\n        >>>[[ y]] = sc.",
+    "activation": 41.943,
+    "label": 1
+   },
+   {
+    "text": "_size = len(payload)\n        if payload_[[size]] > self._",
+    "activation": 40.739,
+    "label": 1
+   },
+   {
+    "text": "able ::\n\n            drops = drops()\n\n        if not drops[[ was]] found, an",
+    "activation": -0.278,
+    "label": 0
+   },
+   {
+    "text": " may exacerbate resource depletion if demand outpaces[[ sustainable]] supply chains.",
+    "activation": 0.12,
+    "label": 0
+   },
+   {
+    "text": "string of the column.\n\n        :param startPos:[[ start]] position (int",
+    "activation": -0.787,
+    "label": 0
+   },
+   {
+    "text": " if payload_size > self._max_payload_[[size]]:\n            raise",
+    "activation": 37.644,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N66",
+  "kind": "python",
+  "cohens_d": 0.973,
+  "explain_contexts": [
+   {
+    "text": " our Python script using the following code:\n```python\n[[!]]pip install sym",
+    "activation": 40.822
+   },
+   {
+    "text": "` library:\n```python\nfrom sklearn.linear_[[model]] import Logistic",
+    "activation": 40.347
+   },
+   {
+    "text": " of 0.1.\n\n```python\noptim[[izer]] = tf",
+    "activation": 38.924
+   },
+   {
+    "text": " the `sklearn` library:\n```python\nfrom[[ sklearn]].linear_",
+    "activation": 37.797
+   },
+   {
+    "text": ", so explore this class.\n\n    return (\n        cls_[[module]] is not module",
+    "activation": 35.641
+   },
+   {
+    "text": " the `sklearn` library:\n```python\nfrom[[ sklearn]].naive",
+    "activation": 35.53
+   },
+   {
+    "text": "object.co_filename)[0]\n    module_[[file]] = os.",
+    "activation": 34.362
+   },
+   {
+    "text": ". To do this, we need to import the `mat[[plotlib]]` library.",
+    "activation": 32.4
+   },
+   {
+    "text": "python\nfrom sklearn.naive_bayes import[[ Gaussian]]NB\n",
+    "activation": 31.119
+   },
+   {
+    "text": " once\n  using visit_recorder.\n\n  Args:\n   [[ module]]: module in",
+    "activation": 31.039
+   },
+   {
+    "text": "dtypes.index.name = 'column'\n    return[[ df]]_py_",
+    "activation": 30.208
+   },
+   {
+    "text": " is definitely not coming from \"module\".\"\"\"\n    cls_[[module]] = sys.",
+    "activation": 29.693
+   },
+   {
+    "text": "df_py_dtypes.shape[0]))\n   [[ df]]_py_",
+    "activation": 29.551
+   },
+   {
+    "text": "Py, we need to install it. We can do this[[ using]] pip, which",
+    "activation": 29.49
+   },
+   {
+    "text": "(Y_one_hot, 1))\naccur[[acy]] = tf",
+    "activation": 29.443
+   }
+  ],
+  "holdout": [
+   {
+    "text": " students alike. They provide opportunities for advanced study, experimentation,[[ and]] collaboration across various",
+    "activation": 0.046,
+    "label": 0
+   },
+   {
+    "text": " classifier of depth 1 with 3 nodes\n\n        >>> print([[model]].toDe",
+    "activation": 44.021,
+    "label": 1
+   },
+   {
+    "text": "0, 0.0]\n        \"\"\"\n        return cls._[[train]](data,",
+    "activation": 39.891,
+    "label": 1
+   },
+   {
+    "text": " self.options[\"dont_randomize\"]:\n           [[ server]] = self._",
+    "activation": 35.897,
+    "label": 1
+   },
+   {
+    "text": "):\n            jc = self._jc.cast([[data]]Type)\n       ",
+    "activation": 35.456,
+    "label": 1
+   },
+   {
+    "text": "Classifier(cls, data, numClasses,[[ categorical]]FeaturesInfo",
+    "activation": 35.999,
+    "label": 1
+   },
+   {
+    "text": " out.\nTake note that the points and advice discussed here[[ are]] only based on",
+    "activation": 0.161,
+    "label": 0
+   },
+   {
+    "text": ".makedirs(d)\n        return os.path[[.]]join(d",
+    "activation": 1.725,
+    "label": 0
+   },
+   {
+    "text": "addition freebie, first grade addition, addition[[ center]], addition game",
+    "activation": -0.008,
+    "label": 0
+   },
+   {
+    "text": " a few areas where these organizations can make substantial impacts. The[[ Sar]]atov Scientific",
+    "activation": 0.034,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N709",
+  "kind": "python",
+  "cohens_d": 0.958,
+  "explain_contexts": [
+   {
+    "text": " info['connect_urls']:\n                    uri =[[ url]]parse(\"n",
+    "activation": 30.112
+   },
+   {
+    "text": " {\n                    '__module__': type(self).__[[module]]__,\n                   ",
+    "activation": 29.167
+   },
+   {
+    "text": "_run.add(self.name)\n            ret =[[ self]].run_",
+    "activation": 28.089
+   },
+   {
+    "text": " command line contains our own name %r\",\n                        pid[[file]], pid",
+    "activation": 27.352
+   },
+   {
+    "text": " 2}}\n        True\n        \"\"\"\n        if not hasattr([[self]], \"__",
+    "activation": 27.25
+   },
+   {
+    "text": ")\n                }\n            )()\n            return self.__attr_[[func]]def get",
+    "activation": 27.123
+   },
+   {
+    "text": " y)\n    H204: self.assertFalse([[x]] == y)",
+    "activation": 27.074
+   },
+   {
+    "text": "):\n            try:\n                cb(**kwargs)\n            except[[ Exception]]:\n                if",
+    "activation": 26.431
+   },
+   {
+    "text": " self.__class__._has_run:\n            self.__[[class]]__._has",
+    "activation": 25.966
+   },
+   {
+    "text": "ots__': ()\n                }\n            )()\n            return[[ self]].__attr_",
+    "activation": 25.608
+   },
+   {
+    "text": " \"\"\"\n        if not self.is_array:\n            return[[ self]]._valid(",
+    "activation": 25.347
+   },
+   {
+    "text": "obj):\n                if isinstance(obj, Row):\n                    return[[ obj]].asD",
+    "activation": 24.917
+   },
+   {
+    "text": " y)\n    H204: self.assertTrue([[x]] != y)",
+    "activation": 24.84
+   },
+   {
+    "text": " latest updates from cluster to enable server discovery.\n        \"\"\"\n       [[ info]] = tornado",
+    "activation": 24.412
+   },
+   {
+    "text": "= n_\\text{Ryt} + n[[_]]\\text{",
+    "activation": 24.373
+   }
+  ],
+  "holdout": [
+   {
+    "text": "=u'5')]\n        \"\"\"\n        if isinstance([[data]]Type, bas",
+    "activation": 30.816,
+    "label": 1
+   },
+   {
+    "text": ")\n                }\n            )()\n            return self.__attr_[[data]]def Check",
+    "activation": 33.98,
+    "label": 1
+   },
+   {
+    "text": ". A set of actions, $$A$$.\n3[[.]] Transition prob",
+    "activation": 0.027,
+    "label": 0
+   },
+   {
+    "text": " in their lives. Men helped with cultivation as well,[[ but]] the women really",
+    "activation": 0.059,
+    "label": 0
+   },
+   {
+    "text": " if json:\n        #         while not response_queue.[[em]]pty():\n       ",
+    "activation": 0.7,
+    "label": 0
+   },
+   {
+    "text": " PairDeserializer(self._jrdd_deserializer[[,]]\n                                        other",
+    "activation": 0.388,
+    "label": 0
+   },
+   {
+    "text": " claimed more lives than actual combat did[[.]] Those fortunate",
+    "activation": 0.198,
+    "label": 0
+   },
+   {
+    "text": "ized data.\"\n        try:\n            return self.__attr_[[data]]\n\n        except Att",
+    "activation": 36.173,
+    "label": 1
+   },
+   {
+    "text": "data\n\n        except AttributeError:\n            self.__attr_[[data]] = type(",
+    "activation": 33.823,
+    "label": 1
+   },
+   {
+    "text": "ots__\n        definition.\n        \"\"\"\n        self.__attr_[[data]] = type(",
+    "activation": 32.088,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N678",
+  "kind": "python",
+  "cohens_d": 0.952,
+  "explain_contexts": [
+   {
+    "text": " central portion of the tray 4. The greater the height[[ M]] of the raised",
+    "activation": 35.052
+   },
+   {
+    "text": "(img, number_of_times_to_ups[[ample]], model)]",
+    "activation": 31.402
+   },
+   {
+    "text": " as the intercept in a linear model.\n\t\t\t[[weights]] (array-",
+    "activation": 30.009
+   },
+   {
+    "text": "(img, number_of_times_to_ups[[ample]], \"c",
+    "activation": 27.961
+   },
+   {
+    "text": " estimator.\n\n\t\tArgs:\n\t\t\t[[bias]] (array-",
+    "activation": 25.701
+   },
+   {
+    "text": "))) * NormalizedNx3(TriEd[[ges]](f,",
+    "activation": 25.227
+   },
+   {
+    "text": "))) * NormalizedNx3(TriEd[[ges]](f,",
+    "activation": 24.897
+   },
+   {
+    "text": " member 4 is also identified in FIG. 1 and F[[IG]]. 3.",
+    "activation": 24.569
+   },
+   {
+    "text": "))) * NormalizedNx3(TriEd[[ges]](f,",
+    "activation": 24.393
+   },
+   {
+    "text": "\n    # regex straight from STD 66 section[[ B]]\n    rege",
+    "activation": 24.02
+   },
+   {
+    "text": "\n    :param number_of_times_to_ups[[ample]]: How many",
+    "activation": 23.893
+   },
+   {
+    "text": "(zero[[Value]])\n\n        return",
+    "activation": 23.751
+   },
+   {
+    "text": " \"c\", \"d\"], 3).zipWith[[Index]]().collect()",
+    "activation": 23.626
+   },
+   {
+    "text": "() is deprecated, use assert(Not)E[[qual]] instead.\n\n   ",
+    "activation": 23.473
+   },
+   {
+    "text": "N(NormalizedNx3(TriEd[[ges]](f,",
+    "activation": 23.396
+   }
+  ],
+  "holdout": [
+   {
+    "text": " BatchedSerializer(PickleSerializer(), batch[[Size]])\n            self",
+    "activation": 25.062,
+    "label": 1
+   },
+   {
+    "text": "player Online Game). Based on what I saw at KidsF[[est]], it should",
+    "activation": -0.447,
+    "label": 0
+   },
+   {
+    "text": "(img, number_of_times_to_ups[[ample]])def",
+    "activation": 24.844,
+    "label": 1
+   },
+   {
+    "text": "(my_batch, other_batch)\n            if batch[[Size]] <= 0:",
+    "activation": 26.468,
+    "label": 1
+   },
+   {
+    "text": "()\n        [Row(col=u'Ali'),[[ Row]](col=",
+    "activation": 26.03,
+    "label": 1
+   },
+   {
+    "text": "_next, n2_next][1] /=[[ T]][n1",
+    "activation": 19.906,
+    "label": 0
+   },
+   {
+    "text": "ies however we desire!\n\nBecoming Your Own[[ C]]andy Che",
+    "activation": -0.205,
+    "label": 0
+   },
+   {
+    "text": ":`repobee.github_api.G[[it]]HubAPI",
+    "activation": 1.183,
+    "label": 0
+   },
+   {
+    "text": " node, depth 1\n          means 1 internal node + 2 leaf[[ nodes]]).\n          (",
+    "activation": 25.277,
+    "label": 1
+   },
+   {
+    "text": "! If so, here are some steps to help you get[[ started]]:\n\n",
+    "activation": -0.135,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N794",
+  "kind": "python",
+  "cohens_d": 0.95,
+  "explain_contexts": [
+   {
+    "text": "[:, 1, 2] = -self.a1\n       [[ m]][:, 2,",
+    "activation": 22.093
+   },
+   {
+    "text": "[:, 0, 1] = -self.a3\n       [[ m]][:, 0,",
+    "activation": 21.894
+   },
+   {
+    "text": "[:, 0, 2] = +self.a2\n       [[ m]][:, 1,",
+    "activation": 21.542
+   },
+   {
+    "text": "[:, 2, 0] = -self.a2\n       [[ m]][:, 2,",
+    "activation": 21.505
+   },
+   {
+    "text": "\n                          + params[\"rc\"])\n\n    sphere_index_[[sc]] = sphere_",
+    "activation": 21.369
+   },
+   {
+    "text": "[:, 1, 0] = +self.a3\n       [[ m]][:, 1,",
+    "activation": 21.252
+   },
+   {
+    "text": "_d[[types]].dtype",
+    "activation": 20.888
+   },
+   {
+    "text": "')}\n        True\n        >>> row.asDict([[True]]) == {'",
+    "activation": 20.72
+   },
+   {
+    "text": "ins have been loaded. For pylint>=1[[.]]5. El",
+    "activation": 20.496
+   },
+   {
+    "text": " H204: self.assert[[False]](x !=",
+    "activation": 20.48
+   },
+   {
+    "text": "(zero[[Value]])\n\n        return",
+    "activation": 20.076
+   },
+   {
+    "text": "print(f.eval[[f]](subs",
+    "activation": 20.054
+   },
+   {
+    "text": "?(//([^/?#]*))?[[([]]^?#",
+    "activation": 20.001
+   },
+   {
+    "text": " = (lottery_char + salt + alphabet)[[[:]]len(al",
+    "activation": 19.907
+   },
+   {
+    "text": "^:/?#]+):)?(//[[([]]^/?",
+    "activation": 19.724
+   }
+  ],
+  "holdout": [
+   {
+    "text": " check-up will help identify potential health problems before it gets[[ worse]].\nAlso",
+    "activation": 0.192,
+    "label": 0
+   },
+   {
+    "text": " who would later become the President of Poland, the striking workers[[ demanded]] improved working conditions",
+    "activation": 0.029,
+    "label": 0
+   },
+   {
+    "text": " selfCopy._jrdd.coalesce(num[[Partitions]], shuff",
+    "activation": 9.888,
+    "label": 0
+   },
+   {
+    "text": "2_next in self.states_iter():\n                   [[ T]][n1",
+    "activation": 22.208,
+    "label": 1
+   },
+   {
+    "text": "coalesce(1).glom().collect()\n       [[ []][1,",
+    "activation": 23.071,
+    "label": 1
+   },
+   {
+    "text": "2_next])\n\n                # Update the value function\n               [[ V]][n1",
+    "activation": 28.342,
+    "label": 1
+   },
+   {
+    "text": " to a specific food ingredient. Also, you shouldn\u2019t[[ disc]]ount the possibility",
+    "activation": 0.057,
+    "label": 0
+   },
+   {
+    "text": " during medieval times to chocolate truffles invented in the 1800[[s]]. Today,",
+    "activation": -0.03,
+    "label": 0
+   },
+   {
+    "text": "2_[[next]]):\n        return",
+    "activation": 22.299,
+    "label": 1
+   },
+   {
+    "text": "-3):\n        # Initialize the value function\n       [[ V]] = np.",
+    "activation": 25.221,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N275",
+  "kind": "python",
+  "cohens_d": 0.941,
+  "explain_contexts": [
+   {
+    "text": "g.shape) for face in _raw_face_[[loc]]ations(img",
+    "activation": 21.468
+   },
+   {
+    "text": ".\n    \"\"\"\n    if len(self._visit_[[rec]]order_object",
+    "activation": 19.784
+   },
+   {
+    "text": " if node is None:\n            for root in self.st[[ack]]:\n                yield",
+    "activation": 17.983
+   },
+   {
+    "text": "ing boxes of human faces in a image\n\n    :param im[[g]]: An image",
+    "activation": 16.437
+   },
+   {
+    "text": "._server_pool:\n                        if uri.net[[loc]] == s.",
+    "activation": 16.181
+   },
+   {
+    "text": " = '^(([^:/?#]+[[):]])?(",
+    "activation": 16.16
+   },
+   {
+    "text": "g.shape) for face in _raw_face_[[loc]]ations(img",
+    "activation": 15.844
+   },
+   {
+    "text": " process. Each object is only visited once\n  using visit_[[rec]]order.\n\n ",
+    "activation": 15.437
+   },
+   {
+    "text": "BySuffixdef correct_rytov_[[output]](radius",
+    "activation": 15.315
+   },
+   {
+    "text": ")\n    if obj_id in self._visit_[[rec]]order_object",
+    "activation": 15.289
+   },
+   {
+    "text": " not path: path = None\n    authority = authority.replace[[(']]__inner",
+    "activation": 15.247
+   },
+   {
+    "text": " %s\", other_cmdline)\n        if lock_[[pg]]m:\n           ",
+    "activation": 15.08
+   },
+   {
+    "text": " for the BFS traversal.\n    visit_[[rec]]order: instance",
+    "activation": 14.813
+   },
+   {
+    "text": "\n    :param number_of_times_to_ups[[ample]]: How many",
+    "activation": 14.655
+   },
+   {
+    "text": " uri[:m.start()]+'__in[[ner]]_part__",
+    "activation": 14.53
+   }
+  ],
+  "holdout": [
+   {
+    "text": " Norway to Greenland to Argentine.\nFil[[ament]]ous algae is",
+    "activation": -0.236,
+    "label": 0
+   },
+   {
+    "text": "ities far beyond their years. Through their sacrifices and stories[[,]] however, we",
+    "activation": -0.161,
+    "label": 0
+   },
+   {
+    "text": ".RESPONSE_NONE):\n           [[ return]]\n\n        if multiple",
+    "activation": 0.16,
+    "label": 0
+   },
+   {
+    "text": ")\n        if payload_size > self._max_pay[[load]]_size:",
+    "activation": 17.094,
+    "label": 1
+   },
+   {
+    "text": "ing boxes of human faces in a image\n\n    :param im[[g]]: An image",
+    "activation": 18.331,
+    "label": 1
+   },
+   {
+    "text": " = \"{pathbhfield} {mpdigit[[}]] {wl:",
+    "activation": 16.171,
+    "label": 1
+   },
+   {
+    "text": "2_next):\n        return self.transition_[[prob]]abilities[n",
+    "activation": 16.35,
+    "label": 1
+   },
+   {
+    "text": " indiscretions\nEach dog is unique, and so[[ is]] its digestive system",
+    "activation": 0.252,
+    "label": 0
+   },
+   {
+    "text": "king = max_parking\n        self.transition_[[prob]]abilities = transition",
+    "activation": 16.639,
+    "label": 1
+   },
+   {
+    "text": "`, and `value_iteration`.\n\nThe `[[T]]` method returns",
+    "activation": -1.189,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N695",
+  "kind": "python",
+  "cohens_d": 0.919,
+  "explain_contexts": [
+   {
+    "text": "Validate value before actual instance setting based on type.\n\n       [[ Args]]:\n            value",
+    "activation": 21.475
+   },
+   {
+    "text": " obj):\n    \"\"\"Records the object as visited.\n\n   [[ Args]]:\n      obj",
+    "activation": 20.673
+   },
+   {
+    "text": "6`.\n\n\t\tExample:\n\t\t\t>>>[[ cls]] = VT",
+    "activation": 13.156
+   },
+   {
+    "text": " We just strip extension\n    altogether to work around it.\n\n   [[ Args]]:\n      code",
+    "activation": 12.077
+   },
+   {
+    "text": "\n    except Exception: # pylint: disable-[[msg]]=W0",
+    "activation": 11.682
+   },
+   {
+    "text": " is only visited once\n  using visit_recorder.\n\n [[ Args]]:\n    module",
+    "activation": 11.23
+   },
+   {
+    "text": "> cls = VTT()\n\t\t\t>>>[[ cls]].set_",
+    "activation": 10.638
+   },
+   {
+    "text": ".argv[0])\n        try:\n            other_[[cmd]]line = file",
+    "activation": 10.619
+   },
+   {
+    "text": " params.keys():\n\t\t\tif 'b_'[[ ==]] key[:2",
+    "activation": 10.462
+   },
+   {
+    "text": "\n\n        @param topic: String event name\n        @type[[ topic]]: str\n       ",
+    "activation": 10.299
+   },
+   {
+    "text": "ashid, salt, alphabet, separators, guards[[):]]\n    \"\"\"Hel",
+    "activation": 10.183
+   },
+   {
+    "text": "2:])] = params[key]\n\n\t\t[[return]] selfdef",
+    "activation": 10.148
+   },
+   {
+    "text": " for connect_url in info['connect_urls'][[:]]\n                    uri",
+    "activation": 9.821
+   },
+   {
+    "text": "),\n                (),\n                {\n                    '__module__':[[ type]](self).",
+    "activation": 9.77
+   },
+   {
+    "text": ", \\hat{y}) = -\\sum_{[[i]]=1}",
+    "activation": 9.766
+   }
+  ],
+  "holdout": [
+   {
+    "text": " is the unique identifier of the owner. (required)\n       [[ :]]param str limit",
+    "activation": -0.3,
+    "label": 0
+   },
+   {
+    "text": " drain_is_done,\n                )\n        except torn[[ado]].gen.",
+    "activation": 15.252,
+    "label": 1
+   },
+   {
+    "text": " to know when the connection has moved from draining to closed[[.]]\n\n        If a",
+    "activation": -2.573,
+    "label": 0
+   },
+   {
+    "text": ".050 0.060\n                       21 -0.[[2]] 0.2",
+    "activation": -2.489,
+    "label": 0
+   },
+   {
+    "text": " Impacts\n1. Overfishing and[[ habitat]] degradation\n2",
+    "activation": 3.823,
+    "label": 0
+   },
+   {
+    "text": " \"\"\"Do something with a cloned repo.\n\n       [[ Args]]:\n            path",
+    "activation": 18.761,
+    "label": 1
+   },
+   {
+    "text": "max:f} \" \\\n          + \"{n_[[grid]]_z:",
+    "activation": 14.012,
+    "label": 1
+   },
+   {
+    "text": "oad `drops` from the given dropin.\n\n       [[ Args]]:\n            drop",
+    "activation": 17.818,
+    "label": 1
+   },
+   {
+    "text": " == \"%\" and token_type == tokenize.[[OP]]:\n            for",
+    "activation": -0.191,
+    "label": 0
+   },
+   {
+    "text": "max:f} \" \\\n          + \"{n_[[grid]]_y:",
+    "activation": 15.101,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L7N3",
+  "kind": "python",
+  "cohens_d": 0.899,
+  "explain_contexts": [
+   {
+    "text": "\n```python\noptimizer = tf.train[[.]]Gradient",
+    "activation": 25.605
+   },
+   {
+    "text": " on our training data\ntrain_pred = gnb[[.]]predict(train",
+    "activation": 24.74
+   },
+   {
+    "text": "sess, 'save/model')\n\n    a = sess[[.]]run",
+    "activation": 23.368
+   },
+   {
+    "text": " use the following code:\n```python\nx = sp[[.]]Symb",
+    "activation": 22.316
+   },
+   {
+    "text": "initializer())\n\n    saver = tf.train[[.]]Saver()",
+    "activation": 22.123
+   },
+   {
+    "text": " use the following code:\n```python\nf = sp[[.]]Function('",
+    "activation": 21.792
+   },
+   {
+    "text": " use the following code:\n```python\ndf = sp[[.]]diff(f",
+    "activation": 21.461
+   },
+   {
+    "text": " # Import hook already installed\n\n  _real_import =[[ getattr]](built",
+    "activation": 21.197
+   },
+   {
+    "text": " use the following code:\n```python\ny = sp[[.]]Symb",
+    "activation": 21.041
+   },
+   {
+    "text": " predictions on our training data\ny_pred = logreg[[.]]predict(train",
+    "activation": 20.844
+   },
+   {
+    "text": "$).\n\n```python\nlogits = tf[[.]]matmul",
+    "activation": 20.173
+   },
+   {
+    "text": "plot as plt\nimport numpy as np\n\nz =[[ np]].lins",
+    "activation": 20.138
+   },
+   {
+    "text": "\n```python\ncost_i = tf.nn[[.]]softmax_",
+    "activation": 19.798
+   },
+   {
+    "text": "(len(nums) - 1):\n                starts.[[append]](starts",
+    "activation": 19.749
+   },
+   {
+    "text": " np.ones(len(IS))\n        ij =[[ np]].vst",
+    "activation": 19.59
+   }
+  ],
+  "holdout": [
+   {
+    "text": "\n\n        # Normalize the transition probabilities\n        T =[[ np]].zeros",
+    "activation": 19.245,
+    "label": 1
+   },
+   {
+    "text": " generated dynamics\n        if path is not None:\n            np.[[save]](path,",
+    "activation": 17.897,
+    "label": 1
+   },
+   {
+    "text": " LOCALS_TEXT_MAP.[[items]]():\n                if",
+    "activation": 3.909,
+    "label": 0
+   },
+   {
+    "text": " proficiency in these timeless skills equips aspiring artists, designers,[[ and]] scholars with valuable",
+    "activation": -0.275,
+    "label": 0
+   },
+   {
+    "text": " that bring us together. Time. Retrieved from http://www[[.]]time.com",
+    "activation": 19.18,
+    "label": 1
+   },
+   {
+    "text": " break\n\n        # Compute the optimal policy\n        pi =[[ np]].zeros",
+    "activation": 20.619,
+    "label": 1
+   },
+   {
+    "text": "_object(dropin)\n        try:\n            drops =[[ getattr]](obj,",
+    "activation": 22.063,
+    "label": 1
+   },
+   {
+    "text": " Required('attr_2'): int})\n\n    return [[[schema]](obj)",
+    "activation": -0.14,
+    "label": 0
+   },
+   {
+    "text": " orgignal directory before checking (checking might fail[[)]]\n    os.",
+    "activation": -0.097,
+    "label": 0
+   },
+   {
+    "text": " from your pet\u2019s body to combat the life-th[[reat]]ening risk of",
+    "activation": -0.0,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L4N239",
+  "kind": "python",
+  "cohens_d": 0.896,
+  "explain_contexts": [
+   {
+    "text": " []):\n            try:\n                cb(**kwargs)\n           [[ except]] Exception:\n               ",
+    "activation": 20.264
+   },
+   {
+    "text": "\n        os.unlink(pidfile)\n        return\n   [[ except]] Exception: #",
+    "activation": 20.009
+   },
+   {
+    "text": " == \"\":\n                other_cmdline.pop()\n       [[ except]] IOError",
+    "activation": 19.115
+   },
+   {
+    "text": "Discovery()\n       [[ except]] dbus.",
+    "activation": 18.945
+   },
+   {
+    "text": ".\"\n\n        try:\n            return self.__attr_func\n\n       [[ except]] AttributeError",
+    "activation": 17.698
+   },
+   {
+    "text": "(file(pidfile).readline().strip())\n       [[ except]] IOError",
+    "activation": 17.368
+   },
+   {
+    "text": ".path.basename(full_pgm)\n       [[ except]] OSError,",
+    "activation": 16.815
+   },
+   {
+    "text": "`, we can use the following code:\n```python\n[[print]](df.",
+    "activation": 13.931
+   },
+   {
+    "text": "uez.GattCharacteristic1')\n       [[ except]] dbus.",
+    "activation": 13.784
+   },
+   {
+    "text": "`, we can use the following code:\n```python\n[[print]](g.",
+    "activation": 13.761
+   },
+   {
+    "text": "ering is first based on the partition index and then the\n       [[ ord]]ering of items",
+    "activation": 13.716
+   },
+   {
+    "text": ".coef_ = params['weights']\n\t\tfor[[ key]] in params.",
+    "activation": 13.693
+   },
+   {
+    "text": ")\n\n# Calculate the accuracy of our predictions\n[[print]](\"Logistic",
+    "activation": 13.441
+   },
+   {
+    "text": "`, we can use the following code:\n```python\n[[print]](ddf",
+    "activation": 13.208
+   },
+   {
+    "text": "order.Record(current)\n\n  depth = 0\n [[ while]] current and depth",
+    "activation": 13.191
+   }
+  ],
+  "holdout": [
+   {
+    "text": " War. At the tender age of 12, he ran away[[ from]] his Ohio home",
+    "activation": 0.053,
+    "label": 0
+   },
+   {
+    "text": "),\n                drain_is_done,\n                )\n       [[ except]] tornado.",
+    "activation": 17.342,
+    "label": 1
+   },
+   {
+    "text": " + '.json').json()['kids']\n       [[ except]] KeyError:",
+    "activation": 17.848,
+    "label": 1
+   },
+   {
+    "text": ".\"\n        try:\n            return self.__attr_data\n\n       [[ except]] AttributeError",
+    "activation": 18.087,
+    "label": 1
+   },
+   {
+    "text": " Honor in 1865!\n\nConclusion:\n--------[[---]]\n\nAlthough",
+    "activation": 0.151,
+    "label": 0
+   },
+   {
+    "text": "aminariales)\na. Size and growth[[ rates]]\nb.",
+    "activation": -0.236,
+    "label": 0
+   },
+   {
+    "text": " and {length_t}, respectively.\"\n                .format([[\n                   ]] startPos",
+    "activation": 7.106,
+    "label": 0
+   },
+   {
+    "text": " (dropin, self.drops_type))\n           [[ except]] ImportError:",
+    "activation": 17.124,
+    "label": 1
+   },
+   {
+    "text": " getattr(obj, self.drops_type)\n       [[ except]] AttributeError",
+    "activation": 17.102,
+    "label": 1
+   },
+   {
+    "text": " celebrate their special days with scrumptious pastries adorn[[ed]] with frost",
+    "activation": -0.151,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N367",
+  "kind": "python",
+  "cohens_d": 0.884,
+  "explain_contexts": [
+   {
+    "text": " a Window\n    \"\"\"\n    w = _get_in[[_]]window(",
+    "activation": 24.476
+   },
+   {
+    "text": "or', description=None)\n    return source.build[[_]]parser(",
+    "activation": 24.353
+   },
+   {
+    "text": ".exception(\"unexpected error\")def get[[_]]parser():",
+    "activation": 23.563
+   },
+   {
+    "text": " discovery started'):\n                pass\n            else:\n                raise _error[[_]]from_db",
+    "activation": 23.313
+   },
+   {
+    "text": "able_notifications_succeeded,\n                    error[[_]]handler=",
+    "activation": 23.097
+   },
+   {
+    "text": " False otherwise.\n    \"\"\"\n    if code_object.co[[_]]name in ('",
+    "activation": 22.866
+   },
+   {
+    "text": "StartNotify(\n                    reply_handler=self[[._]]enable_",
+    "activation": 22.863
+   },
+   {
+    "text": "BusException as e:\n            if (e.get[[_]]dbus_",
+    "activation": 22.621
+   },
+   {
+    "text": " and self.name not in self.__class__._has[[_]]run:\n           ",
+    "activation": 22.534
+   },
+   {
+    "text": "PTH:\n    new_current = []\n    for current[[_]]obj in current",
+    "activation": 22.507
+   },
+   {
+    "text": "current_obj is not module.__dict__ and\n          len[[(]]referents",
+    "activation": 22.495
+   },
+   {
+    "text": "dbus_error(e)def run_in[[_]]window(",
+    "activation": 22.267
+   },
+   {
+    "text": "derr))def hacking_assert_equal(logical[[_]]line, noqa",
+    "activation": 22.099
+   },
+   {
+    "text": "(target, on_destroy=gtk.main[[_]]quit):",
+    "activation": 22.024
+   },
+   {
+    "text": "s else False.\n        \"\"\"\n        if not self.is[[_]]array:\n           ",
+    "activation": 22.023
+   }
+  ],
+  "holdout": [
+   {
+    "text": " Producers\n1. Photosynthesis and carbon fix[[ation]]\n2.",
+    "activation": 0.394,
+    "label": 0
+   },
+   {
+    "text": " many requests worker!!\")\n\n        # using gevent\n        response[[_]]list = f",
+    "activation": 25.974,
+    "label": 1
+   },
+   {
+    "text": "\n        >>> thread = api.get_insights_for[[_]]project(project",
+    "activation": 25.217,
+    "label": 1
+   },
+   {
+    "text": ":f} \" \\\n          + \"{n_grid[[_]]z:d",
+    "activation": 6.948,
+    "label": 0
+   },
+   {
+    "text": "(folder)\n\n    try:\n        if _before[[_]]run is not",
+    "activation": 29.993,
+    "label": 1
+   },
+   {
+    "text": ", self.drops_type)\n        except Attribute[[Error]]:\n            try",
+    "activation": -0.358,
+    "label": 0
+   },
+   {
+    "text": " folder:\n        filechooser.set_current[[_]]folder(",
+    "activation": 29.009,
+    "label": 1
+   },
+   {
+    "text": " thread = api.get_insights_for_project[[(]]project_owner",
+    "activation": 25.45,
+    "label": 1
+   },
+   {
+    "text": " have transformed significantly throughout history. From ancient Egyptian rituals to modern[[-]]day kitchen experiments",
+    "activation": 2.039,
+    "label": 0
+   },
+   {
+    "text": " free path correction for Ag (0.0 - 1[[.]]0)\n   ",
+    "activation": 0.2,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N740",
+  "kind": "prose",
+  "cohens_d": -1.15,
+  "explain_contexts": [
+   {
+    "text": " heroes, beautiful heroines, and thrilling adventures. One famous[[ example]] is Fr",
+    "activation": 19.282
+   },
+   {
+    "text": " identify the culprit. In machine learning, we have[[ a]] similar challenge:",
+    "activation": 18.012
+   },
+   {
+    "text": " to tell about their lives, experiences, and accomplishments. One[[ way]] they share these",
+    "activation": 17.826
+   },
+   {
+    "text": "x)\n```\n\nIn this section, we have[[ learned]] how to use",
+    "activation": 17.601
+   },
+   {
+    "text": "bongda.\nTo address these challenges, there are[[ a]] number of steps",
+    "activation": 16.861
+   },
+   {
+    "text": ", other_cmdline):\n            log.warning(\"[[A]] pidfile",
+    "activation": 15.827
+   },
+   {
+    "text": " previously existing pidfile now.\n        log.info(\"[[A]] pidfile",
+    "activation": 15.688
+   },
+   {
+    "text": " explored the basics of symbolic mathematics with SymPy. We have[[ learned]] how to define",
+    "activation": 15.626
+   },
+   {
+    "text": " with SymPy\n\nIn this unit, we will explore[[ a]] powerful Python library",
+    "activation": 15.625
+   },
+   {
+    "text": "}))\n```\n### Differentiating Expressions\n\n[[One]] of the most",
+    "activation": 15.422
+   },
+   {
+    "text": "\nConflict Resolution\n\nThe field of conflict resolution[[ offers]] several frameworks for",
+    "activation": 15.091
+   },
+   {
+    "text": " among the Allied troops who fought in the campaign. One[[ example]] includes Rear",
+    "activation": 14.616
+   },
+   {
+    "text": " delves deep into Quebecois heritage and tradition.\n\nBy[[ exploring]] all these different",
+    "activation": 14.599
+   },
+   {
+    "text": " second derivative for[[ a]] given value of",
+    "activation": 14.217
+   },
+   {
+    "text": " may not work well with high-dimensional data.\n\n[[In]] practice, both",
+    "activation": 14.107
+   }
+  ],
+  "holdout": [
+   {
+    "text": " in our increasingly interconnected yet fractured global landscape.\n\n[[In]] conclusion, Sol",
+    "activation": 16.305,
+    "label": 1
+   },
+   {
+    "text": " 22.\nTABLE OF CONTENTS\n[[A]]LL RIG",
+    "activation": 15.587,
+    "label": 1
+   },
+   {
+    "text": " represents the discount factor, $$\\gamma$$.[[ The]] `epsilon",
+    "activation": -5.169,
+    "label": 0
+   },
+   {
+    "text": "OK, default=None, **kw):\n    \"\"\"[[A]] simple dialog\n\n   ",
+    "activation": 17.197,
+    "label": 1
+   },
+   {
+    "text": " trigger diarrhea. This is due to bacterial contamination and spo[[il]]age, especially",
+    "activation": 0.473,
+    "label": 0
+   },
+   {
+    "text": " in the right spirit and the right mind frame. But if[[ it]]\u2019s cold",
+    "activation": -0.38,
+    "label": 0
+   },
+   {
+    "text": " and pro-democracy movements worldwide.\n\nTo[[ illustrate]] this point,",
+    "activation": 15.133,
+    "label": 1
+   },
+   {
+    "text": " context of South Asia, evidence suggests that natural dyes were[[ employed]] as early as",
+    "activation": -0.777,
+    "label": 0
+   },
+   {
+    "text": "ive stances towards the Soviet Union.\n\nAs we[[ examine]] the Solid",
+    "activation": 16.757,
+    "label": 1
+   },
+   {
+    "text": "[[ into]] a drain state",
+    "activation": 3.597,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N711",
+  "kind": "prose",
+  "cohens_d": -1.135,
+  "explain_contexts": [
+   {
+    "text": "rol\u2014can improve one's ability to navigate complex interpersonal scenarios[[.]] Additionally, understanding",
+    "activation": 10.622
+   },
+   {
+    "text": "rence and projection of force to direct engagement in combat operations[[.]] Notably, the",
+    "activation": 10.488
+   },
+   {
+    "text": " active listening, empathy, and clear messaging during such interactions[[.]] Active listening involves",
+    "activation": 10.107
+   },
+   {
+    "text": " brains process information during high-stress situations like difficult conversations[[.]] Research suggests that",
+    "activation": 9.624
+   },
+   {
+    "text": " has expanded the scope of air power applications beyond traditional battlefields[[.]] Armed drones have",
+    "activation": 8.767
+   },
+   {
+    "text": " dynamics, cultural norms, and group dynamics when navigating difficult conversations[[.]] Power differences between",
+    "activation": 8.673
+   },
+   {
+    "text": " it essential to be aware of potential misunderstandings based on differing backgrounds[[.]] Group dynamics play",
+    "activation": 8.416
+   },
+   {
+    "text": "x:10}))\n```\n### Higher-[[Or]]der Deriv",
+    "activation": 8.227
+   },
+   {
+    "text": " landscapes during wars. Furthermore, exploring topics like this one using[[ innovative]] technologies such as",
+    "activation": 7.918
+   },
+   {
+    "text": " power may feel intimidated or hesitant to speak up[[.]] Cultural norms can",
+    "activation": 7.661
+   },
+   {
+    "text": "\nEffective communication is critical when it comes to managing difficult conversations[[.]] Communication scholars emphasize",
+    "activation": 7.598
+   },
+   {
+    "text": "ographical sketches highlighting their achievements.\n\nSection 3:[[ Modern]] Voices:",
+    "activation": 7.563
+   },
+   {
+    "text": " us to revisit historical events in new ways, including creating[[ immersive]] VR simulations based",
+    "activation": 7.381
+   },
+   {
+    "text": " questions, and providing feedback to show that you understand their perspective[[.]] Empathy means putting",
+    "activation": 7.304
+   },
+   {
+    "text": " is a powerful library for numerical computation, particularly well-[[su]]ited for large",
+    "activation": 7.077
+   }
+  ],
+  "holdout": [
+   {
+    "text": " Replanting kelp beds and enhancing recruitment\n2[[.]] Managing sea",
+    "activation": 14.031,
+    "label": 1
+   },
+   {
+    "text": " bench_voluptuous():\n    \"\"\"Benchmark[[ for]] 1000 objects with",
+    "activation": -37.478,
+    "label": 0
+   },
+   {
+    "text": " and stories, however, we can better understand our nation's[[ past]] and appreciate the",
+    "activation": -0.024,
+    "label": 0
+   },
+   {
+    "text": " as keystone predators\nC. Community Engagement\n1[[.]] Citizen science",
+    "activation": 12.265,
+    "label": 1
+   },
+   {
+    "text": " in the Life of a Soldier\n-----------------------------------------\n[[\n]]Being a sold",
+    "activation": -0.026,
+    "label": 0
+   },
+   {
+    "text": " Managing sea otters as keystone predators\nC[[.]] Community Engagement",
+    "activation": 13.36,
+    "label": 1
+   },
+   {
+    "text": "2. Remote sensing technologies and acoustic monitoring\nB[[.]] Restoration E",
+    "activation": 13.428,
+    "label": 1
+   },
+   {
+    "text": ".models as drops\n\n        if the current drops object has[[ attribute]] **__drop",
+    "activation": -25.314,
+    "label": 0
+   },
+   {
+    "text": " Community Engagement\n1. Citizen science initiatives\n2[[.]] Public education and",
+    "activation": 13.64,
+    "label": 1
+   },
+   {
+    "text": "\n                      self.ctx.serializer)\n        if[[ (]]self.part",
+    "activation": -0.297,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N379",
+  "kind": "prose",
+  "cohens_d": -1.045,
+  "explain_contexts": [
+   {
+    "text": "{Ryt-SC}`\n\n    See Also\n   [[ ]]--------\n    correct",
+    "activation": 3.15
+   },
+   {
+    "text": " (PVC), or other rigid polymers. They generally[[ compr]]ise either of",
+    "activation": 2.661
+   },
+   {
+    "text": "What is Hanukkah, and When Does it H[[app]]en?\n",
+    "activation": 2.462
+   },
+   {
+    "text": " one operation, which is more numerically stable.\n\n[[```]]python\ncost",
+    "activation": 2.46
+   },
+   {
+    "text": " cavity (the hemocoel) to nourish and[[ repl]]enish the",
+    "activation": 2.18
+   },
+   {
+    "text": "$), plus a bias term ($b$).\n\n[[```]]python\nlog",
+    "activation": 2.147
+   },
+   {
+    "text": ". The lid member 2 may be made from material that are[[ diss]]imilar from",
+    "activation": 2.112
+   },
+   {
+    "text": "[int(a)]\n    print(xx)\n[[```]]\n\nIn",
+    "activation": 2.074
+   },
+   {
+    "text": "ap-fit grip 25 of the present invention. The elements[[ compr]]ising the release",
+    "activation": 1.934
+   },
+   {
+    "text": " to Modern Warplanes\n\nTo understand the significance of[[ contemporary]] investments in military",
+    "activation": 1.925
+   },
+   {
+    "text": " our Python script using the following code:\n[[```]]python\n!",
+    "activation": 1.908
+   },
+   {
+    "text": "\nIn the beginning, there were simple tales called \"pop[[ular]] romances,\"",
+    "activation": 1.857
+   },
+   {
+    "text": "ied and Axis powers had harnessed the potential of[[ air]] power, employing",
+    "activation": 1.811
+   },
+   {
+    "text": "prog_name = lambda arg: os.path.[[bas]]ename(re",
+    "activation": 1.783
+   },
+   {
+    "text": "}` [m]\n    sphere_index: float\n       [[ F]]itted ref",
+    "activation": 1.768
+   }
+  ],
+  "holdout": [
+   {
+    "text": " advanced study, experimentation, and collaboration across various disciplines, enabling[[ learners]] to make meaningful",
+    "activation": -0.069,
+    "label": 0
+   },
+   {
+    "text": " 24/7/365 moderators, but I[[ adv]]ise you to",
+    "activation": 3.043,
+    "label": 1
+   },
+   {
+    "text": "(other._jrdd)\n        deserializer = Pair[[Des]]erializer(self",
+    "activation": 3.283,
+    "label": 1
+   },
+   {
+    "text": " that swept across several Middle Eastern countries beginning in 2010.[[ Insp]]ired by successful",
+    "activation": 3.674,
+    "label": 1
+   },
+   {
+    "text": " body will try to[[ exp]]el it out",
+    "activation": 3.068,
+    "label": 1
+   },
+   {
+    "text": "(BatchedSerializer(PickleSerializer[[(),]] batchSize))",
+    "activation": -4.522,
+    "label": 0
+   },
+   {
+    "text": ", and accountability, ensuring that the protection of human rights remains[[ central]] to our collective",
+    "activation": 0.005,
+    "label": 0
+   },
+   {
+    "text": " it\u2019s highly preventable since most causes are external.[[\n]]With that,",
+    "activation": 0.069,
+    "label": 0
+   },
+   {
+    "text": " hours until Jesus was dead. During this time the earth did[[ qu]]ake, the",
+    "activation": 3.984,
+    "label": 1
+   },
+   {
+    "text": " twain from top to bottom. It is not amazing that[[ the]] priests",
+    "activation": 0.846,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N509",
+  "kind": "prose",
+  "cohens_d": -1.042,
+  "explain_contexts": [
+   {
+    "text": " to achieve superiority through technological prowess.\n\n2.[[ The]] Role of Air",
+    "activation": 9.154
+   },
+   {
+    "text": "\n\nRecent advances in neuroscience shed light on how our[[ brains]] process information during",
+    "activation": 8.41
+   },
+   {
+    "text": " of the second container system 45 slotably interfaces.\n[[Pl]]astic packaging se",
+    "activation": 7.606
+   },
+   {
+    "text": "eller paved the way for future generations, many contemporary authors[[ also]] write about living",
+    "activation": 7.604
+   },
+   {
+    "text": "ism Amidst Defeat\nDespite the eventual defeat,[[ stories]] of bravery",
+    "activation": 7.484
+   },
+   {
+    "text": " investment in high-tech weaponry.\n\nMoreover,[[ the]] proliferation of",
+    "activation": 7.275
+   },
+   {
+    "text": " that depicted in FIG. 8 illustrating how the food container[[ systems]] is stacked",
+    "activation": 6.732
+   },
+   {
+    "text": "ors. In another embodiment of the invention, the v[[ents]] are recessed",
+    "activation": 6.673
+   },
+   {
+    "text": "ion of force to direct engagement in combat operations. Notably,[[ the]] advent of ste",
+    "activation": 6.543
+   },
+   {
+    "text": " and even the slightest movement will show.Webc[[ams]] already come with",
+    "activation": 6.512
+   },
+   {
+    "text": " to devastating effect.\n\nThroughout the Cold War era,[[ the]] United States and",
+    "activation": 6.319
+   },
+   {
+    "text": " the late 19th and throughout the 20th century, many[[ writers]] began experimenting with",
+    "activation": 6.303
+   },
+   {
+    "text": " By World War II, both Allied and Axis[[ powers]] had harnessed",
+    "activation": 6.255
+   },
+   {
+    "text": " system is secured to the tray by means of a[[ t]]amper-",
+    "activation": 6.137
+   },
+   {
+    "text": " defeat, stories of bravery emerged among the Allied troops[[ who]] fought in the",
+    "activation": 6.024
+   }
+  ],
+  "holdout": [
+   {
+    "text": " big impact on the game too because it\u2019s normally played[[ in]] all weather.",
+    "activation": -0.145,
+    "label": 0
+   },
+   {
+    "text": "Row(ages=u'2'), Row(ages=[[u]]'5')",
+    "activation": 0.11,
+    "label": 0
+   },
+   {
+    "text": " the Industrial Revolution (late 1700s) when new[[ inventions]] allowed manufacturers to",
+    "activation": 9.25,
+    "label": 1
+   },
+   {
+    "text": " the area especially for the peppers and their power and place in[[ the]] local economy.",
+    "activation": -0.103,
+    "label": 0
+   },
+   {
+    "text": "')).collect()\n        [Row(ages=u'[[2]]'), Row(",
+    "activation": -0.271,
+    "label": 0
+   },
+   {
+    "text": " discontent among the population. Moreover, the restrictive[[ policies]] imposed by the",
+    "activation": 9.856,
+    "label": 1
+   },
+   {
+    "text": "own by Solidarity two decades earlier. Additionally, the[[ principles]] underlying Solid",
+    "activation": 11.666,
+    "label": 1
+   },
+   {
+    "text": " let us delve into this compelling episode of history.\n\n[[The]] late 1970s",
+    "activation": 10.215,
+    "label": 1
+   },
+   {
+    "text": " in natural dyes within the global fashion industry, driven partly[[ by]] increasing consumer awareness",
+    "activation": -0.226,
+    "label": 0
+   },
+   {
+    "text": "cing and environmental footprints. Notably, prominent designers and[[ brands]] have incorporated naturally",
+    "activation": 8.554,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L5N977",
+  "kind": "prose",
+  "cohens_d": -0.966,
+  "explain_contexts": [
+   {
+    "text": "shaped curve that maps any real number to a probability between 0[[ and]] 1. The",
+    "activation": 10.843
+   },
+   {
+    "text": "random` that returns a random integer between 1[[ and]] 20. We",
+    "activation": 7.116
+   },
+   {
+    "text": " is the base of the natural logarithm.\n\n[[Here]]'s an example",
+    "activation": 6.882
+   },
+   {
+    "text": " and then the\n        ordering of items within each partition.[[ So]] the first item",
+    "activation": 6.555
+   },
+   {
+    "text": " using the `evalf` method. For example,[[ to]] evaluate `dd",
+    "activation": 5.483
+   },
+   {
+    "text": "ive Bayes still performs well in many cases.\n\n[[Here]]'s an example",
+    "activation": 5.405
+   },
+   {
+    "text": ", just skip doing anything the subsequent times.\n        This[[ way]], since py",
+    "activation": 5.124
+   },
+   {
+    "text": "Naive Bayes is a probabilistic model that[[ makes]] the assumption of",
+    "activation": 4.977
+   },
+   {
+    "text": " distance L, wherein the interior edge 47 is lower relative[[ to]] the exterior",
+    "activation": 4.973
+   },
+   {
+    "text": "ts x #verts) where each nonzero\n    element[[ indicates]] a neighborhood relation",
+    "activation": 4.828
+   },
+   {
+    "text": " have the luxury of immediately seeing the images they were capturing.[[ Now]] there are many",
+    "activation": 4.5
+   },
+   {
+    "text": " values and store the results in a list called `values`.[[ Finally]], we use",
+    "activation": 4.426
+   },
+   {
+    "text": "ymbol('x')\n```\nSimilarly,[[ to]] define a function",
+    "activation": 4.379
+   },
+   {
+    "text": "like) : NER entities infering column position on X[[ and]] bias value.",
+    "activation": 4.309
+   },
+   {
+    "text": " lower relative to the exterior edge 49. In order[[ to]] remove the lid",
+    "activation": 4.301
+   }
+  ],
+  "holdout": [
+   {
+    "text": "Espelette. Try it on eggs, ro[[asted]] almonds,",
+    "activation": -0.277,
+    "label": 0
+   },
+   {
+    "text": " support. For instance, the Saratov Regional Center for[[ Innov]]ative Technologies (",
+    "activation": 0.119,
+    "label": 0
+   },
+   {
+    "text": ".find('\\r')\n    if pos != -1[[ and]] pos == (",
+    "activation": 5.198,
+    "label": 1
+   },
+   {
+    "text": " slots):\n        \"\"\"\n        Does not work as expected,[[ makes]] an empty object",
+    "activation": 8.538,
+    "label": 1
+   },
+   {
+    "text": " list_artboards(src_path)\n  art[[boards]] = []\n ",
+    "activation": -2.69,
+    "label": 0
+   },
+   {
+    "text": " and grows up to 1 m in length.\nIt can[[ be]] found along the",
+    "activation": -0.801,
+    "label": 0
+   },
+   {
+    "text": ", ..., where\n        n is the number of partitions.[[ So]] there may exist",
+    "activation": 6.037,
+    "label": 1
+   },
+   {
+    "text": "[\"max_reconnect_attempts\"] > 0[[ and]] (\n                    server",
+    "activation": 5.546,
+    "label": 1
+   },
+   {
+    "text": "toDebugString())\n        DecisionTreeModel class[[ifier]] of depth 1",
+    "activation": -10.066,
+    "label": 0
+   },
+   {
+    "text": " project.\n        Get insights for a project.\n        This method[[ makes]] a synchronous HTTP",
+    "activation": 7.514,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N113",
+  "kind": "prose",
+  "cohens_d": -0.95,
+  "explain_contexts": [
+   {
+    "text": "uild_manager()\n    source = cfg.[[b]]uild_command",
+    "activation": 15.533
+   },
+   {
+    "text": "spector', description=None)\n    return source.[[b]]uild_par",
+    "activation": 14.153
+   },
+   {
+    "text": " _ImportHookBySuffix\n\n  if six.[[P]]Y3:",
+    "activation": 14.008
+   },
+   {
+    "text": "ization - The Costly[[ P]]ursuit of",
+    "activation": 13.625
+   },
+   {
+    "text": "v in connect_urls:\n                    self._server_[[p]]ool.append",
+    "activation": 12.649
+   },
+   {
+    "text": " scene is built, bring in the lights and the camera.[[ P]]osition the lights",
+    "activation": 12.108
+   },
+   {
+    "text": "imizer = tf.train.GradientDes[[cent]]Optimizer",
+    "activation": 11.983
+   },
+   {
+    "text": " `matplotlib` library to plot the values in the `[[values]]` list against",
+    "activation": 10.507
+   },
+   {
+    "text": " one of the most essential parts of Jewish ethics: The Ten[[ Comm]]andments!",
+    "activation": 10.292
+   },
+   {
+    "text": " 'connect_urls' in info:\n            if info[[[']]connect_ur",
+    "activation": 10.192
+   },
+   {
+    "text": "timeError('run loop already started')\n        self._in[[L]]oop = True",
+    "activation": 9.934
+   },
+   {
+    "text": "_urls = []\n                for connect_url in info[[[']]connect_ur",
+    "activation": 9.909
+   },
+   {
+    "text": " a list called `values`. Finally, we use the `[[plot]]` method from",
+    "activation": 9.363
+   },
+   {
+    "text": " predictions on our training data\ny_pred = logreg[[.]]predict(train",
+    "activation": 9.138
+   },
+   {
+    "text": " our model.\n\n```python\nwith tf.[[S]]ession() as",
+    "activation": 9.074
+   }
+  ],
+  "holdout": [
+   {
+    "text": "arser object used to parse a particular URI.\n\n       [[ P]]arser objects",
+    "activation": 12.375,
+    "label": 1
+   },
+   {
+    "text": "spelette, which is part of the Basque[[ region]] of France.",
+    "activation": 0.062,
+    "label": 0
+   },
+   {
+    "text": " normally played in all weather. Therefore when it\u2019s nice[[ and]] sunny with a",
+    "activation": -0.423,
+    "label": 0
+   },
+   {
+    "text": " and human rights. Through critical examination of the topics discussed at[[ the]] conference \u2013 from",
+    "activation": -0.287,
+    "label": 0
+   },
+   {
+    "text": "\n\n        s = None\n        for server in self._server_[[p]]ool:\n           ",
+    "activation": 13.969,
+    "label": 1
+   },
+   {
+    "text": " about a pill-sized portion every day.\nIn the[[ second]] study focused on",
+    "activation": -0.062,
+    "label": 0
+   },
+   {
+    "text": "_for(self, uri):\n        \"\"\"Return the[[ P]]arser object",
+    "activation": 12.632,
+    "label": 1
+   },
+   {
+    "text": ":f}\"\n    old_dir = pathlib.[[P]]ath.c",
+    "activation": 13.91,
+    "label": 1
+   },
+   {
+    "text": " refined world of Indian textiles and weaving.\n\n[[Te]]chniques and",
+    "activation": 0.073,
+    "label": 0
+   },
+   {
+    "text": "pool.pop(0)\n            self._server_[[p]]ool.",
+    "activation": 14.829,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N295",
+  "kind": "prose",
+  "cohens_d": -0.923,
+  "explain_contexts": [
+   {
+    "text": ":\n      return False[[ ]] # We can",
+    "activation": 8.245
+   },
+   {
+    "text": "param topic: String event name\n        @type topic:[[ str]]\n        @param",
+    "activation": 6.663
+   },
+   {
+    "text": ": self.assertEquals(0, 0)[[ ]] # noqa\n   ",
+    "activation": 5.958
+   },
+   {
+    "text": " dbus.exceptions.DBusException as e[[:]]\n            if (",
+    "activation": 5.864
+   },
+   {
+    "text": "ic, []):\n            try:\n                cb(**kwargs[[)]]\n            except Exception",
+    "activation": 5.536
+   },
+   {
+    "text": "readline().strip())\n        except IOError, e[[:]]\n            if e",
+    "activation": 5.43
+   },
+   {
+    "text": " foster constructive dialogue and minimize negative outcomes.\n\nConflict[[ Res]]olution\n\n",
+    "activation": 5.136
+   },
+   {
+    "text": "     partitionFunc)def _FindCodeObjects[[Ref]]erents(",
+    "activation": 5.103
+   },
+   {
+    "text": "otion_animator.htmliStopMotion[[ https]]://boin",
+    "activation": 4.846
+   },
+   {
+    "text": "odeType):\n          code_objects.add(obj[[)]]\n        else:",
+    "activation": 4.84
+   },
+   {
+    "text": "class__._has_run.add(self.name[[)]]\n            ret =",
+    "activation": 4.774
+   },
+   {
+    "text": " return self.__attr_func\n\n        except AttributeError:[[\n           ]] self.__attr",
+    "activation": 4.747
+   },
+   {
+    "text": "name=\"Alice\", age=11).asDict()[[ ==]] {'name':",
+    "activation": 4.695
+   },
+   {
+    "text": " salt, alphabet, separators, guards):\n    \"\"\"[[Hel]]per method that",
+    "activation": 4.571
+   },
+   {
+    "text": " dbus.exceptions.DBusException as e[[:]]\n            self._",
+    "activation": 4.492
+   }
+  ],
+  "holdout": [
+   {
+    "text": "rence of loose stools or diarrhea in dogs is very[[ common]]. Still,",
+    "activation": 0.378,
+    "label": 0
+   },
+   {
+    "text": " the death of the body. The harshness and violence integrated[[ with]] suicidal",
+    "activation": -0.052,
+    "label": 0
+   },
+   {
+    "text": "(project_owner, project_id, **kwargs)[[\n           ]] return data",
+    "activation": 6.373,
+    "label": 1
+   },
+   {
+    "text": ", you can slowly introduce solid food. Start with cooked rice[[ and]] boiled chicken",
+    "activation": 0.614,
+    "label": 0
+   },
+   {
+    "text": "(url)\n        comment_urls[:limit][[ ]] # default not",
+    "activation": 7.43,
+    "label": 1
+   },
+   {
+    "text": "\u2019Origine Contr\u00f4l\u00e9e. In[[ English]], this transl",
+    "activation": 0.307,
+    "label": 0
+   },
+   {
+    "text": "only'] = True\n        if kwargs.get('callback'):[[\n           ]] return self.",
+    "activation": 5.819,
+    "label": 1
+   },
+   {
+    "text": " page.\n        :return: PaginatedInsight[[Res]]ults\n                 If",
+    "activation": 6.043,
+    "label": 1
+   },
+   {
+    "text": "span_min[um] xspan_max[um[[]:]]\n        number &",
+    "activation": -1.306,
+    "label": 0
+   },
+   {
+    "text": "owner, project_id, **kwargs)\n        else:[[\n           ]] (data)",
+    "activation": 7.432,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N906",
+  "kind": "prose",
+  "cohens_d": -0.917,
+  "explain_contexts": [
+   {
+    "text": " food containers are typically manufactured from Polystyre[[ne]], Polyp",
+    "activation": 28.038
+   },
+   {
+    "text": " initiatives, including scholarships, teacher training, and community out[[reach]] programs",
+    "activation": 27.906
+   },
+   {
+    "text": " screens. Chroma keying is also used in the[[ entertainment]] industry for special",
+    "activation": 22.962
+   },
+   {
+    "text": " scientific disciplines and encompassing the McGraw-Hill En[[cyclopedia]] of Science &",
+    "activation": 22.749
+   },
+   {
+    "text": " If there are windows, cover them. Set up your Leg[[o]] scene and move",
+    "activation": 22.544
+   },
+   {
+    "text": " of Science & Technology and McGraw-Hill Year[[book]] of Science &",
+    "activation": 22.342
+   },
+   {
+    "text": " continue to expand as increasing demands are placed upon it. Present[[ation]], brand presence",
+    "activation": 22.156
+   },
+   {
+    "text": " traditions.\n\nNowadays,[[ Canadian]] literature thrives",
+    "activation": 22.069
+   },
+   {
+    "text": " convenience items that minimize the impact on their behavior. This has[[ forced]] packaging manufacturers to",
+    "activation": 21.843
+   },
+   {
+    "text": " Com[[ment]] Read More Ch",
+    "activation": 21.529
+   },
+   {
+    "text": "-MoellerPreparation and Technique, Tut[[orial]]Comments are",
+    "activation": 20.25
+   },
+   {
+    "text": "-MoellerPreparation and Technique, Tut[[orial]]Comments are",
+    "activation": 19.779
+   },
+   {
+    "text": " award-winning gateway to scientific knowledge, AccessS[[cience]] is an amazing",
+    "activation": 19.727
+   },
+   {
+    "text": "roma keying is also used in the entertainment industry for[[ special]] effects in movies",
+    "activation": 19.533
+   },
+   {
+    "text": " chicken being one of the fastest growing applications. However,[[ many]] currently available food",
+    "activation": 19.494
+   }
+  ],
+  "holdout": [
+   {
+    "text": "dataType))\n        return Column(jc)def[[ get]]StorageLevel",
+    "activation": 0.179,
+    "label": 0
+   },
+   {
+    "text": "' \\in S} P_{a}(s,[[ s]]') \\left",
+    "activation": 0.191,
+    "label": 0
+   },
+   {
+    "text": " said to have a similar enough taste that it would be a[[ good]] substitute, even",
+    "activation": 3.186,
+    "label": 0
+   },
+   {
+    "text": " MDP:\n    def __init__(self, max[[_]]parking,",
+    "activation": 0.294,
+    "label": 0
+   },
+   {
+    "text": ". Continuous diarrhea can dehydrate your dog fast[[,]] which can lead",
+    "activation": -0.368,
+    "label": 0
+   },
+   {
+    "text": ", Colorado, California and Oregon.\nFirst Leg[[o]] League\n",
+    "activation": 30.668,
+    "label": 1
+   },
+   {
+    "text": " fun LEGO activity for kids, these free LE[[GO]] addition card\n",
+    "activation": 31.905,
+    "label": 1
+   },
+   {
+    "text": " Now, thanks to some crafty cooks in New York[[ City]], Americans are",
+    "activation": 31.851,
+    "label": 1
+   },
+   {
+    "text": " enrichment, parties, summer camps and home school classes in[[ select]] states, including",
+    "activation": 31.053,
+    "label": 1
+   },
+   {
+    "text": " can apply these principles in our own gardens and mariju[[ana]] cultivation sites",
+    "activation": 31.741,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N478",
+  "kind": "prose",
+  "cohens_d": -0.914,
+  "explain_contexts": [
+   {
+    "text": " people fought against the Assyrian-Greek army who[[ wanted]] them to abandon",
+    "activation": 27.653
+   },
+   {
+    "text": " Jewish people fought[[ against]] the Assy",
+    "activation": 25.265
+   },
+   {
+    "text": " challenges that must be addressed. One of the biggest challenges is[[ ensuring]] that education is",
+    "activation": 19.983
+   },
+   {
+    "text": " Roger Fisher and William Ury, which focuses on separ[[ating]] people from problems",
+    "activation": 19.664
+   },
+   {
+    "text": " than anticipated. Soon enough, German reinforcements arrived and[[ turned]] the tide",
+    "activation": 19.349
+   },
+   {
+    "text": " the Assyrian-Greek army who wanted them to[[ abandon]] their faith and",
+    "activation": 19.08
+   },
+   {
+    "text": " solonvet.\nAnother challenge is the need to[[ ensure]] that education is",
+    "activation": 18.793
+   },
+   {
+    "text": " a deeper understanding of the world around them and the ways in[[ which]] different societies and",
+    "activation": 18.34
+   },
+   {
+    "text": " and Samos. They hoped that capturing just a few would[[ cause]] the rest of",
+    "activation": 17.552
+   },
+   {
+    "text": " the table, offering fresh perspectives on what it means to be[[ Canadian]].\n\n",
+    "activation": 17.495
+   },
+   {
+    "text": ".\nEducation can also play a critical role in[[ preparing]] individuals for careers",
+    "activation": 16.973
+   },
+   {
+    "text": " who wanted them to abandon their faith and customs. After winning[[ this]] incredible battle,",
+    "activation": 16.936
+   },
+   {
+    "text": "the Jewish Holy Book). They are like a roadmap for[[ how]] to live a",
+    "activation": 16.776
+   },
+   {
+    "text": " backgrounds.\nIn conclusion, education is a critical component of[[ preparing]] individuals for a",
+    "activation": 16.682
+   },
+   {
+    "text": " economy. In this article, we will explore the ways in[[ which]] education can prepare",
+    "activation": 16.587
+   }
+  ],
+  "holdout": [
+   {
+    "text": "istics of Kelp Forests\nA. Structural[[ Comp]]onents\n1",
+    "activation": 0.174,
+    "label": 0
+   },
+   {
+    "text": "hammer and drove the sharp pointed nails through the[[ hands]] and feet of",
+    "activation": 0.144,
+    "label": 0
+   },
+   {
+    "text": " representing an MDP:\n\n```python\nimport numpy[[ as]] np\nfrom",
+    "activation": -1.954,
+    "label": 0
+   },
+   {
+    "text": "[um]:\n        y span\n    n_grid_z[[ z]]span_min",
+    "activation": 0.266,
+    "label": 0
+   },
+   {
+    "text": " people. In this course unit, you will learn all about[[ how]] teenagers played a",
+    "activation": 28.38,
+    "label": 1
+   },
+   {
+    "text": " of Solidarity and exerting pressure on Western governments to[[ adopt]] more assertive",
+    "activation": 24.941,
+    "label": 1
+   },
+   {
+    "text": " Moreover, the restrictive policies imposed by the Soviet Union further[[ fuel]]ed dissat",
+    "activation": 26.966,
+    "label": 1
+   },
+   {
+    "text": " as Solidarno\u015b\u0107 or Solid[[arity]], was born",
+    "activation": -0.478,
+    "label": 0
+   },
+   {
+    "text": " even lied about their age so they could join up and[[ defend]] their beliefs.",
+    "activation": 24.798,
+    "label": 1
+   },
+   {
+    "text": "acy (the South) needed as many soldiers as possible to[[ fight]]. As a",
+    "activation": 26.781,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L8N669",
+  "kind": "prose",
+  "cohens_d": -0.9,
+  "explain_contexts": [
+   {
+    "text": " the primary recess into which heated foodstuff, such as[[ a]] rotisserie",
+    "activation": 20.036
+   },
+   {
+    "text": " role too. And knowing how to properly handle your tools like[[ a]] pro can significantly",
+    "activation": 19.989
+   },
+   {
+    "text": " Polystyrene, Polypropylene[[,]] Polyeth",
+    "activation": 19.835
+   },
+   {
+    "text": " member 4 increase the effectiveness of the mechanically fastening of[[ the]] releaseably lock",
+    "activation": 19.559
+   },
+   {
+    "text": "ndaatje, Antonine Maillet[[,]] and Anne",
+    "activation": 19.278
+   },
+   {
+    "text": "anese chain such as Kos, Leros,[[ and]] Samos.",
+    "activation": 18.657
+   },
+   {
+    "text": "ing, expansion of the container as a consequence of heated gases[[ including]] steam would cause",
+    "activation": 18.402
+   },
+   {
+    "text": " Pinnacle Studio, Adobe Premiere[[,]] and doz",
+    "activation": 18.282
+   },
+   {
+    "text": ", Polyvinyl Chloride (PVC),[[ or]] other rigid pol",
+    "activation": 17.686
+   },
+   {
+    "text": " Sturmovik: Battle of Stalingrad,[[ or]] Zero Cal",
+    "activation": 17.572
+   },
+   {
+    "text": " 1]. In addition, other invertebrates, such[[ as]] roundworms",
+    "activation": 17.492
+   },
+   {
+    "text": "IDEOS highlighting the life and work of award-win[[ning]] scientists\nS",
+    "activation": 17.408
+   },
+   {
+    "text": " using[[ a]] `get_",
+    "activation": 17.255
+   },
+   {
+    "text": " Polylactide[[,]] Polyvin",
+    "activation": 17.248
+   },
+   {
+    "text": " engage in dogfights, and feel what it's like[[ to]] participate in a",
+    "activation": 17.167
+   }
+  ],
+  "holdout": [
+   {
+    "text": " plants called[[ the]] \u201cCele",
+    "activation": 21.975,
+    "label": 1
+   },
+   {
+    "text": " the delicate art that is French cooking.\nThe history of[[ the]] Espe",
+    "activation": 10.44,
+    "label": 0
+   },
+   {
+    "text": " responsible for bringing back some seeds and other goods to Basque[[.]] Some of the",
+    "activation": 0.452,
+    "label": 0
+   },
+   {
+    "text": " of a dropin, e.g. dropin.[[auth]]\n\n        Returns:",
+    "activation": 0.175,
+    "label": 0
+   },
+   {
+    "text": " Returns:\n            optionally returns a HookResult named[[t]]uple for",
+    "activation": -1.454,
+    "label": 0
+   },
+   {
+    "text": " equipment like a candy thermometer, silicone molds[[,]] a heavy-",
+    "activation": 21.076,
+    "label": 1
+   },
+   {
+    "text": " in any kind of water, such as stream, lake,[[ or]] pond.\n",
+    "activation": 21.235,
+    "label": 1
+   },
+   {
+    "text": "\n\n1. Gather supplies: Invest in basic equipment like[[ a]] candy thermometer",
+    "activation": 20.739,
+    "label": 1
+   },
+   {
+    "text": " if cache_info.etag and \"If-None[[-]]Match\"",
+    "activation": 1.007,
+    "label": 0
+   },
+   {
+    "text": "b. Fishes (e.g., rockfishes[[,]] lingcod,",
+    "activation": 22.016,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N559",
+  "kind": "prose",
+  "cohens_d": -0.866,
+  "explain_contexts": [
+   {
+    "text": "notifications(self, enabled=True):\n        \"\"\"\n       [[ En]]ables or dis",
+    "activation": 16.193
+   },
+   {
+    "text": "times_to_upsample: How many times to up[[s]]ample the image",
+    "activation": 12.642
+   },
+   {
+    "text": " Furthermore, they are available in a variety of shapes and cross[[-]]sections\u2014",
+    "activation": 10.8
+   },
+   {
+    "text": "attr_funcdef get_vert_connectivity([[mes]]h_v",
+    "activation": 10.604
+   },
+   {
+    "text": "ER entities infering column position on X and bias value.[[ Ex]]: `b",
+    "activation": 10.165
+   },
+   {
+    "text": " We have covered the softmax function, logits, cross[[-]]entropy",
+    "activation": 9.755
+   },
+   {
+    "text": " explored the basics of symbolic mathematics with SymPy. We have[[ learned]] how to define",
+    "activation": 9.319
+   },
+   {
+    "text": "s\" % connect_url)\n                    srv =[[ S]]rv(",
+    "activation": 9.161
+   },
+   {
+    "text": " model\ngnb = GaussianNB()\n\n#[[ F]]it the model",
+    "activation": 9.137
+   },
+   {
+    "text": "\n\n    sphere_index_sc = sphere_index + medium[[_]]index * (",
+    "activation": 9.014
+   },
+   {
+    "text": " For multiclass classification, we typically use the cross[[-]]entropy",
+    "activation": 8.909
+   },
+   {
+    "text": "order derivatives, work with multivariate expressions, and[[ plot]] expressions. With",
+    "activation": 8.902
+   },
+   {
+    "text": "load-plugins'):\n                # pylint:[[ dis]]able=prot",
+    "activation": 8.878
+   },
+   {
+    "text": "max(logits)\n```\n\n### Cross-[[E]]ntropy",
+    "activation": 8.844
+   },
+   {
+    "text": "\n        \"\"\"\n        def createZero():\n            return copy.[[de]]epcopy",
+    "activation": 8.769
+   }
+  ],
+  "holdout": [
+   {
+    "text": "_pool:\n            if self.options[\"max_[[re]]connect_att",
+    "activation": 12.248,
+    "label": 1
+   },
+   {
+    "text": "item/\" + str(comment_id) +[[ ']].json'",
+    "activation": -1.929,
+    "label": 0
+   },
+   {
+    "text": "_next, n2_next):\n        return self.[[re]]wards[n",
+    "activation": 14.397,
+    "label": 1
+   },
+   {
+    "text": "dir(wdir)\n\n    kwargs[\"pathbhfield[[\"]]] = get_",
+    "activation": -0.624,
+    "label": 0
+   },
+   {
+    "text": "ition_probabilities = transition_probabilities\n        self.[[re]]wards = rewards",
+    "activation": 12.597,
+    "label": 1
+   },
+   {
+    "text": " helped with cultivation as well, but the women really put[[ a]] lot of thought",
+    "activation": -0.13,
+    "label": 0
+   },
+   {
+    "text": " the optimal policy for the MDP. The method takes three[[ optional]] arguments: `",
+    "activation": -1.734,
+    "label": 0
+   },
+   {
+    "text": " partitions and the same\n        number of elements in each partition ([[e]].g.",
+    "activation": 12.393,
+    "label": 1
+   },
+   {
+    "text": "zeros((self.max_parking + 1,[[ self]].max_",
+    "activation": 0.186,
+    "label": 0
+   },
+   {
+    "text": "times_to_upsample: How many times to up[[s]]ample the image",
+    "activation": 12.671,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N90",
+  "kind": "prose",
+  "cohens_d": -0.854,
+  "explain_contexts": [
+   {
+    "text": " for predicting binary outcomes. In other words, it helps us[[ answer]] questions like \"",
+    "activation": 12.231
+   },
+   {
+    "text": "at{y}$ is the predicted probability,[[ and]] $n$",
+    "activation": 11.751
+   },
+   {
+    "text": ", near the coast of Turkey. These islands have been inv[[aded]] and ruled by",
+    "activation": 10.854
+   },
+   {
+    "text": " mathematical expressions in a way that is closer to how humans handle[[ them]]. Unlike numerical",
+    "activation": 10.648
+   },
+   {
+    "text": " result an\n        arbitrary number of times, and must not[[ change]] the result\n       ",
+    "activation": 10.476
+   },
+   {
+    "text": " find the class with the highest predicted probability. We can then[[ compare]] this prediction to",
+    "activation": 10.4
+   },
+   {
+    "text": " have strong communication skills, cultural competence, and the ability to[[ adapt]] to new situations",
+    "activation": 10.217
+   },
+   {
+    "text": " unnormalized scores for each class. The logits are[[ calculated]] as the matrix",
+    "activation": 9.536
+   },
+   {
+    "text": ", \\beta_n$ are the model parameters,[[ and]] $e$",
+    "activation": 9.434
+   },
+   {
+    "text": "ure client\n        with latest updates from cluster to enable server discovery[[.]]\n        \"\"\"\n       ",
+    "activation": 9.426
+   },
+   {
+    "text": " index and then the\n        ordering of items within each partition[[.]] So the first",
+    "activation": 9.412
+   },
+   {
+    "text": " the first item in\n        the first partition gets index 0,[[ and]] the last item",
+    "activation": 9.376
+   },
+   {
+    "text": " the last item in the last\n        partition receives the largest index[[.]]\n\n        This method",
+    "activation": 9.322
+   },
+   {
+    "text": " of skew-symmetric matrices which can be multipl[[ied]]\n        by '",
+    "activation": 9.306
+   },
+   {
+    "text": " predicting binary outcomes. In other words, it helps us answer[[ questions]] like \"Will",
+    "activation": 9.161
+   }
+  ],
+  "holdout": [
+   {
+    "text": " provide opportunities for advanced study, experimentation, and collaboration across various[[ disciplines]], enabling learners",
+    "activation": 9.25,
+    "label": 1
+   },
+   {
+    "text": " health, and human rights. Through critical examination of the topics[[ discussed]] at the conference",
+    "activation": 8.871,
+    "label": 1
+   },
+   {
+    "text": " a string that specifies the path to save the generated dynamics[[.]] The `disc",
+    "activation": 8.621,
+    "label": 1
+   },
+   {
+    "text": "param minInfoGain:\n          Minimum info gain required[[ to]] create a split",
+    "activation": -9.942,
+    "label": 0
+   },
+   {
+    "text": " and abundance\nB. Importance of studying Kelp Fore[[sts]]\n1.",
+    "activation": 1.845,
+    "label": 0
+   },
+   {
+    "text": " By exploring the origins, techniques, materials, and sustainability aspects[[ associated]] with natural dy",
+    "activation": 9.985,
+    "label": 1
+   },
+   {
+    "text": " MDPs are useful for studying a wide range of optimization problems[[ solved]] via dynamic programming",
+    "activation": 8.988,
+    "label": 1
+   },
+   {
+    "text": " introducing the UK\u2019s rocky shore. Also, mention[[ the]] zones where the",
+    "activation": 0.544,
+    "label": 0
+   },
+   {
+    "text": ".g. one was made through\n        a map on the[[ other]]).\n\n        >>>",
+    "activation": -0.14,
+    "label": 0
+   },
+   {
+    "text": " usually enough room for the plants to thrive and produce many ch[[iles]]. These ch",
+    "activation": 0.113,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N600",
+  "kind": "prose",
+  "cohens_d": -0.852,
+  "explain_contexts": [
+   {
+    "text": ". Manual sharpeners come in various shapes and sizes[[,]] some even built",
+    "activation": 14.794
+   },
+   {
+    "text": "; it wouldn't be much fun, right? Similarly,[[ when]] drawing, especially",
+    "activation": 12.378
+   },
+   {
+    "text": " measures how well our model is performing. For multicl[[ass]] classification, we",
+    "activation": 11.569
+   },
+   {
+    "text": " and Functions\n\nIn SymPy, we can define[[ symbols]] and functions using",
+    "activation": 11.084
+   },
+   {
+    "text": "ymph, or circulating fluid in invertebrates.[[ As]] might be expected",
+    "activation": 10.949
+   },
+   {
+    "text": " we will explore a powerful Python library called SymPy, which[[ allows]] us to perform",
+    "activation": 10.664
+   },
+   {
+    "text": "ers: manual and electric. Manual sharpeners come[[ in]] various shapes and",
+    "activation": 10.62
+   },
+   {
+    "text": "Naive Bayes is a probabilistic model that[[ makes]] the assumption of",
+    "activation": 10.539
+   },
+   {
+    "text": " sunglasses on during a bright sunny day. That[[ gives]] you an idea",
+    "activation": 10.533
+   },
+   {
+    "text": "Fig. 1]. In addition, other invertebrates[[,]] such as round",
+    "activation": 10.41
+   },
+   {
+    "text": "able and achieved using a snap-fit grip 25.[[ As]] shown, the",
+    "activation": 10.149
+   },
+   {
+    "text": "ivariate Expressions\n\nIn addition to working with[[ expressions]] that involve a",
+    "activation": 10.07
+   },
+   {
+    "text": " second (fps). Twenty four fps[[ gives]] video the \u201c",
+    "activation": 9.826
+   },
+   {
+    "text": ", the invertebrate hearts themselves are so diverse[[ as]] to defy",
+    "activation": 9.785
+   },
+   {
+    "text": " system preferably includes tamper-resistant features,[[ as]] well as",
+    "activation": 9.75
+   }
+  ],
+  "holdout": [
+   {
+    "text": "\n                )\n            if cache_info.etag and \"[[If]]-None-",
+    "activation": -0.429,
+    "label": 0
+   },
+   {
+    "text": ".\nAscophyllum Nodosum \u2013[[ As]]cophyll",
+    "activation": 11.728,
+    "label": 1
+   },
+   {
+    "text": "().collect()\n        [('a', 0), ('b[[',]] 1), ('",
+    "activation": -4.936,
+    "label": 0
+   },
+   {
+    "text": " enough, add just a little more Piment d\u2019E[[sp]]elette",
+    "activation": 0.386,
+    "label": 0
+   },
+   {
+    "text": " bacteria were also able to eat through polystyrene[[,]] but at a",
+    "activation": 11.716,
+    "label": 1
+   },
+   {
+    "text": "re sure that its digestion is back to normal, you can[[ give]] your dog its",
+    "activation": 11.632,
+    "label": 1
+   },
+   {
+    "text": " into a film that they applied to polystyrene[[,]] a form of",
+    "activation": 11.598,
+    "label": 1
+   },
+   {
+    "text": "{zipWithIndex}\n\n        >>> sc.parallelize([[[\"]]a\", \"",
+    "activation": -0.605,
+    "label": 0
+   },
+   {
+    "text": "ness and violence integrated with suicidal acts, ending one[[\u2019]]s body and",
+    "activation": -0.381,
+    "label": 0
+   },
+   {
+    "text": " loose stools, deworming periodically is necessary.[[ As]]ide from preventing",
+    "activation": 10.855,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N869",
+  "kind": "prose",
+  "cohens_d": -0.84,
+  "explain_contexts": [
+   {
+    "text": "istic Regression: Predicting the Future\n\nImagine[[ you]]'re a detective",
+    "activation": 13.832
+   },
+   {
+    "text": "otten Chapter of World War II\n\nIntroduction:\n[[Imagine]] being transported",
+    "activation": 12.688
+   },
+   {
+    "text": " words, it helps us answer questions like \"Will it rain[[ tomorrow]]?\" or \"",
+    "activation": 9.762
+   },
+   {
+    "text": " is the base of the natural logarithm.\n\n[[Here]]'s an example",
+    "activation": 9.193
+   },
+   {
+    "text": " corner for eager young minds like yours to discover!\n\n[[So]] next time you",
+    "activation": 9.12
+   },
+   {
+    "text": " what it feels like for someone with mild visual impairment. Now[[ imagine]] if those su",
+    "activation": 8.789
+   },
+   {
+    "text": " ways, including creating immersive VR simulations based on real battles.[[ Imagine]] playing a VR",
+    "activation": 8.566
+   },
+   {
+    "text": ".mapPartitions(lambda it: [sum(1 for[[ i]] in it)]",
+    "activation": 8.465
+   },
+   {
+    "text": " suppress, so do nothing...\n            raise\n        # Who are[[ we]]?\n        i",
+    "activation": 8.302
+   },
+   {
+    "text": " to work effectively with colleagues and clients from different backgrounds. If[[ you]] want to get",
+    "activation": 8.28
+   },
+   {
+    "text": " checks we've run. If we have\n        run that one[[ before]], just sk",
+    "activation": 7.819
+   },
+   {
+    "text": "max` function. Before applying the softmax function, we[[ need]] to calculate the",
+    "activation": 7.802
+   },
+   {
+    "text": ", we can now perform complex mathematical operations with ease and accuracy[[.]] 9.",
+    "activation": 7.63
+   },
+   {
+    "text": "` function to find the class with the highest predicted probability.[[ We]] can then compare",
+    "activation": 7.594
+   },
+   {
+    "text": "Firstly, let's talk about why sharp pencils matter.[[ Imagine]] trying to write",
+    "activation": 7.587
+   }
+  ],
+  "holdout": [
+   {
+    "text": "\nSection 2: A Day in the Life of a S[[old]]ier\n----------------------------------------",
+    "activation": -2.391,
+    "label": 0
+   },
+   {
+    "text": " Soldiers of the Civil War\n\nIntroduction:\n[[Imagine]] being just a",
+    "activation": 13.241,
+    "label": 1
+   },
+   {
+    "text": " Birthdays through Sweets and Candies\n\n[[Imagine]] blowing out",
+    "activation": 15.356,
+    "label": 1
+   },
+   {
+    "text": " taking action $$a$$.\n\nThe `R`[[ method]] returns the reward",
+    "activation": 0.006,
+    "label": 0
+   },
+   {
+    "text": " in me.\" (John 14:1) Then occurred the[[ events]] that John recorded",
+    "activation": -1.544,
+    "label": 0
+   },
+   {
+    "text": " Gardening & Marijuana Cultivation\n\nImagine[[ you]]'ve been working",
+    "activation": 16.13,
+    "label": 1
+   },
+   {
+    "text": " them before they left the upper room and made his way to[[ the]] high priest",
+    "activation": -1.182,
+    "label": 0
+   },
+   {
+    "text": ". If your pet is dealing with this condition, we discussed[[ here]] how to treat",
+    "activation": 9.18,
+    "label": 1
+   },
+   {
+    "text": " was the prejudiced cry of the people.\nPil[[ate]] washed his hands",
+    "activation": -3.284,
+    "label": 0
+   },
+   {
+    "text": " in Gardening & Marijuana Cultivation\n\n[[Imagine]] you've been",
+    "activation": 15.611,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N241",
+  "kind": "prose",
+  "cohens_d": -0.831,
+  "explain_contexts": [
+   {
+    "text": " particularly for girls and women. This can create barriers to social[[ and]] economic mobility,",
+    "activation": 22.56
+   },
+   {
+    "text": " as digital literacy and the ability to work collaboratively across cultural[[ and]] linguistic boundaries.",
+    "activation": 21.5
+   },
+   {
+    "text": " Jewish people fought against the Assyrian-[[G]]reek army who",
+    "activation": 17.064
+   },
+   {
+    "text": " challenging circumstances. College students can apply these principles in both personal[[ and]] professional settings to",
+    "activation": 15.283
+   },
+   {
+    "text": " Fisher and William Ury, which focuses on separating people[[ from]] problems, focusing",
+    "activation": 14.92
+   },
+   {
+    "text": " world, access to quality education is limited, particularly for girls[[ and]] women. This",
+    "activation": 13.404
+   },
+   {
+    "text": " conflicts.\n\nSocial Psychology\n\nAccording to social psychologists[[,]] our thoughts,",
+    "activation": 13.03
+   },
+   {
+    "text": " interconnected. This understanding can help individuals to navigate the complexities of[[ a]] globalized economy",
+    "activation": 12.956
+   },
+   {
+    "text": "This first rule reminds us to put our belief in one[[ true]] God, who",
+    "activation": 12.463
+   },
+   {
+    "text": " This understanding can help individuals to navigate the complexities of a global[[ized]] economy and to",
+    "activation": 12.252
+   },
+   {
+    "text": ". However, in order to fully realize the potential of education[[ in]] a globalized",
+    "activation": 12.123
+   },
+   {
+    "text": ", Middle School Students!\n\nHave you ever heard about[[ a]] wonderful celebration called",
+    "activation": 11.555
+   },
+   {
+    "text": " modern Canadian literature truly reflects the country's complex yet enchanting cultural[[ and]] political tapestry.",
+    "activation": 11.501
+   },
+   {
+    "text": " century, many writers began experimenting with different styles like literary romance[[ and]] realism. This",
+    "activation": 11.354
+   },
+   {
+    "text": " step is to increase access to quality education, particularly for girls[[ and]] women. This",
+    "activation": 11.198
+   }
+  ],
+  "holdout": [
+   {
+    "text": " the region's rich cultural legacy while sharing it with both domestic[[ and]] international audiences.",
+    "activation": 18.522,
+    "label": 1
+   },
+   {
+    "text": " shared threats while upholding core values such as peace, justice[[,]] and respect for",
+    "activation": 10.974,
+    "label": 1
+   },
+   {
+    "text": " you can give your dog its usual diet.\n\ufffd[[\ufffd]]Never give",
+    "activation": -0.298,
+    "label": 0
+   },
+   {
+    "text": ".local_dirs)]\n        if not os.path[[.]]exists(",
+    "activation": 12.342,
+    "label": 1
+   },
+   {
+    "text": "iloh,\" became one of the most famous child soldiers of[[ the]] Civil War.",
+    "activation": -0.798,
+    "label": 0
+   },
+   {
+    "text": "\n        DiskBytesSpilled += self._file.[[t]]ell() -",
+    "activation": 1.23,
+    "label": 0
+   },
+   {
+    "text": ", depth 1\n          means 1 internal node + 2 leaf nodes[[).]]\n          (default",
+    "activation": -0.356,
+    "label": 0
+   },
+   {
+    "text": "\u2019Espelette comes from the Espe[[let]]te region of",
+    "activation": -0.132,
+    "label": 0
+   },
+   {
+    "text": "\n    if pos != -1 and pos == (len([[ph]]ysical_line",
+    "activation": 14.174,
+    "label": 1
+   },
+   {
+    "text": ", granting them permission to form the Independent Self-[[G]]overning Trade Union",
+    "activation": 13.879,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N269",
+  "kind": "prose",
+  "cohens_d": -0.823,
+  "explain_contexts": [
+   {
+    "text": " combat operations. By World War II, both Allied and[[ A]]xis powers",
+    "activation": 7.39
+   },
+   {
+    "text": ". The height of raised rib edge 38 is limited by the[[ ther]]moforming",
+    "activation": 6.723
+   },
+   {
+    "text": " Ronald L. Department of Biology, Emory University,[[ Atl]]anta, Georgia",
+    "activation": 6.621
+   },
+   {
+    "text": " physiology; Mollusca; Nemata ([[N]]ematod",
+    "activation": 5.826
+   },
+   {
+    "text": "To understand the significance of contemporary investments in military aviation,[[ we]] must first appreciate",
+    "activation": 5.377
+   },
+   {
+    "text": " and environmental considerations into their development process. The provision of multiple[[ comp]]artments in",
+    "activation": 5.289
+   },
+   {
+    "text": " 4 of the container system may also be formed, through known[[ ther]]moforming",
+    "activation": 5.205
+   },
+   {
+    "text": " 4 of the container system can be molded, through known[[ ther]]moforming",
+    "activation": 4.732
+   },
+   {
+    "text": " focusing specifically on the role of air power in shaping U.[[S]]. foreign policy",
+    "activation": 4.606
+   },
+   {
+    "text": " and Perspectives\n\nIntroduction\n\nIn this section,[[ we]] will explore insights",
+    "activation": 4.582
+   },
+   {
+    "text": "ed by Logan-MoellerSpecial Effects,[[ Tut]]orial0",
+    "activation": 4.302
+   },
+   {
+    "text": " operations. By World War II, both Allied and A[[x]]is powers had",
+    "activation": 4.116
+   },
+   {
+    "text": ", the proliferation of unmanned aerial vehicles ([[U]]AVs)",
+    "activation": 4.081
+   },
+   {
+    "text": " of Air Supremacy\n\nIn this course unit,[[ we]] delve into the",
+    "activation": 3.995
+   },
+   {
+    "text": "_prog_name = lambda arg: os.path[[.]]basename(",
+    "activation": 3.892
+   }
+  ],
+  "holdout": [
+   {
+    "text": "\nWhen the Civil War broke out, both the Union ([[the]] North) and",
+    "activation": 7.712,
+    "label": 1
+   },
+   {
+    "text": " symptoms accompany frequent defecation, you shouldn\u2019t hesitate[[ to]] call your dog",
+    "activation": -0.16,
+    "label": 0
+   },
+   {
+    "text": " 2cm in length and have tuffs that are small[[ in]] colour, with",
+    "activation": -0.157,
+    "label": 0
+   },
+   {
+    "text": ".\n- Viral infections. Parvovirus and[[ dist]]emper always",
+    "activation": -0.455,
+    "label": 0
+   },
+   {
+    "text": " and grows up to 1 m in length.\nIt can[[ be]] found along the",
+    "activation": 0.098,
+    "label": 0
+   },
+   {
+    "text": " strides in this area is the Saratov State University[[ (]]SSU).",
+    "activation": 9.287,
+    "label": 1
+   },
+   {
+    "text": " the Union (the North) and the Confederacy ([[the]] South) needed",
+    "activation": 5.889,
+    "label": 1
+   },
+   {
+    "text": " impacts. The Saratov Scientific Research Institute of Agriculture ([[S]]NIAA",
+    "activation": 13.173,
+    "label": 1
+   },
+   {
+    "text": " such as stream, lake, or pond.\n\u201cCol[[on]]ization processes and",
+    "activation": -0.508,
+    "label": 0
+   },
+   {
+    "text": ", the Saratov Regional Center for Innovative Technologies ([[S]]RIT)",
+    "activation": 9.887,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N788",
+  "kind": "prose",
+  "cohens_d": -0.822,
+  "explain_contexts": [
+   {
+    "text": " Electric ones are faster but require batteries and careful handling so they[[ don]]'t chew",
+    "activation": 11.859
+   },
+   {
+    "text": " matter. Imagine trying to write with a blunt pen;[[ it]] wouldn't be",
+    "activation": 10.156
+   },
+   {
+    "text": " interactions. Active listening involves fully concentrating on what the other[[ person]] is saying,",
+    "activation": 10.038
+   },
+   {
+    "text": " a bright sunny day. That gives you an idea of what[[ it]] feels like for",
+    "activation": 9.599
+   },
+   {
+    "text": "\n\nTo train our model, we need a loss function[[ that]] measures how well",
+    "activation": 9.546
+   },
+   {
+    "text": " the slightest movement. Take into consideration the amount of time[[ it]] is going to",
+    "activation": 9.208
+   },
+   {
+    "text": " classes. For example, to define a symbol `x`,[[ we]] can use the",
+    "activation": 8.744
+   },
+   {
+    "text": "x` and `y` values and store the results in[[ a]] list called `",
+    "activation": 8.389
+   },
+   {
+    "text": "(x) = x^2 + x + 5`,[[ we]] can use the",
+    "activation": 8.377
+   },
+   {
+    "text": " model, we need a loss function that measures how well our[[ model]] is performing.",
+    "activation": 8.329
+   },
+   {
+    "text": " pencils, apply what[[ you]]'ve learned here",
+    "activation": 8.316
+   },
+   {
+    "text": " Remember, these tools need regular cleaning because graphite residue[[ can]] build up inside",
+    "activation": 8.252
+   },
+   {
+    "text": " It is important to tape down your baseplate so that[[ it]] will not move",
+    "activation": 8.178
+   },
+   {
+    "text": " logistic function. It can handle correlated features, but[[ it]] can be slower",
+    "activation": 8.033
+   },
+   {
+    "text": "\n\nwhere $P(y=1 | x)[[$]] is the probability",
+    "activation": 7.939
+   }
+  ],
+  "holdout": [
+   {
+    "text": "get(self.scheme_of(uri),[[ Def]]aultURIP",
+    "activation": -7.743,
+    "label": 0
+   },
+   {
+    "text": "The `value_iteration` method implements the value[[ it]]",
+    "activation": 11.419,
+    "label": 1
+   },
+   {
+    "text": ". (required)\n        :param str project_id:[[ User]] name and unique",
+    "activation": -5.724,
+    "label": 0
+   },
+   {
+    "text": " in 2010. Inspired by successful revolutions in Tun[[is]]ia and Egypt",
+    "activation": 0.79,
+    "label": 0
+   },
+   {
+    "text": ", encouraging everyone to contribute positively towards preserving our planet.\n[[\n]]Now that we",
+    "activation": 0.016,
+    "label": 0
+   },
+   {
+    "text": "\n### Value Iteration Algorithm\n\nThe value[[ it]]eration algorithm is",
+    "activation": 9.659,
+    "label": 1
+   },
+   {
+    "text": " there's an army of them eating away everything in sight,[[ it]] might be time",
+    "activation": 11.755,
+    "label": 1
+   },
+   {
+    "text": "-based food webs\n1. Decomposition processes\n[[2]]. Microb",
+    "activation": -0.059,
+    "label": 0
+   },
+   {
+    "text": " following the optimal policy.\n\nThe value[[ it]]eration algorithm is",
+    "activation": 11.084,
+    "label": 1
+   },
+   {
+    "text": "\u2019s loose stools cleared up within 24 hours,[[ it]]\u2019s safe",
+    "activation": 9.133,
+    "label": 1
+   }
+  ]
+ },
+ {
+  "id": "L9N237",
+  "kind": "prose",
+  "cohens_d": -0.808,
+  "explain_contexts": [
+   {
+    "text": ", but it actually happened during World War II in a campaign[[ called]] the Dod",
+    "activation": 36.139
+   },
+   {
+    "text": " islands since 1912. However, after Italy surrendered[[ to]] the Allies",
+    "activation": 33.189
+   },
+   {
+    "text": ", IL-2 Sturmovik: Battle[[ of]] Stalingrad",
+    "activation": 32.659
+   },
+   {
+    "text": " but it actually happened during World War II in a campaign called[[ the]] Dodec",
+    "activation": 31.456
+   },
+   {
+    "text": "s' historic flight in 1903, humanity rapidly progressed[[ towards]] developing increasingly sophisticated",
+    "activation": 29.628
+   },
+   {
+    "text": "ion of force to direct engagement in combat operations. Notably,[[ the]] advent of ste",
+    "activation": 28.857
+   },
+   {
+    "text": " islands back[[ from]] the Germans and",
+    "activation": 28.379
+   },
+   {
+    "text": " figures with a visual impairment was Helen Keller. Born[[ in]] 1880,",
+    "activation": 28.216
+   },
+   {
+    "text": " vessel until all other personnel had escaped safely. Acts[[ of]] courage like these",
+    "activation": 27.975
+   },
+   {
+    "text": " investment in high-tech weaponry.\n\nMoreover,[[ the]] proliferation of",
+    "activation": 27.24
+   },
+   {
+    "text": " only limited resources available, the British launched several attacks on some[[ of]] the major islands",
+    "activation": 27.224
+   },
+   {
+    "text": " managing difficult conversations. Consider Apple CEO Tim Cook's response[[ to]] allegations of",
+    "activation": 26.634
+   },
+   {
+    "text": " to achieve superiority through technological prowess.\n\n2.[[ The]] Role of Air",
+    "activation": 26.352
+   },
+   {
+    "text": ". However, after Italy surrendered to the Allies[[ in]] September 1943",
+    "activation": 26.349
+   },
+   {
+    "text": " army who wanted them to abandon their faith and customs. After[[ winning]] this incredible battle",
+    "activation": 26.077
+   }
+  ],
+  "holdout": [
+   {
+    "text": "ermes (Kermes vermilio). Each[[ material]] offers unique advantages",
+    "activation": 0.003,
+    "label": 0
+   },
+   {
+    "text": " be found along the North Atlantic coast, from Morocco[[ to]] Norway to",
+    "activation": 34.256,
+    "label": 1
+   },
+   {
+    "text": " during the American Civil War, which took place from 1861[[ to]] 1865.",
+    "activation": 33.388,
+    "label": 1
+   },
+   {
+    "text": " sown by Solidarity two decades earlier. Additionally,[[ the]] principles underlying Sol",
+    "activation": 29.218,
+    "label": 1
+   },
+   {
+    "text": " war. That's exactly what happened to many young people during[[ the]] American Civil War",
+    "activation": 32.378,
+    "label": 1
+   },
+   {
+    "text": " society. The collapse of communism in Eastern Europe, starting[[ with]] the fall of",
+    "activation": 32.697,
+    "label": 1
+   },
+   {
+    "text": " confections, allowing us to customize our celebrat[[ory]] goodies however",
+    "activation": -0.068,
+    "label": 0
+   },
+   {
+    "text": " with modest gatherings called \"kinderfeste,\" which[[ featured]] simple songs,",
+    "activation": 1.508,
+    "label": 0
+   },
+   {
+    "text": " SRIT provides resources and expertise necessary for turning novel ideas[[ into]] viable products and",
+    "activation": 1.244,
+    "label": 0
+   },
+   {
+    "text": " had been roasted over the fire in preparation for the Pass[[over]] meal",
+    "activation": -0.41,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N597",
+  "kind": "prose",
+  "cohens_d": -0.806,
+  "explain_contexts": [
+   {
+    "text": " topic: str\n        @param kwargs: Values associated with[[ the]] event\n        @",
+    "activation": 12.154
+   },
+   {
+    "text": " make sense of it all to identify the culprit.[[ In]] machine learning,",
+    "activation": 11.368
+   },
+   {
+    "text": "\n        @type kwargs: dict\n        \"\"\"\n        for cb[[ in]] self._connect",
+    "activation": 10.857
+   },
+   {
+    "text": ", guards):\n    \"\"\"Helper method that restores[[ the]] values encoded in",
+    "activation": 10.195
+   },
+   {
+    "text": " associated with the event\n        @type kwargs: dict\n        \"\"\"[[\n       ]] for cb",
+    "activation": 10.038
+   },
+   {
+    "text": " to discover!\n\nSo next time you pick up a[[ book]] penned",
+    "activation": 9.91
+   },
+   {
+    "text": " - A Joyful Jewish Holiday\n\nWelcome[[,]] Middle School Students",
+    "activation": 9.436
+   },
+   {
+    "text": " for an event topic.\n\n        @param topic: String[[ event]] name\n        @",
+    "activation": 9.265
+   },
+   {
+    "text": " and let's dive into this wonderful adventure together!\n\n[[In]] the beginning,",
+    "activation": 9.125
+   },
+   {
+    "text": "\n                connect_urls = []\n                for connect_url[[ in]] info['connect",
+    "activation": 8.629
+   },
+   {
+    "text": "\n    print(xx)\n```\n\nIn this[[ section]], we have",
+    "activation": 8.499
+   },
+   {
+    "text": "%s\" % connect_url)\n                    srv[[ =]] Srv",
+    "activation": 8.264
+   },
+   {
+    "text": "\n        Invokes callbacks for an event topic.\n\n        @[[param]] topic: St",
+    "activation": 8.135
+   },
+   {
+    "text": " Ethics - Understanding the Ten Commandments\n\nWelcome to[[ our]] journey through one",
+    "activation": 7.912
+   },
+   {
+    "text": " String event name\n        @type topic: str\n        @[[param]] kwargs: Val",
+    "activation": 7.827
+   }
+  ],
+  "holdout": [
+   {
+    "text": "ser(comment_json)\n                        for comment_json[[ in]] response_list",
+    "activation": 9.176,
+    "label": 1
+   },
+   {
+    "text": " life-threatening case of dehydration.In[[ my]] write-up",
+    "activation": 10.95,
+    "label": 1
+   },
+   {
+    "text": ", but it also creates memorable moments spent together.\n\n[[In]] conclusion, birth",
+    "activation": 9.221,
+    "label": 1
+   },
+   {
+    "text": " in an older than expected crowd. Because it's designed for[[ younger]] children, there",
+    "activation": -0.044,
+    "label": 0
+   },
+   {
+    "text": ".\nThe veterinarian will put your dog on IV[[ medication]] to help stop",
+    "activation": -1.891,
+    "label": 0
+   },
+   {
+    "text": " \\max_{a \\in A} \\left( \\[[sum]]_{s'",
+    "activation": -3.114,
+    "label": 0
+   },
+   {
+    "text": " they act out of a fantasy in which the intended outcome of[[ the]] action is the",
+    "activation": 9.615,
+    "label": 1
+   },
+   {
+    "text": " environmental sustainability. Their efforts contribute to food security, rural development[[,]] and overall wellbeing",
+    "activation": 0.556,
+    "label": 0
+   },
+   {
+    "text": "\n\n        comment_urls = []\n        for comment_id[[ in]] comment_ids",
+    "activation": 9.476,
+    "label": 1
+   },
+   {
+    "text": "IT provides resources and expertise necessary for turning novel ideas into viable[[ products]] and services,",
+    "activation": 0.069,
+    "label": 0
+   }
+  ]
+ },
+ {
+  "id": "L9N396",
+  "kind": "prose",
+  "cohens_d": -0.8,
+  "explain_contexts": [
+   {
+    "text": " intricate detailing. Experimenting with different levels of sharpness allows[[ for]] greater versatility",
+    "activation": 24.235
+   },
+   {
+    "text": " to connect your camera to a computer to see your images as[[ you]] go. However",
+    "activation": 21.534
+   },
+   {
+    "text": " within your drawings.\n\nRemember, art isn't only[[ about]] innate talent;",
+    "activation": 18.615
+   },
+   {
+    "text": " your pencils too quickly.\n\nNow, here's[[ how]] to use a",
+    "activation": 18.611
+   },
+   {
+    "text": " what it would be like to navigate the world without being able[[ to]] see? Many",
+    "activation": 17.653
+   },
+   {
+    "text": " wouldn't be much fun, right? Similarly, when drawing[[,]] especially if you",
+    "activation": 17.402
+   },
+   {
+    "text": " inside them.\n\nBut sometimes, no matter how well[[ we]] sharpen our",
+    "activation": 17.242
+   },
+   {
+    "text": "ils, apply what you've learned here, and let your[[ artistic]] journey begin!",
+    "activation": 17.095
+   },
+   {
+    "text": " over your strokes.\n\nThere are two main types[[ of]] sharpeners",
+    "activation": 17.048
+   },
+   {
+    "text": " if you want fine details or smooth lines, a sharp pencil[[ ensures]] precision and control",
+    "activation": 16.633
+   },
+   {
+    "text": "? They may sketch initial drafts with almost flat points[[ for]] broad strokes",
+    "activation": 16.563
+   },
+   {
+    "text": " independence. It is fast and works well with high-dimensional[[ data]], but it",
+    "activation": 15.869
+   },
+   {
+    "text": " you go. However, this blind method is difficult as you[[ cannot]] track your animation",
+    "activation": 15.822
+   },
+   {
+    "text": "vertebrates and their associated circulatory systems are very diverse[[ in]] structure and function",
+    "activation": 15.81
+   },
+   {
+    "text": "ue can build up inside them.\n\nBut sometimes,[[ no]] matter how well",
+    "activation": 15.77
+   }
+  ],
+  "holdout": [
+   {
+    "text": " Required('attr_2'): int})\n\n   [[ return]] [schema(",
+    "activation": -0.122,
+    "label": 0
+   },
+   {
+    "text": "ments directly onto the fiber surface, allowing them to penetrate[[ and]] bind through processes",
+    "activation": 21.316,
+    "label": 1
+   },
+   {
+    "text": "IParser)def cast(self, dataType[[):]]\n        \"\"\" Con",
+    "activation": -0.063,
+    "label": 0
+   },
+   {
+    "text": "ritivores within these dynamic and productive marine systems. As human[[ activities]] continue to ex",
+    "activation": 21.514,
+    "label": 1
+   },
+   {
+    "text": " by millennia. Early humans discovered that certain plants,[[ minerals]], and insects",
+    "activation": 20.105,
+    "label": 1
+   },
+   {
+    "text": "-acs](https://data.world/government/how[[-]]to-add",
+    "activation": -2.039,
+    "label": 0
+   },
+   {
+    "text": " forms like the Paithani saree. As modern[[ societies]] navigate complex challenges",
+    "activation": 25.091,
+    "label": 1
+   },
+   {
+    "text": " games that bring us together. Time. Retrieved from http://[[www]].time.",
+    "activation": -0.835,
+    "label": 0
+   },
+   {
+    "text": " `numPartitions` partitions.\n\n        >>> sc.parallelize([[[1]], 2,",
+    "activation": -0.056,
+    "label": 0
+   },
+   {
+    "text": "iles and weaving, particularly when considering the historical significance and[[ artistic]] value of the",
+    "activation": 21.864,
+    "label": 1
+   }
+  ]
+ }
+]

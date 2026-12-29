@@ -1,0 +1,30 @@
+{
+ "key": "detect_L8N669",
+ "model": "gpt-6.3-astra",
+ "reply": "{\"strong\":[1,6,7,8,10]}",
+ "parsed": {
+  "strong": [
+   1,
+   6,
+   7,
+   8,
+   10
+  ]
+ },
+ "usage": {
+  "input_tokens": 315,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "output_tokens": 36,
+  "output_tokens_details": {
+   "reasoning_tokens": 17
+  },
+  "total_tokens": 351
+ }
+}
