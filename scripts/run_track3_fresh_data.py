@@ -20,6 +20,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 import yaml
+from safetensors.torch import save_file
 
 from data.synthetic_tasks import StateTrackingDataset
 from model.config import ModelConfig
@@ -37,6 +38,8 @@ def main() -> None:
     ap.add_argument("--eval-every", type=int, default=500)
     ap.add_argument("--chunk-batches", type=int, default=50, help="batches generated per data refill")
     ap.add_argument("--out", default="results_track3/fresh_data.json")
+    ap.add_argument("--save-every", type=int, default=0, help="save a checkpoint every N steps (0 = never)")
+    ap.add_argument("--save-dir", default=None)
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path("configs/track3_state_tracking.yaml").read_text())
@@ -77,6 +80,12 @@ def main() -> None:
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), float(tc["grad_clip"]))
         opt.step()
+        if args.save_every and (step == 1 or step % args.save_every == 0):
+            sd = Path(args.save_dir); sd.mkdir(parents=True, exist_ok=True)
+            save_file({k: v.detach().cpu().contiguous() for k, v in model.state_dict().items()},
+                      str(sd / f"step_{step:06d}.safetensors"))
+            if step == 1:
+                (sd / "model_config.json").write_text(json.dumps(mcfg, indent=1))
         if step == 1 or step % args.eval_every == 0 or step == args.steps:
             tr_acc = float((logits[:, -1].argmax(-1) == yb).float().mean())
             by = breakdown(model, val, val_depths, dev)

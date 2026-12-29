@@ -102,3 +102,51 @@ Same 4-layer / 6-op model, optimiser and validation set as the sweep, but **ever
 - **Seed 42 escapes too**, at about step 13k, against about 7k for s43. Both seeds end at ≥ 0.995 validation accuracy. Depth 5 (14–18 questions) reaches 0.72–0.79.
 - Hops are learned strictly in order of depth after the escape.
 - **Final verdict:** 4 layers can do 6-op state tracking, including 4–5-hop answers. The original failure was memorisation plus a long, seed-dependent plateau.
+
+## 1.1c Hidden progress during the plateau (`scripts/hidden_progress_analysis.py`, `scripts/plot_hidden_progress.py`)
+
+Question: during the ~0.25 plateau, is the model improving in ways validation accuracy can't see?
+
+Setup:
+- Both fresh-data runs repeated for 16k steps, with a checkpoint every 250 steps (`--save-every 250`; checkpoints in `checkpoints_track3/hidden_progress_s{42,43}/`, not in git). Logs: `hidden_progress/train_s{42,43}.{json,log}`.
+- The reruns follow the original runs closely (s42 at 16k: val 0.547 against 0.55; s43: 0.94 against 0.91).
+- Escape (first checkpoint with depth-0 accuracy > 0.5): s43 at step 6,250, s42 at step 12,500.
+- Measured at each checkpoint (`hidden_progress/analysis_s{42,43}.json`, figure `figures/hidden_progress.png`):
+  - output behaviour on the validation set;
+  - answer loss by dependency depth;
+  - linear probes for every variable's current value, at the SEP after ops 0/2/4/6 and at the query position, after each block. The probes are trained on 4,000 fresh examples and tested on 2,000.
+  - CKA with the last checkpoint;
+  - weight norm;
+  - attention from the query position to the tokens that name the queried variable.
+
+| Plateau measure (step 500 → just before the escape) | s42 (500 → 11,250) | s43 (500 → 5,500) |
+|---|---|---|
+| Val accuracy | 0.242 → 0.252 | 0.246 → 0.252 |
+| Val answer loss (nats) | 2.170 → 2.038 | 2.173 → 2.056 |
+| Probability on any value currently held by a variable | 0.49 → 0.54 | 0.49 → 0.53 |
+| p(correct) / p(held values) | 0.298 → 0.306 | 0.299 → 0.304 |
+| Layer-0 attention, query → queried-variable tokens (best head) | **0.007 → 0.028** | 0.008 → 0.031 (step 4k) → 0.017 |
+| Weight norm | 38.7 → 47.9 | 38.7 → 41.0 |
+| CKA of the query-position residual with the last checkpoint | 0.36 → 0.40 | 0.15 → 0.15 |
+| Probe gain over random init, swapped values (any layer or position) | ≤ 0 | ≤ 0 |
+
+Findings:
+1. **The plateau is a "pick some value from the context" strategy.**
+   - About 78% of predictions are a value that some variable holds, but the model can't tell which variable was asked about. p(correct) / p(held values) stays at 0.30, chance among the ~3.3 distinct held values.
+   - That explains the 0.25 accuracy.
+   - Even depth-0 questions (variable never touched) score only ~0.22, so during the plateau the model does not look up the queried variable at all.
+2. **There is real but small hidden progress.**
+   - The loss falls by 0.12–0.13 nats while accuracy stays flat. Almost all of it comes from putting more probability on in-context values (0.49 → 0.54), not from choosing the right one.
+   - The weights keep moving: the weight norm grows by 24% in s42 despite weight decay.
+3. **The circuit that ends the plateau shows up early, as one attention head.**
+   - In layer 0, attention from the query position to the tokens naming the queried variable grows about 4× during s42's plateau (0.007 → 0.028).
+   - It then jumps (0.07 at 11.5k, 0.16 at 12k, 0.57 at 12.75k) about 750 steps before depth-0 accuracy moves. In s43 the jump comes about 500 steps before.
+   - This "find the queried variable" head is the precursor: once it forms, depth 0 is solved, then depths 1, 2, 3 in order.
+   - On its own the slow pre-jump rise is a weak signal: in s43 it rises to 0.03 and falls back to 0.017 before the jump.
+4. **No hidden state tracking.**
+   - Linear probes find no information about the variables' current values beyond what a random-initialisation model already gives, at any layer or position, at any point in the plateau.
+   - Even after the escape, the probes at the SEP positions don't improve, and at the query position they gain only ~0.09 (s43, layer 3).
+   - So the model never builds a running state as it reads the ops. It resolves the query backwards from the query position, which matches how depth is learned one hop at a time.
+5. **The representation doesn't move toward the solution during the plateau** (CKA with the final checkpoint is flat). It changes only after the escape.
+
+**Verdict:** the plateau is not completely flat underneath. Loss, weight norm and especially the variable-lookup attention head all move before accuracy does. But the progress is small and narrow: one attention pattern forming slowly and then all at once. It is not a hidden solution waiting to show. The lookup head is a usable early-warning signal, about 500–750 steps ahead. Caveat: the probes are linear and target all four variables, so they would miss non-linear or query-specific encodings.

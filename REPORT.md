@@ -45,7 +45,7 @@ Sources: `results/track1_comparison.json`; `results/followups/natural_text_copyi
 6. **Grokking (mod-97 addition)** generalises between steps 500 and 1000 using a sparse Fourier code. Ablating the top 5 frequencies drops validation accuracy from 1.00 to 0.016. Keeping only 8 frequencies retains 0.999 (§3.2).
 7. **State tracking:** the "serial depth barrier" explanation is refuted.
    - With 50k fixed samples, extra layers don't help, and with 6 ops the model fails even the questions that need no composition.
-   - With fresh data every step, the same 4-layer model **solves the task in both seeds**: validation 0.997 and 0.995 at 30k steps, with depths 0–4 at ≥ 0.96. Each seed first sits on a ~0.25 plateau of seed-dependent length (escape at about step 7k and 13k), then learns hops in order of depth (§3.1, §3.3).
+   - With fresh data every step, the same 4-layer model **solves the task in both seeds**: validation 0.997 and 0.995 at 30k steps, with depths 0–4 at ≥ 0.96. Each seed first sits on a ~0.25 plateau of seed-dependent length (escape at about step 7k and 13k), then learns hops in order of depth (§3.1, §3.3) The plateau hides a little progress: loss falls by about 0.13 nats, and a layer-0 head that finds the queried variable forms slowly, then jumps 500–750 steps before accuracy moves. Linear probes find no hidden running state (§3.4).
 8. **LLM-judged story quality** keeps rising from 12M to 100M tokens (2.08 → 3.02 of 5) while diagnostic accuracy is flat, and it ranks the 7 final models exactly by validation loss. 18m-modern is best (3.42; real TinyStories 4.38). Coherence and creativity are the weak axes. Track 2 neuron explanations predict held-out activations with 0.87 accuracy (§5).
 
 ---
@@ -185,6 +185,18 @@ Same 4-layer / 6-op model, but every batch is new: 30,000 steps × 256 = 7.68M u
 - After escaping, hops are learned strictly in order: depth 0, then 1, then 2, and so on, each a few thousand steps after the previous one.
 
 So the fixed-data failure was memorisation (50k samples, train 0.94 / val 0.15) plus a long, seed-dependent plateau. It was not a depth or capacity limit: 4 layers handle answers that need 4–5 dependency hops.
+
+### 3.4 What happens during the plateau
+
+Sources: `scripts/hidden_progress_analysis.py`, `results_track3/hidden_progress/`, `results_track3/README.md` §1.1c. Both seeds were rerun for 16k steps with a checkpoint every 250 steps.
+
+- **During the plateau the model picks some in-context value without knowing which variable was asked about.** About 78% of predictions are a value that some variable holds. p(correct) / p(held values) stays at chance (0.30), which gives the 0.25 accuracy. Even depth-0 questions score only ~0.22.
+- **There is small hidden progress.** Answer loss falls by 0.12–0.13 nats while accuracy is flat, almost entirely from more probability on in-context values. The weight norm grows by 24% (s42).
+- **One attention head is the leading indicator.** Layer-0 attention from the query to the queried variable's tokens grows about 4× during s42's plateau (0.007 → 0.028). It then jumps to 0.16–0.57, 500–750 steps before depth-0 accuracy moves, in both seeds. After that, depths 0, 1, 2… are solved in order.
+- **No hidden running state.** Linear probes for the variables' current values beat a random-initialisation model at no layer or position, before or after the escape. They gain only ~0.09 at the query position once the task is solved. The model resolves the query backwards; it does not track state as it reads.
+- CKA with the final checkpoint is flat throughout the plateau, so the representation reorganises only after the escape.
+
+![hidden progress](results_track3/figures/hidden_progress.png)
 
 ---
 
