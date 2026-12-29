@@ -1,6 +1,6 @@
 # Maritime TinyLM: CPU-Trained Small Language Models and How Their Circuits Form
 
-*DRAFT, 2026-12-29. Tracks 1 and 3 are complete. Track 2 (24M, 3-domain DiLoCo) is still training; its section is a placeholder. Track 4 has not been run.*
+*DRAFT, 2026-12-29. Tracks 1, 2 and 3 are complete. Track 4 has not been run.*
 
 All numbers below come from files in this repo. Each section names its source. Corrections to earlier claims are recorded in the [appendix](#appendix-corrected-and-negative-results).
 
@@ -9,6 +9,8 @@ All numbers below come from files in this repo. Each section names its source. C
 ## 1. Summary
 
 **Track 1: 7 models on TinyStories.** 3M–18M parameters; GPT-2 style vs RoPE+SwiGLU+RMSNorm; 3 seeds at 9M. All trained on CPU, with 15–16 developmental checkpoints each.
+
+**Track 2: one 24M model** (RoPE+SwiGLU+RMSNorm, 16k BPE) on cosmopedia / fineweb-edu / Python, trained with DiLoCo across 8 CPU VMs (360M tokens, §4).
 
 **Track 3: synthetic reasoning,** trained locally on the GPU.
 
@@ -36,6 +38,7 @@ Sources: `results/track1_comparison.json`; `results/followups/natural_text_copyi
    - All learn a weak, **gradually** emerging, order-dependent copying of *natural* text, about 0.15–0.18 nats (baseline L5H0 reaches 0.146 induction attention on natural text).
    - RoPE at 9M nearly eliminates it (0.06).
    - 18m-modern develops random-token induction *attention* (0.11) without any copying (§2.5).
+   - With code and web text (Track 2, 24M), order gain reaches 0.44 / 0.71 / 1.02 nats (cosmopedia / fineweb-edu / Python) and random-token induction attention reaches 0.28 (L8H2). Both grow gradually from about 130M tokens. Random-token copy accuracy is still only 0.004 at 360M tokens (§4).
 6. **Grokking (mod-97 addition)** generalises between steps 500 and 1000 using a sparse Fourier code. Ablating the top 5 frequencies drops validation accuracy from 1.00 to 0.016. Keeping only 8 frequencies retains 0.999 (§3.2).
 7. **State tracking:** the "serial depth barrier" explanation is refuted.
    - With 50k fixed samples, extra layers don't help, and with 6 ops the model fails even the questions that need no composition.
@@ -151,15 +154,51 @@ So the fixed-data failure was memorisation plus a long, seed-dependent optimisat
 
 ## 4. Track 2: 24M 3-domain DiLoCo (cosmopedia / fineweb-edu / Python)
 
-*Placeholder: training in progress (8 workers × 50 inner steps × 55 outer rounds = 360M tokens).*
+Sources: `results/track2/track2_eval.json`, `results/track2/eval.log`, `results/track2/figures/`; training log `runs/tinylm-25m-diloco/results_25m/diloco_metrics.jsonl` (not in git).
 
-Once it is downloaded, `scripts/eval_track2.py` will measure:
-- per-domain loss;
-- the random-token induction probe **and** the natural-text order-gain probe per domain, identical to Track 1 so the results can be compared directly;
-- code-vs-prose neuron and attention modularity;
-- sample generations.
+Setup:
+- Model: 23.99M parameters; 10 layers, d_model 384, 8 heads, d_ff 1024, RoPE + SwiGLU + RMSNorm, tied embeddings, 16k BPE, context 256.
+- Data mix: cosmopedia-v2 45%, fineweb-edu 35%, Python (CodeSearchNet) 20%; documents masked from each other.
+- DiLoCo: 8 workers × 50 inner steps (16,384 tokens/step) per outer round; outer Nesterov momentum (lr 0.7, momentum 0.9). 55 rounds = 360.4M tokens in 13.6 hours wall-clock. Final average worker loss 3.77.
+- Evaluation: 12 checkpoints (every 5 rounds) with the same probes as Track 1. Natural-text induction uses 128 held-out 100-token passages per domain.
 
-The key question is whether code and diverse data produce a random-token induction transition, and more order-dependent copying, than TinyStories did.
+### 4.1 Per-domain loss
+
+| Tokens | cosmopedia | fineweb-edu | Python |
+|---|---|---|---|
+| 33M | 5.47 | 6.11 | 5.68 |
+| 98M | 4.08 | 5.11 | 4.68 |
+| 197M | 3.53 | 4.68 | 4.12 |
+| 360M | **3.25** | **4.40** | **3.63** |
+
+Fineweb-edu, the most varied text, stays hardest. Different tokenizer and data, so these losses are not comparable with Track 1.
+
+### 4.2 Induction: stronger than TinyStories, still gradual, still no random-token copying
+
+| Tokens | Order gain: cosmo / fineweb / Python (nats) | Copy gain, Python | Random-token induction attn (head) | Prev-token attn | Random-token copy acc |
+|---|---|---|---|---|---|
+| 98M | 0.02 / 0.02 / −0.01 | 0.09 | 0.028 | 0.61 | 0.000 |
+| 131M | 0.06 / 0.06 / 0.02 | 0.15 | 0.043 (L8H2) | 0.65 | 0.000 |
+| 197M | 0.17 / 0.22 / 0.22 | 0.38 | 0.101 (L8H2) | 0.73 | 0.001 |
+| 262M | 0.32 / 0.48 / 0.65 | 0.80 | 0.190 (L8H2) | 0.80 | 0.0015 |
+| 360M | **0.44 / 0.71 / 1.02** | 1.15 | **0.277 (L8H2)** | 0.83 | **0.004** |
+
+- Order gain is 3–6× Track 1's 0.14–0.18 nats, and still rising at 360M tokens.
+- On Python, nearly all of the copy gain depends on order: 1.02 of 1.15 nats. On prose a larger share is word priming (cosmopedia: 0.44 of 0.76).
+- One head, L8H2, is the top induction head on random tokens and on natural text in all three domains (natural-text attention 0.16 / 0.21 / 0.30).
+- No phase transition: there is nothing until about 130M tokens, then a steady climb.
+- **Answer to the Track 1 question:** code and varied web text do create much more pressure for induction than TinyStories. A dedicated head forms (0.28 random-token attention, against at most 0.11 in Track 1). But within 360M tokens it does not become working random-token copying.
+
+### 4.3 Code vs prose modularity
+
+- MLP neurons with Cohen's d > 1 (Python) or < −1 (prose) appear only in the final layer: L9 has 1.17% Python and 0.39% prose specialists. Layer 5 has 0.1% prose; every other layer has 0%.
+- Mean |d| per layer is 0.08–0.12 in layers 0–7 and rises to about 0.29 in L9.
+- Strongest neurons: L9N545 (d = +1.25, Python) and L9N711 (d = −1.16, prose).
+- So the domains are mostly handled by shared neurons, and separation appears only right before the output.
+
+### 4.4 Generations at 360M tokens
+
+The samples have the shape of each domain but no coherence. "In physics, Newton's second law of motion states that the electrons of a radio emitted by a single cell can be re-certified by a proton…". The Python prompt (`def fibonacci…` plus a docstring) closes the code block after one line and continues as prose.
 
 ---
 
@@ -176,7 +215,7 @@ The key question is whether code and diverse data produce a random-token inducti
 | "MLP0 restores 0.893 of the logit diff", read as a circuit | **Artefact**: all-positions patching re-inserts the token embedding; also misaligned 35/200 unequal-length pairs | §2.3; `results/followups/README.md` §1 |
 | "Attention heads show redundancy/backup behaviour" | **Not supported**: no compensation; accuracy holds because of large margins | §2.4 |
 | "100M tokens never forms induction heads" | **Too strong**: only true for random tokens; natural-text induction exists and emerges gradually | §2.5 |
-| "TinyStories lacks pressure for general induction" (Track 1 analysis) | Holds for random tokens only | §2.5 |
+| "TinyStories lacks pressure for general induction" (Track 1 analysis) | **Partly confirmed**: with code and web text (Track 2), random-token induction attention reaches 0.28 and order gain 0.44–1.02 nats, but random-token copying still fails (0.004) | §2.5, §4.2 |
 | "Track 3B demonstrates the serial depth barrier" | **Refuted**: extra layers don't help, depth-0 questions fail, longer training memorises; with fresh data, 4 layers learns 6 ops (seed 43: 0.59 and rising) | §3.1, §3.3 |
 | "GPT-2 learned positions stay at 0.05–0.12 prev-token" | True on random tokens only; the baseline has a 0.31 prev-token head on real text | §2.2 |
 
@@ -191,3 +230,4 @@ The key question is whether code and diverse data produce a random-token inducti
 - For the 18m runs, loss and diagnostics in the summary table are reported at 147M tokens (end of training), but the checkpoint-based analyses (patching, copying, backup heads) use the last downloaded checkpoint, 125M tokens.
 - Narrative pairs also change the final token, so they partly test the last word itself.
 - Direct logit attribution covers only the direct path.
+- Track 2 is a single seed and a single size, so its comparison with Track 1 also changes the data, tokenizer, size and training method at once.

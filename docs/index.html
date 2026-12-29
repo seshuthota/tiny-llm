@@ -25,7 +25,7 @@
   <a href="#induction">Induction</a>
   <a href="#grokking">Grokking</a>
   <a href="#state">State tracking</a>
-  <a href="#next">Track 2 &amp; 4</a>
+  <a href="#track2">Track 2</a>
   <a href="#corrections">Corrections</a>
   <a href="#figures">Figures</a>
   <a href="#reproduce">Reproduce</a>
@@ -35,7 +35,7 @@
 <header class="hero" id="top">
   <div class="kicker">Research log · December 2026</div>
   <h1>Tiny language models trained on CPUs, and how their circuits form</h1>
-  <p class="lede">We trained seven small transformers (3M–18M parameters) on children's stories using only cloud CPUs, saved snapshots throughout training, and looked inside them. We also trained two synthetic-reasoning models on a laptop GPU. This page walks through what we found, with interactive charts built from the result files in the repo. It also covers several of our own earlier claims that did <em>not</em> survive closer tests.</p>
+  <p class="lede">We trained seven small transformers (3M–18M parameters) on children's stories, and a 24M model on web text and code, using only cloud CPUs, saved snapshots throughout training, and looked inside them. We also trained two synthetic-reasoning models on a laptop GPU. This page walks through what we found, with interactive charts built from the result files in the repo. It also covers several of our own earlier claims that did <em>not</em> survive closer tests.</p>
 </header>
 
 <main>
@@ -48,12 +48,12 @@
     <div class="card"><span class="big">~12M</span>tokens is where behaviour stops improving, even though loss keeps falling for another 88M tokens.</div>
     <div class="card"><span class="big">1 head</span>in the last 1–2 layers carries "what colour was the ball?" to the answer position. That arrives too late, which is why entity tracking fails.</div>
     <div class="card"><span class="big">0</span>backup heads. Models survive single-head ablation because their margins are large, not because other heads take over.</div>
-    <div class="card"><span class="big">0.15 nats</span>of order-dependent copying on natural text, emerging gradually. No model learns random-token copying.</div>
+    <div class="card"><span class="big">0.15 → 1.0 nats</span>of order-dependent copying: TinyStories models vs the 24M code-and-web model. It emerges gradually in both, and no model learns random-token copying.</div>
     <div class="card"><span class="big">8 of 48</span>Fourier frequencies run the mod-97 addition circuit. Removing the top 5 drops accuracy from 100% to 1.6%.</div>
     <div class="card warn"><span class="big">Refuted</span>the "serial depth barrier" story for state tracking. It was memorisation plus a long plateau; with fresh data, 4 layers learn it.</div>
     <div class="card warn"><span class="big">3</span>of our own early claims retracted: the MLP0 "circuit", "backup heads", and "no induction at all".</div>
   </div>
-  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b>, a 24M model trained on three domains with DiLoCo across 8 CPU workers, is still training. <b>Track 4</b> (LLM-judged evaluations) has not been run.</p>
+  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 CPU workers (360M tokens). <b>Track 4</b> (LLM-judged evaluations) has not been run.</p>
 </section>
 
 <!-- ============ SETUP ============ -->
@@ -310,11 +310,12 @@
   <div class="callout fix"><b class="t">Verdict: the depth-barrier explanation is refuted</b>4 layers <em>can</em> learn 6-operation state tracking. The original failure was memorisation of the fixed 50k examples, combined with a long optimisation plateau whose length depends on the seed. When the model does escape, it learns the hops in order of depth. Still open: whether seed 42 eventually escapes, and how far the deeper hops get with longer training.</div>
 </section>
 
-<!-- ============ NEXT ============ -->
-<section id="next">
-  <h2><span class="num">9</span>Still running and not yet started</h2>
-  <h3>Track 2: 24M model, 3 domains, DiLoCo <span class="badge wait">training</span></h3>
-  <p>A 24M modern model is being trained on cosmopedia, fineweb-edu and Python code, using <b>DiLoCo</b> across 8 CPU workers. Each worker takes 50 local optimiser steps, then the workers average their changes in one "outer" step. 55 outer rounds give 360M tokens. Because the workers only need to communicate once per round, cheap CPU VMs with slow networking can train one model together.</p>
+<!-- ============ TRACK 2 ============ -->
+<section id="track2">
+  <h2><span class="num">9</span>Track 2: a 24M model on code and web text</h2>
+  <p class="sub">10 layers, width 384, modern blocks, 16k BPE vocabulary. Trained on 45% cosmopedia, 35% fineweb-edu and 20% Python, using DiLoCo across 8 CPU VMs. 55 rounds, 360M tokens, 13.6 hours. <span class="badge done">finished</span></p>
+
+  <p><b>DiLoCo</b> lets cheap CPU machines with slow networking train one model together. Each of 8 workers takes 50 ordinary optimiser steps on its own data. A coordinator then averages how much each worker changed the weights and applies that as one "outer" step, with Nesterov momentum. The workers only talk once per round, about every 15 minutes, instead of after every step.</p>
   <div class="panel">
   <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 900 200" role="img" aria-label="DiLoCo diagram">
     <g font-size="12">
@@ -323,7 +324,43 @@
     </g>
   </svg></div>
   </div>
-  <p>Once it finishes, it will be evaluated with the same probes as Track 1: per-domain loss, random-token <em>and</em> natural-text induction, and code-vs-prose neuron modularity. The question is whether code and more varied text create the induction transition that TinyStories never did.</p>
+
+  <div class="cards">
+    <div class="card"><span class="big">1.02 nats</span>order gain on Python code: about 6× the TinyStories models' 0.14–0.18, and still rising at the end.</div>
+    <div class="card"><span class="big">0.28</span>random-token induction attention (head L8H2), against at most 0.11 in Track 1.</div>
+    <div class="card warn"><span class="big">0.004</span>random-token copy accuracy. The induction head is forming but still can't copy arbitrary sequences.</div>
+    <div class="card"><span class="big">~1%</span>of last-layer neurons specialise in code or prose. Every earlier layer has about 0%.</div>
+  </div>
+
+  <h3>Training and per-domain loss</h3>
+  <div class="panel">
+    <div class="chart"><canvas id="c-t2-loss"></canvas></div>
+    <figcaption>Solid lines: validation loss per domain at the 12 saved checkpoints. Dashed line: the workers' average training loss at every outer round. Fineweb-edu, the most varied text, stays the hardest. Python started harder than cosmopedia and ends close to it. These losses use a different tokenizer and different data from Track 1, so they can't be compared with TinyStories losses.</figcaption>
+  </div>
+
+  <h3>Induction: much stronger, still gradual</h3>
+  <p>We used exactly the same probes as Track 1: 128 held-out 100-token passages per domain under fresh / shuffled / repeat prefixes, plus the random-token probe.</p>
+  <div class="panel">
+    <div class="controls">Show:
+      <button data-t2="order_gain" class="on">Order gain (nats)</button>
+      <button data-t2="copy_gain">Copy gain (nats)</button>
+      <button data-t2="max_induction">Induction attention, natural text</button>
+      <button data-t2="random">Random-token probe</button>
+    </div>
+    <div class="chart"><canvas id="c-t2-ind"></canvas></div>
+    <figcaption id="t2-ind-cap"></figcaption>
+  </div>
+  <div class="callout"><b class="t">What this answers</b>We asked whether code and more varied text would create the induction transition TinyStories never did. Partly. Order-dependent copying is 3–6× stronger, and strongest on code, where almost all of the copy gain depends on order (1.02 of 1.15 nats). A random-token induction head (L8H2) grows steadily to 0.28 attention. But the growth is <b>gradual</b>: nothing until about 130M tokens, then a steady climb with no jump. And within 360M tokens it never turns into random-token copying (accuracy 0.004).</div>
+
+  <h3>Do neurons specialise in code vs prose?</h3>
+  <div class="panel">
+    <div class="chart short"><canvas id="c-t2-mod"></canvas></div>
+    <figcaption>Per MLP layer: the share of neurons that clearly prefer Python or prose (Cohen's d above +1 for Python, below −1 for prose), and the mean |d| across all neurons. Specialists appear only in the final layer (1.2% Python, 0.4% prose). The strongest ones are L9N545 (d = +1.25, Python) and L9N711 (d = −1.16, prose). Earlier layers handle both domains with shared neurons.</figcaption>
+  </div>
+
+  <h3>What it writes</h3>
+  <div class="panel" id="t2-gen"></div>
+
   <h3>Track 4: LLM-judged evaluation and automatic neuron labelling <span class="badge">not started</span></h3>
   <p>This is planned, and waits on a separate budget decision.</p>
 </section>
@@ -339,6 +376,7 @@
       <tr><td>"Attention heads show redundancy / backup behaviour"</td><td><b style="color:var(--bad)">Not supported</b></td><td>Ablation-and-compensation test: other heads change by −0.90 to +0.11. (§5)</td></tr>
       <tr><td>"100M tokens never forms induction heads"</td><td><b style="color:var(--accent-2)">Too strong</b></td><td>True for random tokens only. Natural-text order gain of 0.14–0.18 nats emerges gradually. (§6)</td></tr>
       <tr><td>"Track 3B demonstrates the serial depth barrier"</td><td><b style="color:var(--bad)">Refuted</b></td><td>More layers don't help, depth-0 questions fail, longer training memorises, and with fresh data 4 layers learn it. (§8)</td></tr>
+      <tr><td>"TinyStories lacks pressure for general induction"</td><td><b style="color:var(--accent-2)">Partly confirmed</b></td><td>With code and web text, random-token induction attention reaches 0.28 and natural-text order gain 0.44–1.02 nats, but copying of random tokens still fails (0.004). (§9)</td></tr>
       <tr><td>"GPT-2 learned positions stay at 0.05–0.12 previous-token attention"</td><td><b style="color:var(--accent-2)">Random tokens only</b></td><td>On real text the baseline has a 0.31 previous-token head (L3H4). (§3)</td></tr>
     </tbody>
   </table></div>
@@ -381,6 +419,10 @@ PYTHONPATH=. python scripts/run_track3_depth_sweep.py
 PYTHONPATH=. python scripts/run_track3_fresh_data.py --seed 43
 PYTHONPATH=. python scripts/analyze_track3_fourier.py
 
+# Track 2 evaluation (needs runs/tinylm-25m-diloco and data/artifacts_multidomain)
+PYTHONPATH=. python scripts/eval_track2.py --run-dir runs/tinylm-25m-diloco \
+    --config configs/tinylm_25m_diloco.yaml --data-dir data/artifacts_multidomain --out-dir results/track2
+
 # rebuild this site's data from results/
 python scripts/build_site_data.py</code></pre>
   <p>The full written report is in <a href="https://github.com/seshuthota/tiny-llm/blob/main/REPORT.md">REPORT.md</a>. The follow-up analyses are documented in <a href="https://github.com/seshuthota/tiny-llm/blob/main/results/followups/README.md">results/followups/README.md</a> and <a href="https://github.com/seshuthota/tiny-llm/blob/main/results_track3/README.md">results_track3/README.md</a>. Every chart on this page is drawn from <code>docs/data.js</code>, which <code>scripts/build_site_data.py</code> builds from those result files.</p>
@@ -389,7 +431,7 @@ python scripts/build_site_data.py</code></pre>
 </main>
 
 <footer>
-  Tiny LM research log · <a href="https://github.com/seshuthota/tiny-llm">github.com/seshuthota/tiny-llm</a> · Track 2 results will be added when training finishes.
+  Tiny LM research log · <a href="https://github.com/seshuthota/tiny-llm">github.com/seshuthota/tiny-llm</a>
 </footer>
 
 <div id="lightbox"><img alt=""></div>

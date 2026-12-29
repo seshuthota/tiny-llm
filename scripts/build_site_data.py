@@ -95,12 +95,41 @@ def main():
                              "by_depth": {k: v["acc"] for k, v in h["val_acc_by_dependency_depth"].items()}}
                             for h in d["history"]]
 
+    # Track 2 (24M, 3-domain DiLoCo)
+    t2p = REPO / "results/track2/track2_eval.json"
+    if t2p.exists():
+        t2 = json.load(open(t2p))
+        mod = t2["code_vs_prose_modularity"]
+        data["track2"] = {
+            "params": t2["num_parameters"],
+            "dev": [{"round": r["round_id"], "tokens": r["tokens"],
+                     "loss": {k: v["loss"] for k, v in r["domains"].items()},
+                     "rand_attn": r["induction"]["max_induction"], "rand_head": r["induction"]["top_induction_head"],
+                     "copy_acc": r["induction"]["copy_acc"], "prev_tok": r["induction"]["max_prev_token"],
+                     "nat": {k: {f: v[f] for f in ("order_gain", "copy_gain", "max_induction", "loss_repeat", "loss_bag", "loss_fresh")}
+                             for k, v in r["natural_induction"].items()}}
+                    for r in t2["developmental"]],
+            "modularity": mod["per_layer_mlp"],
+            "top_python_neurons": mod["top_python_neurons"][:5],
+            "top_prose_neurons": mod["top_prose_neurons"][:5],
+            "generations": t2["generations"],
+        }
+        mp = REPO / "runs/tinylm-25m-diloco/results_25m/diloco_metrics.jsonl"
+        if mp.exists():
+            data["track2"]["outer"] = [{"round": m["round_id"], "tokens": m["total_tokens"], "loss": r(m["avg_worker_loss"]),
+                                        "delta_norm": r(m["delta_norm"])} for m in jsonl(mp.relative_to(REPO))]
+        elif (DOCS / "data.js").exists():  # keep previously extracted outer-loop curve if the run dir is absent
+            prev = json.loads((DOCS / "data.js").read_text()[len("window.DATA = "):-2])
+            if "outer" in prev.get("track2", {}):
+                data["track2"]["outer"] = prev["track2"]["outer"]
+
     DOCS.mkdir(exist_ok=True)
     (DOCS / "data.js").write_text("window.DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
     figs = DOCS / "figures"
     figs.mkdir(exist_ok=True)
-    for f in (REPO / "results/figures").glob("*.png"):
-        shutil.copy2(f, figs / f.name)
+    for d in ("results/figures", "results/track2/figures"):
+        for f in (REPO / d).glob("*.png"):
+            shutil.copy2(f, figs / f.name)
     print("wrote", DOCS / "data.js", (DOCS / "data.js").stat().st_size, "bytes")
 
 

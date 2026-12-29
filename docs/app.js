@@ -317,6 +317,90 @@
   w += '<text x="450" y="196" text-anchor="middle" class="muted" font-size="11">domains: cosmopedia · fineweb-edu · Python, 55 outer rounds ≈ 360M tokens</text>';
   document.getElementById('diloco-workers').innerHTML = w;
 
+  /* ---------- §9 Track 2 ---------- */
+  if (D.track2) {
+    const T = D.track2;
+    const DOM = ['cosmopedia', 'fineweb', 'python'];
+    const DOMN = { cosmopedia: 'cosmopedia', fineweb: 'fineweb-edu', python: 'Python' };
+    const DOMC = { cosmopedia: '#0f6e8c', fineweb: '#8a5cb8', python: '#c2571a' };
+    const dev2 = T.dev.filter((r) => r.tokens > 0);
+    new Chart(document.getElementById('c-t2-loss'), {
+      type: 'line',
+      data: {
+        datasets: [
+          ...DOM.map((d) => ({ label: DOMN[d] + ' (val)', data: dev2.map((r) => ({ x: r.tokens, y: r.loss[d] })), borderColor: DOMC[d], backgroundColor: DOMC[d], borderWidth: 2.5, pointRadius: 3, tension: 0.2 })),
+          ...(T.outer ? [{ label: 'worker train loss (avg)', data: T.outer.map((r) => ({ x: r.tokens, y: r.loss })), borderColor: C.muted, borderDash: [5, 4], pointRadius: 0, borderWidth: 1.5, tension: 0.2 }] : []),
+        ],
+      },
+      options: {
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        scales: { x: { type: 'linear', title: { display: true, text: 'tokens seen' }, ticks: { callback: (v) => fmtTok(v) } }, y: { min: 3, max: 7, title: { display: true, text: 'loss (nats)' } } },
+        plugins: { tooltip: { callbacks: { title: (it) => fmtTok(it[0].parsed.x) + ' tokens' } } },
+      },
+    });
+
+    const T1BAND = 0.18;
+    const CAPS = {
+      order_gain: 'Order gain per domain: loss(shuffled prefix) − loss(exact repeat). The grey dashed line is the best TinyStories model (0.18 nats). All three domains rise steadily from about 130M tokens, and Python rises fastest.',
+      copy_gain: 'Copy gain per domain: loss(unrelated prefix) − loss(exact repeat), which includes plain word priming. On Python almost all of it depends on order (1.02 of 1.15 nats). On prose a larger share is priming.',
+      max_induction: 'Maximum induction attention (from the token after the first occurrence, one step ahead) on natural passages. The same head, L8H2, is the top head in all three domains.',
+      random: 'Random-token probe: the top induction head\'s attention grows steadily to 0.28 (Track 1 max: 0.11), and the previous-token head reaches 0.83. Copy accuracy (right axis) stays at 0.004.',
+    };
+    const t2c = new Chart(document.getElementById('c-t2-ind'), {
+      type: 'line', data: { datasets: [] },
+      options: {
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        scales: {
+          x: { type: 'linear', title: { display: true, text: 'tokens seen' }, ticks: { callback: (v) => fmtTok(v) } },
+          y: { title: { display: true, text: '' } },
+          y2: { display: false, position: 'right', min: 0, max: 0.05, grid: { display: false }, title: { display: true, text: 'copy accuracy' } },
+        },
+        plugins: { tooltip: { callbacks: { title: (it) => fmtTok(it[0].parsed.x) + ' tokens' } } },
+      },
+    });
+    function drawT2(k) {
+      const ds = [];
+      if (k === 'random') {
+        ds.push({ label: 'top induction head attention', data: T.dev.map((r) => ({ x: r.tokens, y: r.rand_attn })), borderColor: C.accent2, borderWidth: 3, pointRadius: 3, tension: 0.2 });
+        ds.push({ label: 'top previous-token head', data: T.dev.map((r) => ({ x: r.tokens, y: r.prev_tok })), borderColor: C.accent, borderWidth: 2, pointRadius: 2, tension: 0.2 });
+        ds.push({ label: 'random-token copy accuracy', data: T.dev.map((r) => ({ x: r.tokens, y: r.copy_acc })), borderColor: C.bad, borderDash: [4, 3], pointRadius: 2, yAxisID: 'y2' });
+        ds.push({ label: 'Track 1 max induction attention (0.11)', data: [{ x: 0, y: 0.11 }, { x: 360448000, y: 0.11 }], borderColor: C.muted, borderDash: [6, 4], pointRadius: 0, borderWidth: 1 });
+        t2c.options.scales.y.title.text = 'attention score'; t2c.options.scales.y2.display = true;
+      } else {
+        for (const d of DOM) ds.push({ label: DOMN[d], data: T.dev.map((r) => ({ x: r.tokens, y: r.nat[d][k] })), borderColor: DOMC[d], backgroundColor: DOMC[d], borderWidth: 2.5, pointRadius: 3, tension: 0.2 });
+        if (k === 'order_gain') ds.push({ label: 'best TinyStories model (0.18)', data: [{ x: 0, y: T1BAND }, { x: 360448000, y: T1BAND }], borderColor: C.muted, borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5 });
+        t2c.options.scales.y.title.text = k === 'max_induction' ? 'induction attention' : 'nats';
+        t2c.options.scales.y2.display = false;
+      }
+      t2c.data.datasets = ds; t2c.update();
+      document.getElementById('t2-ind-cap').textContent = CAPS[k];
+    }
+    drawT2('order_gain');
+    group('#track2 button[data-t2]', 't2', drawT2);
+
+    new Chart(document.getElementById('c-t2-mod'), {
+      type: 'bar',
+      data: {
+        labels: T.modularity.map((l) => 'L' + l.layer),
+        datasets: [
+          { label: 'Python-specialist neurons (%)', data: T.modularity.map((l) => +(l.python_specialist_frac * 100).toFixed(2)), backgroundColor: '#c2571a' },
+          { label: 'prose-specialist neurons (%)', data: T.modularity.map((l) => +(l.prose_specialist_frac * 100).toFixed(2)), backgroundColor: '#0f6e8c' },
+          { type: 'line', label: "mean |Cohen's d|", data: T.modularity.map((l) => l.mean_abs_cohens_d), borderColor: C.muted, pointRadius: 2, yAxisID: 'y2' },
+        ],
+      },
+      options: { scales: { y: { min: 0, title: { display: true, text: '% of neurons' } }, y2: { position: 'right', min: 0, grid: { display: false }, title: { display: true, text: "mean |d|" } } } },
+    });
+
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const PROMPTS = { python: 'def fibonacci(n: int) -> list[int]:\n    """Return the first n Fibonacci numbers."""', cosmopedia: "In physics, Newton's second law of motion states that", fineweb: 'The history of the printing press began' };
+    document.getElementById('t2-gen').innerHTML = DOM.map((d) => {
+      const g = T.generations[d] || '';
+      const p = PROMPTS[d];
+      const body = g.startsWith(p) ? `<b>${esc(p)}</b>${esc(g.slice(p.length))}` : esc(g);
+      return `<div style="margin-bottom:14px"><div style="font-family:-apple-system,sans-serif;font-weight:600;font-size:13px">${DOMN[d]}</div><pre style="white-space:pre-wrap;margin:4px 0 0">${body}</pre></div>`;
+    }).join('') + '<div class="caption">Prompt in bold, then the model’s continuation at 360M tokens. The text has the shape of the domain (headings, physics vocabulary, history phrasing) but no factual or logical coherence. The code prompt drifts into prose after one line.</div>';
+  }
+
   /* ---------- gallery ---------- */
   const FIGS = [
     ['loss_curve', 'Baseline 9M loss curve'], ['diagnostic_emergence', 'Diagnostic accuracy by category over training'],
@@ -326,6 +410,8 @@
     ['induction_prev_token_trajectories', 'Induction and previous-token score trajectories'], ['synthetic_induction_phase_transition', 'Random-token induction probe'],
     ['neuron_atlas', 'Neuron atlas summary'], ['track3_grokking_and_state_tracking', 'Track 3: grokking and state tracking'],
     ['track3_fourier_spectrum', 'Track 3: Fourier spectrum over training'], ['track3_depth_vs_hops', 'Track 3: depth sweep vs hops'],
+    ['track2_domain_scaling', 'Track 2: per-domain loss'], ['track2_natural_text_induction', 'Track 2: natural-text induction by domain'],
+    ['track2_induction_phase_transition', 'Track 2: random-token induction probe'], ['track2_code_vs_prose_modularity', 'Track 2: code vs prose modularity'],
   ];
   document.getElementById('gallery').innerHTML = FIGS.map(([f, cap]) => `<figure><img loading="lazy" src="figures/${f}.png" alt="${cap}"><figcaption>${cap}</figcaption></figure>`).join('');
   const lb = document.getElementById('lightbox');
