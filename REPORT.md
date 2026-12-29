@@ -1,6 +1,6 @@
 # Maritime TinyLM: CPU-Trained Small Language Models and How Their Circuits Form
 
-*DRAFT, 2026-12-29. All four tracks are complete.*
+*2026-12-29. All four tracks are complete.*
 
 All numbers below come from files in this repo. Each section names its source. Corrections to earlier claims are recorded in the [appendix](#appendix-corrected-and-negative-results).
 
@@ -209,7 +209,9 @@ Setup:
 
 Fineweb-edu, the most varied text, stays hardest. Different tokenizer and data, so these losses are not comparable with Track 1.
 
-### 4.2 Induction: stronger than TinyStories, still gradual, still no random-token copying
+![track2 domain scaling](results/track2/figures/track2_domain_scaling.png)
+
+### 4.2 Induction: stronger than TinyStories, still gradual, weak on uniform random tokens (see §4.5)
 
 | Tokens | Order gain: cosmo / fineweb / Python (nats) | Copy gain, Python | Random-token induction attn (head) | Prev-token attn | Random-token copy acc |
 |---|---|---|---|---|---|
@@ -223,7 +225,10 @@ Fineweb-edu, the most varied text, stays hardest. Different tokenizer and data, 
 - On Python, nearly all of the copy gain depends on order: 1.02 of 1.15 nats. On prose a larger share is word priming (cosmopedia: 0.44 of 0.76).
 - One head, L8H2, is the top induction head on random tokens and on natural text in all three domains (natural-text attention 0.16 / 0.21 / 0.30).
 - No phase transition: there is nothing until about 130M tokens, then a steady climb.
-- **Answer to the Track 1 question:** code and varied web text do create much more pressure for induction than TinyStories. A dedicated head forms (0.28 random-token attention, against at most 0.11 in Track 1). But within 360M tokens it does not become working random-token copying.
+- **Answer to the Track 1 question:** code and varied web text do create much more pressure for induction than TinyStories. A dedicated head forms (0.28 random-token attention, against at most 0.11 in Track 1). But within 360M tokens copying of uniform random tokens stays weak and unreliable: top-1 accuracy is 0.004, though the loss-based copy gain is 1.1–2.0 nats (§4.5).
+
+![track2 natural-text induction](results/track2/figures/track2_natural_text_induction.png)
+![track2 induction over training](results/track2/figures/track2_induction_phase_transition.png)
 
 ### 4.3 Code vs prose modularity
 
@@ -231,6 +236,8 @@ Fineweb-edu, the most varied text, stays hardest. Different tokenizer and data, 
 - Mean |d| per layer is 0.08–0.12 in layers 0–7 and rises to about 0.29 in L9.
 - Strongest neurons: L9N545 (d = +1.25, Python) and L9N711 (d = −1.16, prose).
 - So the domains are mostly handled by shared neurons, and separation appears only right before the output.
+
+![track2 modularity](results/track2/figures/track2_code_vs_prose_modularity.png)
 
 ### 4.4 Generations at 360M tokens
 
