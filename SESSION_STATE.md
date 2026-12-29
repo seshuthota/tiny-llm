@@ -47,9 +47,9 @@
     - *Item 3, MLP0:* `analyze_track1_circuits.py` (lines 184–189) replaces `mlp_post.0` at **every position**. That hands the swapped colour token back to the model, so it measures embedding restoration, not tracking. Position-specific patching gives MLP0 **0.83–0.95 at the swapped token and only 0.07–0.11 at the final position**. The late entity-mover head is the real finding: it carries the colour to the final position only in the last 1–2 layers.
     - *Item 2, induction:* the null result holds for **random tokens only**. On natural repeated text, baseline L5H0 reaches 0.146 induction attention and order-dependent copying gives ~0.15–0.18 nats in GPT-2-style models. Both grow gradually from 12M to 65M tokens, with no phase transition. Note that 9m-modern, despite its strong prev-token head, shows the *least* order-dependent copying (0.06).
 
-### Run 3 — Track 2: Flagship 24M 3-Domain DiLoCo (`tinylm-t2-*`) — **TRAINING DONE (55/55) & EVALUATED; VM SHUTDOWN UNVERIFIED**
+### Run 3 — Track 2: Flagship 24M 3-Domain DiLoCo (`tinylm-t2-*`) — **100% DONE, KILLED & EVALUATED**
 - **Training:** finished all **55/55 outer rounds = 360.45M tokens** in 13.6 h (final avg worker loss 3.765). Deliverables are downloaded to `runs/tinylm-25m-diloco/` (`checkpoints_25m/developmental/` 12 checkpoints, `results_25m/diloco_metrics.jsonl`, `coord.log`, `deliverables.tar.gz`; all gitignored).
-- **VMs:** whether the 8 workers (`tinylm-t2-w00..w07`) and the coordinator (`sbx-qevxzhezibgdrhsy`) were killed is **not yet confirmed**. On 2026-12-29 `maritime sandboxes list --json` timed out repeatedly: api.maritime.sh and maritime.sh were unreachable, while other sites loaded. `fleet_monitor.py` is no longer running locally.
+- **VMs:** confirmed gone on 2026-12-29: `maritime sandboxes list --json` returns **0 sandboxes** on the account (an earlier attempt that day timed out while Maritime was unreachable).
 - **Evaluation:** `scripts/eval_track2.py` has run → `results/track2/track2_eval.json`, `eval.log`, 4 figures. Write-up: `REPORT.md` §4 and the site (https://seshuthota.github.io/tiny-llm/#track2).
   - Val loss at 360M: cosmopedia 3.25 / fineweb-edu 4.40 / Python 3.63 (16k BPE; not comparable with Track 1).
   - Natural-text order gain: **0.44 / 0.71 / 1.02 nats**, 3–6× Track 1's 0.14–0.18, and still rising. It grows gradually from about 130M tokens.
@@ -75,7 +75,7 @@
 ---
 
 ## 3. Exact Next Steps When Resuming
-1. **Confirm all Track 2 VMs are killed** once Maritime is reachable: `maritime sandboxes list --json` must show no `tinylm-t2-*` or `sbx-qevxzhezibgdrhsy`. Kill any that remain. Never touch `autosim-weather-big`.
+1. ~~Confirm all Track 2 VMs are killed~~ **Done 2026-12-29: 0 sandboxes on the account.** Start no new paid cloud runs without the user's approval.
 2. **Optional Track 4:** auto-interpretability / LLM-judge story grading using the separate $50 AI-credit pool. Needs user approval.
 3. **Optional, $0 (local GPU):** longer (~30k-step) fresh-data state-tracking runs to see whether seed 42 escapes the plateau and how deep hops get. Track 2 follow-ups on the downloaded checkpoints: position-specific patching / ablation of L8H2, and whether random-token copying appears with longer sequences.
 4. **Final audit before Jan 2:** 0 running/paused project VMs; no secrets in the repo (git: https://github.com/seshuthota/tiny-llm, public).
