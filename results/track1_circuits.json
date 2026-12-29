@@ -1,0 +1,1600 @@
+{
+  "baseline-9m-s42": {
+    "developmental": [
+      {
+        "tokens": 0,
+        "checkpoint": "tokens_0000000000.safetensors",
+        "diag": {
+          "overall": 0.555,
+          "entity_tracking": 0.58,
+          "pronoun_resolution": 0.48,
+          "causal_continuation": 0.58,
+          "narrative_consistency": 0.58
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.010943536646664143,
+          "top_induction_head": "L0H7",
+          "max_prev_token": 0.010995335876941681,
+          "top_prev_token_head": "L2H1"
+        }
+      },
+      {
+        "tokens": 507904,
+        "checkpoint": "tokens_0000507904.safetensors",
+        "diag": {
+          "overall": 0.47,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.5,
+          "causal_continuation": 0.46,
+          "narrative_consistency": 0.32
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.010954289697110653,
+          "top_induction_head": "L0H7",
+          "max_prev_token": 0.010972885414958,
+          "top_prev_token_head": "L3H3"
+        }
+      },
+      {
+        "tokens": 1015808,
+        "checkpoint": "tokens_0001015808.safetensors",
+        "diag": {
+          "overall": 0.47,
+          "entity_tracking": 0.62,
+          "pronoun_resolution": 0.5,
+          "causal_continuation": 0.4,
+          "narrative_consistency": 0.36
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.010970154777169228,
+          "top_induction_head": "L0H7",
+          "max_prev_token": 0.010899728164076805,
+          "top_prev_token_head": "L3H7"
+        }
+      },
+      {
+        "tokens": 2015232,
+        "checkpoint": "tokens_0002015232.safetensors",
+        "diag": {
+          "overall": 0.535,
+          "entity_tracking": 0.42,
+          "pronoun_resolution": 0.74,
+          "causal_continuation": 0.5,
+          "narrative_consistency": 0.48
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.011113952845335007,
+          "top_induction_head": "L3H0",
+          "max_prev_token": 0.011482508853077888,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 4014080,
+        "checkpoint": "tokens_0004014080.safetensors",
+        "diag": {
+          "overall": 0.585,
+          "entity_tracking": 0.54,
+          "pronoun_resolution": 0.74,
+          "causal_continuation": 0.6,
+          "narrative_consistency": 0.46
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.011571906507015228,
+          "top_induction_head": "L2H3",
+          "max_prev_token": 0.029374362900853157,
+          "top_prev_token_head": "L1H6"
+        }
+      },
+      {
+        "tokens": 6012928,
+        "checkpoint": "tokens_0006012928.safetensors",
+        "diag": {
+          "overall": 0.68,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.96,
+          "causal_continuation": 0.6,
+          "narrative_consistency": 0.56
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.011707579717040062,
+          "top_induction_head": "L7H7",
+          "max_prev_token": 0.04684900864958763,
+          "top_prev_token_head": "L1H5"
+        }
+      },
+      {
+        "tokens": 8011776,
+        "checkpoint": "tokens_0008011776.safetensors",
+        "diag": {
+          "overall": 0.75,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.9,
+          "causal_continuation": 0.86,
+          "narrative_consistency": 0.64
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.011686651967465878,
+          "top_induction_head": "L7H4",
+          "max_prev_token": 0.06396177411079407,
+          "top_prev_token_head": "L2H5"
+        }
+      },
+      {
+        "tokens": 12009472,
+        "checkpoint": "tokens_0012009472.safetensors",
+        "diag": {
+          "overall": 0.84,
+          "entity_tracking": 0.7,
+          "pronoun_resolution": 0.92,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.74
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.014693059027194977,
+          "top_induction_head": "L7H4",
+          "max_prev_token": 0.0787988007068634,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 16007168,
+        "checkpoint": "tokens_0016007168.safetensors",
+        "diag": {
+          "overall": 0.805,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.92,
+          "causal_continuation": 0.9,
+          "narrative_consistency": 0.8
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.014209791086614132,
+          "top_induction_head": "L7H4",
+          "max_prev_token": 0.05195898562669754,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 25001984,
+        "checkpoint": "tokens_0025001984.safetensors",
+        "diag": {
+          "overall": 0.815,
+          "entity_tracking": 0.66,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.92,
+          "narrative_consistency": 0.68
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.0175319816917181,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.07665352523326874,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 35012608,
+        "checkpoint": "tokens_0035012608.safetensors",
+        "diag": {
+          "overall": 0.82,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.68
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.023383688181638718,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.11993014067411423,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 50003968,
+        "checkpoint": "tokens_0050003968.safetensors",
+        "diag": {
+          "overall": 0.845,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.9,
+          "narrative_consistency": 0.88
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.021931152790784836,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.06934034079313278,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 65011712,
+        "checkpoint": "tokens_0065011712.safetensors",
+        "diag": {
+          "overall": 0.87,
+          "entity_tracking": 0.66,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.92,
+          "narrative_consistency": 0.9
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.027354028075933456,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.09655982255935669,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 80003072,
+        "checkpoint": "tokens_0080003072.safetensors",
+        "diag": {
+          "overall": 0.86,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.94,
+          "narrative_consistency": 0.9
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.02568054385483265,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.07744801789522171,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 90013696,
+        "checkpoint": "tokens_0090013696.safetensors",
+        "diag": {
+          "overall": 0.87,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.98,
+          "narrative_consistency": 0.9
+        },
+        "induction": {
+          "copy_acc": 0.0009920635493472219,
+          "max_induction": 0.025121184065937996,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.07180187851190567,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 100000000,
+        "checkpoint": "tokens_0100000000.safetensors",
+        "diag": {
+          "overall": 0.86,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.94,
+          "narrative_consistency": 0.9
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.024233443662524223,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.06805859506130219,
+          "top_prev_token_head": "L2H7"
+        }
+      }
+    ],
+    "entity_patching": {
+      "n_pairs": 24,
+      "mean_clean_logit_diff": 0.3051515916983287,
+      "mean_corrupted_logit_diff": -0.6962722837924957,
+      "mlp_restoration": [
+        0.9712,
+        0.0759,
+        0.0331,
+        -0.0136,
+        0.0057,
+        0.0655,
+        0.0011,
+        0.0842
+      ],
+      "head_restoration": [
+        [
+          0.018,
+          0.0704,
+          0.0141,
+          0.0889,
+          0.0047,
+          0.0086,
+          0.068,
+          0.1761
+        ],
+        [
+          -0.013,
+          -0.0004,
+          0.005,
+          -0.0032,
+          0.002,
+          0.002,
+          0.0033,
+          0.0101
+        ],
+        [
+          -0.0013,
+          -0.02,
+          0.0015,
+          0.0029,
+          0.0015,
+          0.0042,
+          0.0039,
+          0.0001
+        ],
+        [
+          0.0091,
+          0.0012,
+          0.0078,
+          0.0357,
+          -0.0005,
+          -0.005,
+          0.0079,
+          -0.013
+        ],
+        [
+          -0.0215,
+          -0.0043,
+          -0.0135,
+          -0.0064,
+          -0.0058,
+          0.0013,
+          -0.0015,
+          0.0013
+        ],
+        [
+          0.0058,
+          0.0308,
+          0.0039,
+          0.0075,
+          -0.0033,
+          -0.0067,
+          0.0429,
+          0.0068
+        ],
+        [
+          -0.0048,
+          -0.0117,
+          0.0016,
+          0.6542,
+          -0.0031,
+          0.0159,
+          -0.0101,
+          -0.0008
+        ],
+        [
+          -0.0034,
+          0.0183,
+          0.0062,
+          0.0236,
+          0.1195,
+          0.0215,
+          0.0069,
+          0.0021
+        ]
+      ],
+      "top_5_heads": [
+        {
+          "head": "L6H3",
+          "restoration": 0.6542
+        },
+        {
+          "head": "L0H7",
+          "restoration": 0.1761
+        },
+        {
+          "head": "L7H4",
+          "restoration": 0.1195
+        },
+        {
+          "head": "L0H3",
+          "restoration": 0.0889
+        },
+        {
+          "head": "L0H1",
+          "restoration": 0.0704
+        }
+      ]
+    }
+  },
+  "t1-9m-modern": {
+    "developmental": [
+      {
+        "tokens": 0,
+        "checkpoint": "tokens_0000000000.safetensors",
+        "diag": {
+          "overall": 0.51,
+          "entity_tracking": 0.56,
+          "pronoun_resolution": 0.48,
+          "causal_continuation": 0.48,
+          "narrative_consistency": 0.52
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.01109278853982687,
+          "top_induction_head": "L7H1",
+          "max_prev_token": 0.011093190871179104,
+          "top_prev_token_head": "L5H7"
+        }
+      },
+      {
+        "tokens": 507904,
+        "checkpoint": "tokens_0000507904.safetensors",
+        "diag": {
+          "overall": 0.505,
+          "entity_tracking": 0.64,
+          "pronoun_resolution": 0.5,
+          "causal_continuation": 0.4,
+          "narrative_consistency": 0.48
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.012229659594595432,
+          "top_induction_head": "L7H2",
+          "max_prev_token": 0.014157705008983612,
+          "top_prev_token_head": "L6H6"
+        }
+      },
+      {
+        "tokens": 1015808,
+        "checkpoint": "tokens_0001015808.safetensors",
+        "diag": {
+          "overall": 0.52,
+          "entity_tracking": 0.72,
+          "pronoun_resolution": 0.5,
+          "causal_continuation": 0.36,
+          "narrative_consistency": 0.5
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.013892664574086666,
+          "top_induction_head": "L6H0",
+          "max_prev_token": 0.06314665079116821,
+          "top_prev_token_head": "L7H5"
+        }
+      },
+      {
+        "tokens": 2015232,
+        "checkpoint": "tokens_0002015232.safetensors",
+        "diag": {
+          "overall": 0.5,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.74,
+          "causal_continuation": 0.34,
+          "narrative_consistency": 0.32
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.019356124103069305,
+          "top_induction_head": "L5H5",
+          "max_prev_token": 0.24377834796905518,
+          "top_prev_token_head": "L0H6"
+        }
+      },
+      {
+        "tokens": 4014080,
+        "checkpoint": "tokens_0004014080.safetensors",
+        "diag": {
+          "overall": 0.695,
+          "entity_tracking": 0.76,
+          "pronoun_resolution": 0.98,
+          "causal_continuation": 0.58,
+          "narrative_consistency": 0.46
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.018348921090364456,
+          "top_induction_head": "L1H2",
+          "max_prev_token": 0.3759726285934448,
+          "top_prev_token_head": "L0H3"
+        }
+      },
+      {
+        "tokens": 6012928,
+        "checkpoint": "tokens_0006012928.safetensors",
+        "diag": {
+          "overall": 0.745,
+          "entity_tracking": 0.7,
+          "pronoun_resolution": 0.98,
+          "causal_continuation": 0.8,
+          "narrative_consistency": 0.5
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.015036887489259243,
+          "top_induction_head": "L7H1",
+          "max_prev_token": 0.3061918020248413,
+          "top_prev_token_head": "L6H7"
+        }
+      },
+      {
+        "tokens": 8011776,
+        "checkpoint": "tokens_0008011776.safetensors",
+        "diag": {
+          "overall": 0.785,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.96,
+          "narrative_consistency": 0.58
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.016048189252614975,
+          "top_induction_head": "L5H1",
+          "max_prev_token": 0.3704721927642822,
+          "top_prev_token_head": "L6H2"
+        }
+      },
+      {
+        "tokens": 12009472,
+        "checkpoint": "tokens_0012009472.safetensors",
+        "diag": {
+          "overall": 0.84,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.96,
+          "narrative_consistency": 0.8
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.01973028853535652,
+          "top_induction_head": "L7H1",
+          "max_prev_token": 0.3662237226963043,
+          "top_prev_token_head": "L6H2"
+        }
+      },
+      {
+        "tokens": 16007168,
+        "checkpoint": "tokens_0016007168.safetensors",
+        "diag": {
+          "overall": 0.815,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.9,
+          "narrative_consistency": 0.76
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.017342181876301765,
+          "top_induction_head": "L7H1",
+          "max_prev_token": 0.37702348828315735,
+          "top_prev_token_head": "L6H2"
+        }
+      },
+      {
+        "tokens": 25001984,
+        "checkpoint": "tokens_0025001984.safetensors",
+        "diag": {
+          "overall": 0.84,
+          "entity_tracking": 0.68,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.96,
+          "narrative_consistency": 0.72
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.023392092436552048,
+          "top_induction_head": "L0H0",
+          "max_prev_token": 0.39117783308029175,
+          "top_prev_token_head": "L4H4"
+        }
+      },
+      {
+        "tokens": 35012608,
+        "checkpoint": "tokens_0035012608.safetensors",
+        "diag": {
+          "overall": 0.87,
+          "entity_tracking": 0.64,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.98,
+          "narrative_consistency": 0.86
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.022039715200662613,
+          "top_induction_head": "L0H0",
+          "max_prev_token": 0.3762248754501343,
+          "top_prev_token_head": "L6H2"
+        }
+      },
+      {
+        "tokens": 50003968,
+        "checkpoint": "tokens_0050003968.safetensors",
+        "diag": {
+          "overall": 0.92,
+          "entity_tracking": 0.8,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.98,
+          "narrative_consistency": 0.9
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.02048029564321041,
+          "top_induction_head": "L7H1",
+          "max_prev_token": 0.3724499046802521,
+          "top_prev_token_head": "L4H4"
+        }
+      },
+      {
+        "tokens": 65011712,
+        "checkpoint": "tokens_0065011712.safetensors",
+        "diag": {
+          "overall": 0.93,
+          "entity_tracking": 0.88,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.94,
+          "narrative_consistency": 0.9
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.02150174230337143,
+          "top_induction_head": "L5H1",
+          "max_prev_token": 0.42078492045402527,
+          "top_prev_token_head": "L4H4"
+        }
+      },
+      {
+        "tokens": 80003072,
+        "checkpoint": "tokens_0080003072.safetensors",
+        "diag": {
+          "overall": 0.99,
+          "entity_tracking": 0.98,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.98,
+          "narrative_consistency": 1.0
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.02256646379828453,
+          "top_induction_head": "L7H0",
+          "max_prev_token": 0.41005951166152954,
+          "top_prev_token_head": "L4H4"
+        }
+      },
+      {
+        "tokens": 90013696,
+        "checkpoint": "tokens_0090013696.safetensors",
+        "diag": {
+          "overall": 0.95,
+          "entity_tracking": 0.84,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.98,
+          "narrative_consistency": 0.98
+        },
+        "induction": {
+          "copy_acc": 0.0009920635493472219,
+          "max_induction": 0.021102558821439743,
+          "top_induction_head": "L7H0",
+          "max_prev_token": 0.3981061577796936,
+          "top_prev_token_head": "L4H4"
+        }
+      }
+    ],
+    "entity_patching": {
+      "n_pairs": 24,
+      "mean_clean_logit_diff": 1.103527992963791,
+      "mean_corrupted_logit_diff": -0.21917552749315897,
+      "mlp_restoration": [
+        0.768,
+        0.2203,
+        0.1417,
+        0.1027,
+        0.0659,
+        0.0858,
+        0.1142,
+        0.0958
+      ],
+      "head_restoration": [
+        [
+          0.0872,
+          0.123,
+          0.0648,
+          0.034,
+          0.0209,
+          0.0529,
+          0.0883,
+          0.2476
+        ],
+        [
+          0.0018,
+          -0.0071,
+          -0.0056,
+          -0.0018,
+          -0.0134,
+          -0.002,
+          0.0392,
+          0.0247
+        ],
+        [
+          0.0258,
+          0.0584,
+          0.0966,
+          -0.0053,
+          0.0048,
+          0.061,
+          0.1158,
+          -0.0001
+        ],
+        [
+          -0.0103,
+          0.0011,
+          0.0608,
+          0.0531,
+          0.0037,
+          -0.0016,
+          0.0,
+          -0.0031
+        ],
+        [
+          -0.0025,
+          0.0038,
+          0.0084,
+          0.0091,
+          0.0183,
+          0.0071,
+          0.119,
+          0.003
+        ],
+        [
+          0.0142,
+          0.0207,
+          0.005,
+          0.0078,
+          0.1071,
+          0.0038,
+          -0.0227,
+          0.001
+        ],
+        [
+          0.0091,
+          -0.0062,
+          0.0043,
+          0.0033,
+          0.0033,
+          0.0053,
+          0.0099,
+          0.0054
+        ],
+        [
+          0.0564,
+          0.0141,
+          0.2766,
+          -0.0016,
+          -0.0021,
+          0.0649,
+          0.0032,
+          0.0009
+        ]
+      ],
+      "top_5_heads": [
+        {
+          "head": "L7H2",
+          "restoration": 0.2766
+        },
+        {
+          "head": "L0H7",
+          "restoration": 0.2476
+        },
+        {
+          "head": "L0H1",
+          "restoration": 0.123
+        },
+        {
+          "head": "L4H6",
+          "restoration": 0.119
+        },
+        {
+          "head": "L2H6",
+          "restoration": 0.1158
+        }
+      ]
+    }
+  },
+  "t1-18m": {
+    "developmental": [
+      {
+        "tokens": 0,
+        "checkpoint": "tokens_0000000000.safetensors",
+        "diag": {
+          "overall": 0.515,
+          "entity_tracking": 0.58,
+          "pronoun_resolution": 0.5,
+          "causal_continuation": 0.44,
+          "narrative_consistency": 0.54
+        },
+        "induction": {
+          "copy_acc": 0.0009920635493472219,
+          "max_induction": 0.010999737307429314,
+          "top_induction_head": "L1H5",
+          "max_prev_token": 0.011044027283787727,
+          "top_prev_token_head": "L7H1"
+        }
+      },
+      {
+        "tokens": 1015808,
+        "checkpoint": "tokens_0001015808.safetensors",
+        "diag": {
+          "overall": 0.425,
+          "entity_tracking": 0.4,
+          "pronoun_resolution": 0.5,
+          "causal_continuation": 0.48,
+          "narrative_consistency": 0.32
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.010947862640023232,
+          "top_induction_head": "L1H5",
+          "max_prev_token": 0.010970246978104115,
+          "top_prev_token_head": "L0H5"
+        }
+      },
+      {
+        "tokens": 2015232,
+        "checkpoint": "tokens_0002015232.safetensors",
+        "diag": {
+          "overall": 0.465,
+          "entity_tracking": 0.46,
+          "pronoun_resolution": 0.62,
+          "causal_continuation": 0.48,
+          "narrative_consistency": 0.3
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.0116102434694767,
+          "top_induction_head": "L1H0",
+          "max_prev_token": 0.011365407146513462,
+          "top_prev_token_head": "L4H4"
+        }
+      },
+      {
+        "tokens": 4014080,
+        "checkpoint": "tokens_0004014080.safetensors",
+        "diag": {
+          "overall": 0.655,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.92,
+          "causal_continuation": 0.6,
+          "narrative_consistency": 0.5
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.01218303944915533,
+          "top_induction_head": "L4H0",
+          "max_prev_token": 0.03154250606894493,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 8011776,
+        "checkpoint": "tokens_0008011776.safetensors",
+        "diag": {
+          "overall": 0.745,
+          "entity_tracking": 0.62,
+          "pronoun_resolution": 0.94,
+          "causal_continuation": 0.9,
+          "narrative_consistency": 0.52
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.012794881127774715,
+          "top_induction_head": "L8H7",
+          "max_prev_token": 0.09519877284765244,
+          "top_prev_token_head": "L2H7"
+        }
+      },
+      {
+        "tokens": 12009472,
+        "checkpoint": "tokens_0012009472.safetensors",
+        "diag": {
+          "overall": 0.795,
+          "entity_tracking": 0.7,
+          "pronoun_resolution": 0.88,
+          "causal_continuation": 0.92,
+          "narrative_consistency": 0.68
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.015075094066560268,
+          "top_induction_head": "L6H1",
+          "max_prev_token": 0.10503507405519485,
+          "top_prev_token_head": "L2H0"
+        }
+      },
+      {
+        "tokens": 16007168,
+        "checkpoint": "tokens_0016007168.safetensors",
+        "diag": {
+          "overall": 0.825,
+          "entity_tracking": 0.76,
+          "pronoun_resolution": 0.9,
+          "causal_continuation": 0.9,
+          "narrative_consistency": 0.74
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.013413338921964169,
+          "top_induction_head": "L8H4",
+          "max_prev_token": 0.049460750073194504,
+          "top_prev_token_head": "L2H0"
+        }
+      },
+      {
+        "tokens": 25001984,
+        "checkpoint": "tokens_0025001984.safetensors",
+        "diag": {
+          "overall": 0.845,
+          "entity_tracking": 0.72,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.96,
+          "narrative_consistency": 0.7
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.0166002344340086,
+          "top_induction_head": "L8H4",
+          "max_prev_token": 0.0761629045009613,
+          "top_prev_token_head": "L2H0"
+        }
+      },
+      {
+        "tokens": 35012608,
+        "checkpoint": "tokens_0035012608.safetensors",
+        "diag": {
+          "overall": 0.835,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.98,
+          "causal_continuation": 0.9,
+          "narrative_consistency": 0.86
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.016151659190654755,
+          "top_induction_head": "L8H4",
+          "max_prev_token": 0.07849154621362686,
+          "top_prev_token_head": "L2H0"
+        }
+      },
+      {
+        "tokens": 50003968,
+        "checkpoint": "tokens_0050003968.safetensors",
+        "diag": {
+          "overall": 0.875,
+          "entity_tracking": 0.68,
+          "pronoun_resolution": 0.98,
+          "causal_continuation": 0.9,
+          "narrative_consistency": 0.94
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.0175943486392498,
+          "top_induction_head": "L6H1",
+          "max_prev_token": 0.058057669550180435,
+          "top_prev_token_head": "L2H0"
+        }
+      },
+      {
+        "tokens": 65011712,
+        "checkpoint": "tokens_0065011712.safetensors",
+        "diag": {
+          "overall": 0.895,
+          "entity_tracking": 0.76,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.9,
+          "narrative_consistency": 0.92
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.017545945942401886,
+          "top_induction_head": "L6H1",
+          "max_prev_token": 0.039824776351451874,
+          "top_prev_token_head": "L2H0"
+        }
+      },
+      {
+        "tokens": 80003072,
+        "checkpoint": "tokens_0080003072.safetensors",
+        "diag": {
+          "overall": 0.935,
+          "entity_tracking": 0.82,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.96,
+          "narrative_consistency": 0.96
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.022106178104877472,
+          "top_induction_head": "L6H1",
+          "max_prev_token": 0.059524621814489365,
+          "top_prev_token_head": "L2H0"
+        }
+      },
+      {
+        "tokens": 100007936,
+        "checkpoint": "tokens_0100007936.safetensors",
+        "diag": {
+          "overall": 0.91,
+          "entity_tracking": 0.72,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.92
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.019598333165049553,
+          "top_induction_head": "L6H1",
+          "max_prev_token": 0.04339706152677536,
+          "top_prev_token_head": "L2H0"
+        }
+      },
+      {
+        "tokens": 125009920,
+        "checkpoint": "tokens_0125009920.safetensors",
+        "diag": {
+          "overall": 0.94,
+          "entity_tracking": 0.84,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.92
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.019589567556977272,
+          "top_induction_head": "L8H0",
+          "max_prev_token": 0.05317661911249161,
+          "top_prev_token_head": "L3H7"
+        }
+      }
+    ],
+    "entity_patching": {
+      "n_pairs": 24,
+      "mean_clean_logit_diff": 1.1429667671521504,
+      "mean_corrupted_logit_diff": -0.10605571170647939,
+      "mlp_restoration": [
+        0.985,
+        0.0241,
+        0.0411,
+        0.0635,
+        0.0374,
+        0.0396,
+        0.0377,
+        0.0346,
+        0.0319,
+        0.1012
+      ],
+      "head_restoration": [
+        [
+          0.0033,
+          0.0227,
+          0.1039,
+          0.0393,
+          0.0007,
+          0.1417,
+          0.0067,
+          0.0163
+        ],
+        [
+          0.0096,
+          -0.002,
+          -0.0011,
+          -0.0018,
+          -0.001,
+          -0.0029,
+          0.0033,
+          -0.0027
+        ],
+        [
+          0.0002,
+          0.0015,
+          -0.0045,
+          0.0007,
+          0.0044,
+          0.0014,
+          0.0,
+          -0.0017
+        ],
+        [
+          -0.0004,
+          -0.0022,
+          0.0029,
+          -0.0009,
+          0.0296,
+          0.0001,
+          0.0053,
+          0.0218
+        ],
+        [
+          0.0065,
+          0.0013,
+          -0.0065,
+          0.0049,
+          0.002,
+          0.0043,
+          -0.0109,
+          -0.0029
+        ],
+        [
+          0.0069,
+          -0.0026,
+          -0.0017,
+          -0.0293,
+          -0.0027,
+          -0.0064,
+          -0.0077,
+          0.0012
+        ],
+        [
+          -0.0005,
+          0.0159,
+          0.0,
+          -0.013,
+          -0.0096,
+          0.0044,
+          0.0031,
+          0.0085
+        ],
+        [
+          -0.0026,
+          -0.0057,
+          0.0215,
+          -0.0006,
+          0.0006,
+          0.0285,
+          -0.0056,
+          -0.0269
+        ],
+        [
+          0.6353,
+          0.0033,
+          0.0021,
+          0.0112,
+          0.0972,
+          0.0029,
+          -0.0008,
+          0.0242
+        ],
+        [
+          0.0031,
+          0.0861,
+          -0.0002,
+          -0.0192,
+          0.0046,
+          0.0246,
+          0.0041,
+          0.005
+        ]
+      ],
+      "top_5_heads": [
+        {
+          "head": "L8H0",
+          "restoration": 0.6353
+        },
+        {
+          "head": "L0H5",
+          "restoration": 0.1417
+        },
+        {
+          "head": "L0H2",
+          "restoration": 0.1039
+        },
+        {
+          "head": "L8H4",
+          "restoration": 0.0972
+        },
+        {
+          "head": "L9H1",
+          "restoration": 0.0861
+        }
+      ]
+    }
+  },
+  "t1-18m-modern": {
+    "developmental": [
+      {
+        "tokens": 0,
+        "checkpoint": "tokens_0000000000.safetensors",
+        "diag": {
+          "overall": 0.51,
+          "entity_tracking": 0.48,
+          "pronoun_resolution": 0.5,
+          "causal_continuation": 0.44,
+          "narrative_consistency": 0.62
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.011198400519788265,
+          "top_induction_head": "L9H3",
+          "max_prev_token": 0.011184721253812313,
+          "top_prev_token_head": "L6H3"
+        }
+      },
+      {
+        "tokens": 1015808,
+        "checkpoint": "tokens_0001015808.safetensors",
+        "diag": {
+          "overall": 0.48,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.5,
+          "causal_continuation": 0.48,
+          "narrative_consistency": 0.34
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.012039408087730408,
+          "top_induction_head": "L7H7",
+          "max_prev_token": 0.045055244117975235,
+          "top_prev_token_head": "L9H7"
+        }
+      },
+      {
+        "tokens": 2015232,
+        "checkpoint": "tokens_0002015232.safetensors",
+        "diag": {
+          "overall": 0.57,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.5,
+          "causal_continuation": 0.7,
+          "narrative_consistency": 0.48
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.015936128795146942,
+          "top_induction_head": "L5H6",
+          "max_prev_token": 0.2044612318277359,
+          "top_prev_token_head": "L9H7"
+        }
+      },
+      {
+        "tokens": 4014080,
+        "checkpoint": "tokens_0004014080.safetensors",
+        "diag": {
+          "overall": 0.725,
+          "entity_tracking": 0.76,
+          "pronoun_resolution": 0.98,
+          "causal_continuation": 0.6,
+          "narrative_consistency": 0.56
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.025627417489886284,
+          "top_induction_head": "L6H6",
+          "max_prev_token": 0.445884644985199,
+          "top_prev_token_head": "L0H2"
+        }
+      },
+      {
+        "tokens": 8011776,
+        "checkpoint": "tokens_0008011776.safetensors",
+        "diag": {
+          "overall": 0.805,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 0.96,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.66
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.02030906081199646,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.32834938168525696,
+          "top_prev_token_head": "L0H2"
+        }
+      },
+      {
+        "tokens": 12009472,
+        "checkpoint": "tokens_0012009472.safetensors",
+        "diag": {
+          "overall": 0.875,
+          "entity_tracking": 0.7,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.8
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.03342120349407196,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.324394553899765,
+          "top_prev_token_head": "L4H7"
+        }
+      },
+      {
+        "tokens": 16007168,
+        "checkpoint": "tokens_0016007168.safetensors",
+        "diag": {
+          "overall": 0.85,
+          "entity_tracking": 0.6,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.8
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.02582027018070221,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.33359163999557495,
+          "top_prev_token_head": "L5H6"
+        }
+      },
+      {
+        "tokens": 25001984,
+        "checkpoint": "tokens_0025001984.safetensors",
+        "diag": {
+          "overall": 0.92,
+          "entity_tracking": 0.8,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.88
+        },
+        "induction": {
+          "copy_acc": 0.0009920635493472219,
+          "max_induction": 0.02307947911322117,
+          "top_induction_head": "L5H0",
+          "max_prev_token": 0.48289093375205994,
+          "top_prev_token_head": "L4H7"
+        }
+      },
+      {
+        "tokens": 35012608,
+        "checkpoint": "tokens_0035012608.safetensors",
+        "diag": {
+          "overall": 0.86,
+          "entity_tracking": 0.52,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.92
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.03537633642554283,
+          "top_induction_head": "L6H3",
+          "max_prev_token": 0.4522134065628052,
+          "top_prev_token_head": "L4H7"
+        }
+      },
+      {
+        "tokens": 50003968,
+        "checkpoint": "tokens_0050003968.safetensors",
+        "diag": {
+          "overall": 0.925,
+          "entity_tracking": 0.74,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.96
+        },
+        "induction": {
+          "copy_acc": 0.0009920635493472219,
+          "max_induction": 0.041620638221502304,
+          "top_induction_head": "L6H3",
+          "max_prev_token": 0.6444658041000366,
+          "top_prev_token_head": "L4H7"
+        }
+      },
+      {
+        "tokens": 65011712,
+        "checkpoint": "tokens_0065011712.safetensors",
+        "diag": {
+          "overall": 0.905,
+          "entity_tracking": 0.82,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 0.96,
+          "narrative_consistency": 0.84
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.05434481427073479,
+          "top_induction_head": "L6H3",
+          "max_prev_token": 0.6130970120429993,
+          "top_prev_token_head": "L4H7"
+        }
+      },
+      {
+        "tokens": 80003072,
+        "checkpoint": "tokens_0080003072.safetensors",
+        "diag": {
+          "overall": 0.96,
+          "entity_tracking": 0.86,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 0.98
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.06861431896686554,
+          "top_induction_head": "L6H3",
+          "max_prev_token": 0.703338086605072,
+          "top_prev_token_head": "L4H7"
+        }
+      },
+      {
+        "tokens": 100007936,
+        "checkpoint": "tokens_0100007936.safetensors",
+        "diag": {
+          "overall": 0.98,
+          "entity_tracking": 0.92,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 1.0
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.06835038959980011,
+          "top_induction_head": "L6H3",
+          "max_prev_token": 0.6928669214248657,
+          "top_prev_token_head": "L4H7"
+        }
+      },
+      {
+        "tokens": 125009920,
+        "checkpoint": "tokens_0125009920.safetensors",
+        "diag": {
+          "overall": 0.975,
+          "entity_tracking": 0.9,
+          "pronoun_resolution": 1.0,
+          "causal_continuation": 1.0,
+          "narrative_consistency": 1.0
+        },
+        "induction": {
+          "copy_acc": 0.0,
+          "max_induction": 0.06770206987857819,
+          "top_induction_head": "L6H3",
+          "max_prev_token": 0.7157536149024963,
+          "top_prev_token_head": "L4H7"
+        }
+      }
+    ],
+    "entity_patching": {
+      "n_pairs": 24,
+      "mean_clean_logit_diff": 1.503821422656377,
+      "mean_corrupted_logit_diff": -0.7164107362429301,
+      "mlp_restoration": [
+        0.9435,
+        0.2144,
+        0.1471,
+        0.0901,
+        0.0365,
+        0.0442,
+        0.1016,
+        0.0499,
+        0.055,
+        0.0638
+      ],
+      "head_restoration": [
+        [
+          0.1625,
+          0.0473,
+          0.0248,
+          0.0251,
+          0.0494,
+          0.1058,
+          0.0468,
+          0.0286
+        ],
+        [
+          0.0079,
+          0.0039,
+          0.01,
+          0.0039,
+          -0.0005,
+          -0.0003,
+          0.0005,
+          -0.0046
+        ],
+        [
+          0.0156,
+          0.1123,
+          -0.01,
+          0.01,
+          0.0083,
+          0.0046,
+          0.0049,
+          0.0515
+        ],
+        [
+          0.002,
+          0.0018,
+          -0.003,
+          -0.0049,
+          0.0016,
+          0.0019,
+          0.0009,
+          -0.0023
+        ],
+        [
+          0.026,
+          -0.0026,
+          0.0003,
+          0.0104,
+          -0.0039,
+          0.0006,
+          0.0021,
+          0.0025
+        ],
+        [
+          0.0417,
+          -0.006,
+          -0.0008,
+          -0.0158,
+          -0.0117,
+          0.0073,
+          0.0056,
+          -0.0008
+        ],
+        [
+          -0.0021,
+          0.0006,
+          -0.0037,
+          0.0146,
+          0.0232,
+          0.0337,
+          0.0584,
+          0.0019
+        ],
+        [
+          0.0042,
+          0.009,
+          0.0236,
+          0.0052,
+          0.0429,
+          -0.0034,
+          0.4989,
+          0.0061
+        ],
+        [
+          0.0033,
+          0.0003,
+          0.0048,
+          0.0003,
+          -0.0036,
+          -0.0019,
+          0.0013,
+          -0.0006
+        ],
+        [
+          0.0065,
+          0.0279,
+          0.0027,
+          0.0098,
+          0.006,
+          0.0029,
+          0.0841,
+          0.0052
+        ]
+      ],
+      "top_5_heads": [
+        {
+          "head": "L7H6",
+          "restoration": 0.4989
+        },
+        {
+          "head": "L0H0",
+          "restoration": 0.1625
+        },
+        {
+          "head": "L2H1",
+          "restoration": 0.1123
+        },
+        {
+          "head": "L0H5",
+          "restoration": 0.1058
+        },
+        {
+          "head": "L9H6",
+          "restoration": 0.0841
+        }
+      ]
+    }
+  }
+}

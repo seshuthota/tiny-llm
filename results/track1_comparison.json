@@ -1,0 +1,156 @@
+[
+  {
+    "name": "baseline-9m-s42",
+    "checkpoint": "checkpoints/developmental/tokens_0100000000.safetensors",
+    "params": 8944128,
+    "tokens": 100000000,
+    "val_loss": 1.6892530284821987,
+    "diag_overall_acc": 0.86,
+    "diag_entity_acc": 0.6,
+    "diag_by_category": {
+      "entity_tracking": 0.6,
+      "pronoun_resolution": 1.0,
+      "causal_continuation": 0.94,
+      "narrative_consistency": 0.9
+    },
+    "synthetic_induction": {
+      "copy_acc": 0.0,
+      "max_induction": 0.023787086829543114,
+      "top_induction_head": "L5H0",
+      "max_prev_token": 0.06827541440725327,
+      "top_prev_token_head": "L2H7"
+    }
+  },
+  {
+    "name": "t1-3m",
+    "checkpoint": "runs/tinylm-t1-3m/checkpoints/developmental/tokens_0090013696.safetensors",
+    "params": 4638720,
+    "tokens": 98304000,
+    "val_loss": 1.790002278983593,
+    "diag_overall_acc": 0.885,
+    "diag_entity_acc": 0.78,
+    "diag_by_category": {
+      "entity_tracking": 0.78,
+      "pronoun_resolution": 1.0,
+      "causal_continuation": 0.9,
+      "narrative_consistency": 0.86
+    },
+    "synthetic_induction": {
+      "copy_acc": 0.0,
+      "max_induction": 0.029908133670687675,
+      "top_induction_head": "L4H1",
+      "max_prev_token": 0.1714763343334198,
+      "top_prev_token_head": "L1H4"
+    }
+  },
+  {
+    "name": "t1-9m-s101",
+    "checkpoint": "runs/tinylm-t1-9m-s101/checkpoints/developmental/tokens_0090013696.safetensors",
+    "params": 8944128,
+    "tokens": 98304000,
+    "val_loss": 1.6948406249284744,
+    "diag_overall_acc": 0.81,
+    "diag_entity_acc": 0.62,
+    "diag_by_category": {
+      "entity_tracking": 0.62,
+      "pronoun_resolution": 1.0,
+      "causal_continuation": 0.92,
+      "narrative_consistency": 0.7
+    },
+    "synthetic_induction": {
+      "copy_acc": 0.0,
+      "max_induction": 0.022188397124409676,
+      "top_induction_head": "L6H2",
+      "max_prev_token": 0.08979474753141403,
+      "top_prev_token_head": "L2H6"
+    }
+  },
+  {
+    "name": "t1-9m-s202",
+    "checkpoint": "runs/tinylm-t1-9m-s202/checkpoints/developmental/tokens_0090013696.safetensors",
+    "params": 8944128,
+    "tokens": 98304000,
+    "val_loss": 1.6989302076399326,
+    "diag_overall_acc": 0.93,
+    "diag_entity_acc": 0.8,
+    "diag_by_category": {
+      "entity_tracking": 0.8,
+      "pronoun_resolution": 1.0,
+      "causal_continuation": 1.0,
+      "narrative_consistency": 0.92
+    },
+    "synthetic_induction": {
+      "copy_acc": 0.0004960317746736109,
+      "max_induction": 0.02291513979434967,
+      "top_induction_head": "L7H0",
+      "max_prev_token": 0.09130115061998367,
+      "top_prev_token_head": "L2H1"
+    }
+  },
+  {
+    "name": "t1-9m-modern",
+    "checkpoint": "runs/tinylm-t1-9m-modern/checkpoints/developmental/tokens_0090013696.safetensors",
+    "params": 8986880,
+    "tokens": 98304000,
+    "val_loss": 1.6526385769248009,
+    "diag_overall_acc": 0.95,
+    "diag_entity_acc": 0.84,
+    "diag_by_category": {
+      "entity_tracking": 0.84,
+      "pronoun_resolution": 1.0,
+      "causal_continuation": 0.98,
+      "narrative_consistency": 0.98
+    },
+    "synthetic_induction": {
+      "copy_acc": 0.0004960317746736109,
+      "max_induction": 0.020500166341662407,
+      "top_induction_head": "L3H2",
+      "max_prev_token": 0.38970714807510376,
+      "top_prev_token_head": "L4H4"
+    }
+  },
+  {
+    "name": "t1-18m",
+    "checkpoint": "runs/tinylm-t1-18m/checkpoints/developmental/tokens_0125009920.safetensors",
+    "params": 15612160,
+    "tokens": 147456000,
+    "val_loss": 1.5605428591370583,
+    "diag_overall_acc": 0.94,
+    "diag_entity_acc": 0.84,
+    "diag_by_category": {
+      "entity_tracking": 0.84,
+      "pronoun_resolution": 1.0,
+      "causal_continuation": 1.0,
+      "narrative_consistency": 0.92
+    },
+    "synthetic_induction": {
+      "copy_acc": 0.0,
+      "max_induction": 0.020193567499518394,
+      "top_induction_head": "L6H1",
+      "max_prev_token": 0.05425046384334564,
+      "top_prev_token_head": "L3H7"
+    }
+  },
+  {
+    "name": "t1-18m-modern",
+    "checkpoint": "runs/tinylm-t1-18m-modern/checkpoints/developmental/tokens_0125009920.safetensors",
+    "params": 15904320,
+    "tokens": 147456000,
+    "val_loss": 1.5229499489068985,
+    "diag_overall_acc": 0.975,
+    "diag_entity_acc": 0.9,
+    "diag_by_category": {
+      "entity_tracking": 0.9,
+      "pronoun_resolution": 1.0,
+      "causal_continuation": 1.0,
+      "narrative_consistency": 1.0
+    },
+    "synthetic_induction": {
+      "copy_acc": 0.0,
+      "max_induction": 0.06636305153369904,
+      "top_induction_head": "L6H3",
+      "max_prev_token": 0.7197800278663635,
+      "top_prev_token_head": "L4H7"
+    }
+  }
+]

@@ -1,0 +1,48 @@
+experiment:
+  name: "maritime-tinylm-25m-diloco"
+  seed: 42
+  hf_repo_id: ""
+
+model:
+  vocab_size: 16384
+  n_layer: 10
+  d_model: 384
+  n_head: 8
+  d_ff: 1024
+  seq_len: 256
+  dropout: 0.0
+  tie_embeddings: true
+  eos_token_id: 0
+  norm_type: "rmsnorm"
+  pos_emb_type: "rope"
+  mlp_type: "swiglu"
+  use_bias: false
+
+data:
+  artifacts_dir: "data/artifacts_multidomain"
+  doc_masking: true
+  domains:
+    cosmopedia_v2: 0.45
+    fineweb_edu: 0.35
+    python_csn: 0.20
+
+diloco:
+  num_workers: 8
+  inner_steps: 50
+  outer_lr: 0.7
+  outer_momentum: 0.9
+  total_outer_rounds: 55  # 8 workers * 50 steps * 16384 tok = 6.55M tok/round -> ~360M tokens
+
+training:
+  tokens_per_update: 16384
+  micro_batch_size: 16  # 16 * 256 * 4 DDP ranks = 16384 tokens/update in grad_accum=1
+  lr: 7.0e-4
+  min_lr: 7.0e-5
+  warmup_steps: 200
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  precision: "fp32"
+  checkpoints_dir: "checkpoints_25m"
+  results_dir: "results_25m"

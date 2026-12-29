@@ -1,0 +1,26 @@
+step      1 | batch loss 3.476 acc 0.000 | val 0.062 | d0=0.05 d1=0.07 d2=0.06 d3=0.05 d4=0.03
+step    500 | batch loss 2.174 acc 0.219 | val 0.246 | d0=0.20 d1=0.33 d2=0.20 d3=0.17 d4=0.13
+step   1000 | batch loss 2.123 acc 0.250 | val 0.239 | d0=0.20 d1=0.31 d2=0.20 d3=0.15 d4=0.14
+step   1500 | batch loss 2.210 acc 0.207 | val 0.234 | d0=0.19 d1=0.31 d2=0.19 d3=0.16 d4=0.14
+step   2000 | batch loss 1.992 acc 0.262 | val 0.245 | d0=0.22 d1=0.32 d2=0.20 d3=0.17 d4=0.16
+step   2500 | batch loss 2.070 acc 0.250 | val 0.236 | d0=0.18 d1=0.30 d2=0.21 d3=0.14 d4=0.16
+step   3000 | batch loss 2.099 acc 0.227 | val 0.244 | d0=0.21 d1=0.32 d2=0.20 d3=0.17 d4=0.16
+step   3500 | batch loss 2.002 acc 0.277 | val 0.237 | d0=0.18 d1=0.32 d2=0.18 d3=0.18 d4=0.14
+step   4000 | batch loss 2.081 acc 0.266 | val 0.251 | d0=0.17 d1=0.34 d2=0.21 d3=0.16 d4=0.14
+step   4500 | batch loss 2.068 acc 0.254 | val 0.253 | d0=0.16 d1=0.34 d2=0.22 d3=0.17 d4=0.11
+step   5000 | batch loss 2.079 acc 0.227 | val 0.256 | d0=0.19 d1=0.34 d2=0.21 d3=0.17 d4=0.14
+step   5500 | batch loss 2.046 acc 0.250 | val 0.252 | d0=0.16 d1=0.34 d2=0.20 d3=0.19 d4=0.16
+step   6000 | batch loss 2.050 acc 0.211 | val 0.268 | d0=0.35 d1=0.34 d2=0.21 d3=0.15 d4=0.16
+step   6500 | batch loss 1.986 acc 0.273 | val 0.291 | d0=0.69 d1=0.32 d2=0.21 d3=0.17 d4=0.14
+step   7000 | batch loss 2.012 acc 0.309 | val 0.310 | d0=0.79 d1=0.34 d2=0.21 d3=0.18 d4=0.16
+step   7500 | batch loss 1.874 acc 0.320 | val 0.335 | d0=1.00 d1=0.36 d2=0.21 d3=0.17 d4=0.16
+step   8000 | batch loss 1.778 acc 0.441 | val 0.370 | d0=1.00 d1=0.43 d2=0.22 d3=0.18 d4=0.16
+step   8500 | batch loss 1.644 acc 0.402 | val 0.420 | d0=0.99 d1=0.50 d2=0.28 d3=0.20 d4=0.18
+step   9000 | batch loss 1.451 acc 0.457 | val 0.469 | d0=0.97 d1=0.59 d2=0.32 d3=0.20 d4=0.14
+step   9500 | batch loss 1.443 acc 0.473 | val 0.489 | d0=0.99 d1=0.64 d2=0.31 d3=0.20 d4=0.19
+step  10000 | batch loss 1.452 acc 0.473 | val 0.495 | d0=0.94 d1=0.66 d2=0.31 d3=0.22 d4=0.19
+step  10500 | batch loss 1.345 acc 0.469 | val 0.519 | d0=0.97 d1=0.70 d2=0.32 d3=0.22 d4=0.20
+step  11000 | batch loss 1.199 acc 0.547 | val 0.550 | d0=1.00 d1=0.74 d2=0.36 d3=0.21 d4=0.19
+step  11500 | batch loss 1.110 acc 0.590 | val 0.572 | d0=0.93 d1=0.78 d2=0.38 d3=0.25 d4=0.14
+step  12000 | batch loss 1.102 acc 0.582 | val 0.586 | d0=1.00 d1=0.82 d2=0.36 d3=0.24 d4=0.15
+wrote results_track3/fresh_data_s43.json; training samples identical to a val sample: 0

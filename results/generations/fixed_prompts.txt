@@ -1,0 +1,83 @@
+=== 0.0M tokens (tokens_0000000000.safetensors, step 0) ===
+PROMPT: Once upon a time, there was a little fox who lived in a forest
+  GREEDY:  obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe obe tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax
+  SAMPLE(T=0.8):  woke candy Ray scenery horizon woke firef cherished Will perm Yes object having�rr playground examined raccoon Beeorable soil horizon fogau embarrass screwdri pastry seat Em recessshe snowfl snowfl earthqu "ometimesRe instruments colours sausages adventure Bamb Bamb confl ber horri fighting gracefullyuriesSad drivingfish© spices spices travell travellbage protNickorable snort dra bugsOkeline DollyKeep pic toddlerstairs headingfiailted Willairy anything reveal cash Be
+PROMPT: The little girl found a shiny key on the path.
+  GREEDY:  prot prot prot prot prot prot gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully gracefully res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res res
+  SAMPLE(T=0.8):  nest prot ill replace thread chefs br watching Along allowing spraysomeday suffering overheard fits patient tableace rulefused hose colouredFredHotte Sally stickers revealed bridges00 became mil nicest tent borrow rats Have Sir pedaling pedaling pedaling 2 spid Evaddy medic otters Patches Beeunchedplease Friends reads Olive reappeared c attached attached birdhouse effort drop sides sparkle means Take trap strawberry ser faithWhich sides yoga� oppos team team reveal haven leaf
+
+=== 6.0M tokens (tokens_0006012928.safetensors, step 367) ===
+PROMPT: Once upon a time, there was a little fox who lived in a forest
+  GREEDY: . One day, he went to the forest and saw a big, big, and a little boy. He was very happy and wanted to play with his friends.
+
+The boy was very happy and said, "I'm sorry, I can I have a new friend." The boy was very happy and said, "I can't play with my friends."
+
+The little boy was happy
+  SAMPLE(T=0.8): . One day, he saw a big, colourful bird in the air. It was a lot of trees, and the water lived in the air and had fun. The bee was very happy and went inside to play.
+
+One day, the little boy saw a friendly cat. He wanted to go to the bird, but he started to eat the pond. It was a big, and the
+PROMPT: The little girl found a shiny key on the path.
+  GREEDY:  She was so excited to see the world. She was so excited to see the world.
+
+The little girl was so excited to see the world. She was so she could see the world. She was so she could see the world. She was so she could see the world.
+
+The little girl was so she was so happy and she went to the world. She had a special
+  SAMPLE(T=0.8):  She said, "What are you doing?" her brother said, "Why are you doing?"
+
+Her mom said, "Yes, I don't want to play?" Her mom smiled and said, "Yes, I can!"
+
+The mommy said, "Let's go up here."
+
+The girl was happy and started walking around the park. She said, "Yes, let
+
+=== 25.0M tokens (tokens_0025001984.safetensors, step 1526) ===
+PROMPT: Once upon a time, there was a little fox who lived in a forest
+  GREEDY: . The fox was very hungry and wanted to eat some honey. But the fox was too small and he couldn't reach the honey. The fox was sad and didn't know how to get the honey.
+
+The fox tried to reach the honey, but it was too high. The fox was sad and didn't know how to get the honey. But then, the fox had an idea.
+  SAMPLE(T=0.8): . One sunny day, the fox made a mistake. He was very sad because he wanted to play with his friends. He asked his friend, the owl, "No way because I can't let you play with me anymore." The owl agreed and the fox used his strong body to help him.
+
+Together, the fox and the bear played together all day and had a lot of fun.
+PROMPT: The little girl found a shiny key on the path.
+  GREEDY:  She was so excited! She ran to the door and opened it. Inside, she found a shiny key. She was so happy and she hugged it tightly.
+
+The little girl was so happy that she hugged the key tightly. She was so happy that she hugged it tightly and thanked it for being so special.
+
+The little girl and the key were so happy that she hugged it tightly
+  SAMPLE(T=0.8):  She said, "What are you made with this key?"
+
+Her mom smiled and said, "That's an amazing key. I found it in the distance and I was very proud of you. But you must always remember to open it and open it when you open it."
+
+The little girl smiled back and hugged her mom. They drove off, and the little girl felt very happy
+
+=== 50.0M tokens (tokens_0050003968.safetensors, step 3052) ===
+PROMPT: Once upon a time, there was a little fox who lived in a forest
+  GREEDY: . The fox was very happy and loved to explore the forest. One day, the fox was walking through the forest when he saw a big, scary wolf. The wolf was very scared and ran away.
+
+The fox was very scared and didn't know what to do. He tried to hide, but the wolf was too fast. The fox was very brave and tried to run away, but
+  SAMPLE(T=0.8): . One sunny day, he went on a walk in the forest and found a great big tree. The little fox was very happy and wanted to take a nap. So, he hopped and lay down on the blanket and closed his eyes. 
+
+Suddenly, a bird appeared in front of him. He said, "That bird wants a nap!" The little fox looked scared, but he knew he
+PROMPT: The little girl found a shiny key on the path.
+  GREEDY:  She was so excited to see what was inside. She opened it and found a treasure chest. She was so happy! She opened it and found a treasure chest full of gold coins. She was so happy and couldn't wait to show her friends. She ran home with the treasure and showed it to her mom.
+
+Her mom was so proud of her. She said, "That was a
+  SAMPLE(T=0.8):  She was so happy!
+
+The little girl was happy that she was going to tell her parents what she had done. She quickly put the key in the pocket and continued looking at all the fun things she had done. 
+
+The little girl stayed with her toys all day, watching the wonderful things she had done that day. ⏎ 
+
+=== 100.0M tokens (tokens_0100000000.safetensors, step 6103) ===
+PROMPT: Once upon a time, there was a little fox who lived in a forest
+  GREEDY: . The fox was very happy and loved to explore the forest. One day, the fox saw a big, scary bear. The fox wanted to eat the fox, but the fox was too scared. The fox tried to run away, but the fox was too fast. The fox was very angry and chased the fox away. The fox was sad and went back home. The end. ⏎ 
+  SAMPLE(T=0.8): . One sunny day, he went on a walk in the forest and found a big, green carrot. The fox was very happy and started to eat the carrot. But then, he saw a big, juicy carrot and tried to eat it. But the carrot was too big and he couldn't reach it.
+
+The fox felt guilty for scaring the rabbit, so he decided to keep playing with
+PROMPT: The little girl found a shiny key on the path.
+  GREEDY:  She was so excited! She picked it up and held it in her hands. She was so happy!
+
+The little girl kept the key in her pocket and kept it safe. She kept it safe and never let it go. She was so proud of her special key. ⏎ 
+  SAMPLE(T=0.8):  She said, "What is this key?" She was excited and decided to open it. As she opened it, she found a note inside. It said, "No, don't open it! It belongs to me." 
+
+The little girl was scared, but she kept determined. She put the key in her pocket and unlocked the door. Inside, she found a room full of toys and

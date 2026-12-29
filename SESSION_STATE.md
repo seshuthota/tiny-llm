@@ -1,0 +1,84 @@
+# Maritime TinyLM — Live Session State & Handoff Snapshot
+
+*Last updated: 2026-12-28 (local repo: `/home/curious/Documents/hermes-projects/maritime-tiny-llm`)*
+
+---
+
+## 1. Billing & Credit Status
+- **Account:** `curiousechoes27@gmail.com` (`growth` plan, `canceling`, credits expire **Jan 2**).
+- **Compute Credits:** **`$29.26` used of `$100.00`** (`~ $70.74` remaining); confirmed **`blocked: false`** past `$20` (`capCents: 2000` is unused trial field only).
+- **Local GPU:** **NVIDIA GeForce RTX 5060 Laptop GPU (8 GB VRAM)** available via `.venv-gpu` (`torch==2.16.0+cu132`, CUDA 13.2) — `.venv` remains untouched (`torch==2.16.0+cpu`, `tokenizers==0.23.3`) for Maritime CPU parity.
+- **AI Credits:** Separate **$50.00** pool (reserved for Track 4 auto-interpretability / LLM-judge story grading).
+- **Mandatory rules:** Always tell the user cost before starting new paid cloud runs; never touch unrelated `autosim-weather-big`; always use `OMP_WAIT_POLICY=PASSIVE` + `--ddp-ranks 4 --threads 3` (fp32, `doc_masking=true`); keep Maritime VMs awake via `scripts/fleet_monitor.py` (60-min idle timer); never commit/print `DILOCO_TOKEN`, `HF_TOKEN`, or `MARITIME_API_KEY`; kill all VMs before Jan 2.
+
+---
+
+## 2. Program Status Across All Tracks
+
+### Run 1 — Baseline 9M (`maritime-tinylm-v1`) — **100% DONE & KILLED**
+- **Config:** `configs/tinylm_9m.yaml` (`8.94M` params, 8L/256d/8H GPT-2, 100M TinyStories tokens, seed 42).
+- **Results (all local & verified):**
+  - Final `val_loss = 1.6893`, `val_perplexity = 5.42`.
+  - 16 developmental checkpoints in `checkpoints/developmental/` (`0M → 100M`).
+  - Full Phase 3 interpretability in `results/` (`developmental_eval.jsonl`, `activation_patching.json`, `ablations.json`, `attention_taxonomy.json`, `neuron_atlas.json`, `generations/`, 7 PNG figures in `results/figures/`).
+  - Final 200-pair diagnostic accuracy: **`0.86` overall** (`entity_tracking 0.60`, `pronoun_resolution 1.00`, `causal_continuation 0.94`, `narrative_consistency 0.90`).
+  - **Key scientific findings:**
+    1. **MLP Layer 0** restores `0.893` of clean-vs-corrupted logit diff; attention heads (`L5H1 +0.173`, `L6H3 +0.145`, `L0H7 +0.142`) show redundancy/backup behavior on single-head ablation.
+    2. **Synthetic `[seg][seg]` induction probe** (`results/synthetic_induction_probe.json`, `results/figures/synthetic_induction_phase_transition.png`): **`MaxInduct = 0.0266` (`L5H0`), `CopyAcc = 0.0000`** across all 16 checkpoints — 100M tokens of TinyStories with learned pos emb **never forms general random-token induction heads**!
+  - **⚠️ CORRECTIONS (2026-12-28 follow-ups — details in `results/followups/README.md`):**
+    1. *Finding 1 is an artefact.* MLP0 restores 0.94 when patched **only at the swapped token**, but only 0.11 at the final position. It acts as an extended embedding, not a circuit. Phase 3's all-positions patch also misaligns 35/200 pairs whose clean and corrupted prompts have different token lengths. Corrected story: entity (colour) information reaches the final position only in the **last 1–2 layers via one head** (L6H3 / L7H6 / L7H0 across seeds 42/101/202), which explains the entity-tracking failure. Pronoun information moves during layers 3–6. Same layout across seeds, different heads. "Backup heads" remains untested.
+    2. *Finding 2 is too strong.* On **natural** repeated text, L5H0 reaches 0.146 induction attention (above the 0.12 threshold), and order-dependent copying gives about 0.17 nats. Both grow **gradually** from 12M to 65M tokens, with no phase transition. Random-token copying stays at 0 in all 7 Track 1 models. 18m-modern gets random-token induction *attention* of 0.11 but copy accuracy 0.000. RoPE at 9m reduces order-dependent copying (0.06).
+
+### Run 2 — Track 1: 6-Model Scaling & Modern-Arch Sweep (`tinylm-t1-*`) — **100% DONE, KILLED & ANALYZED**
+- All 6 VMs finished, downloaded to `runs/`, and killed (`0` Track 1 VMs running).
+- **Full 7-model comparison (`scripts/compare_track1.py` → `results/track1_comparison.json`, `results/figures/track1_comparison.png`):**
+  - `baseline-9m-s42` (`8.94M`): `val_loss = 1.6893`, `diag = 0.86`, `entity = 0.60`, `MaxInduct = 0.024 (L5H0)`, `CopyAcc = 0.0000`.
+  - `t1-3m` (`4.64M`): `val_loss = 1.7900`, `diag = 0.89`, `entity = 0.78`, `MaxInduct = 0.030 (L4H1)`, `CopyAcc = 0.0000`.
+  - `t1-9m-s101` (`8.94M`): `val_loss = 1.6948`, `diag = 0.81`, `entity = 0.62`, `MaxInduct = 0.022 (L6H2)`, `CopyAcc = 0.0000`.
+  - `t1-9m-s202` (`8.94M`): `val_loss = 1.6989`, `diag = 0.93`, `entity = 0.80`, `MaxInduct = 0.023 (L7H0)`, `CopyAcc = 0.0005`.
+  - `t1-9m-modern` (`8.99M`, RoPE+SwiGLU+RMSNorm): `val_loss = 1.6526`, `diag = 0.95`, `entity = 0.84`, `MaxInduct = 0.021 (L3H2)`, `CopyAcc = 0.0005`.
+  - `t1-18m` (`15.61M`, GPT-2): `val_loss = 1.5605`, `diag = 0.94`, `entity = 0.84`, `MaxInduct = 0.020 (L6H1)`, `CopyAcc = 0.0000`.
+  - `t1-18m-modern` (`15.90M`, RoPE+SwiGLU+RMSNorm): `val_loss = 1.5229`, `diag = 0.97`, `entity = 0.90`, `MaxInduct = 0.066 (L6H3)`, `CopyAcc = 0.0000`.
+- **Deep-dive developmental & causal circuit analysis (`scripts/analyze_track1_circuits.py` → `results/track1_circuits.json`, `results/figures/track1_developmental_curves.png`, `results/figures/track1_circuit_comparison.png`):**
+  1. **RoPE unlocks Stage-1 Previous-Token Heads (`0.40–0.72`) within 2M–4M tokens**, whereas GPT-2 learned pos emb stays at `0.05–0.12` (`t1-18m-modern L4H7 = 0.716`, `t1-9m-modern L4H4 = 0.398` vs `baseline-9m L2H7 = 0.068`, `t1-18m L3H7 = 0.053`).
+  2. **Stage-2 Induction-Head Null Result:** Even with a `0.716` prev-token head, TinyStories lacks the distributional pressure to trigger general copy/induction heads (`CopyAcc = 0.0000`).
+  3. **Entity-tracking causal circuits:** All 4 models rely on **MLP Layer 0** (`+0.77` to `+0.99` restoration) + a dominant late entity-mover head (`L6H3 +0.65`, `L8H0 +0.64`, `L7H6 +0.50`, or distributed `L7H2 +0.28 / L0H7 +0.25`).
+  - **⚠️ Caveat on items 2–3 (see `results/followups/README.md`):**
+    - *Item 3, MLP0:* `analyze_track1_circuits.py` (lines 184–189) replaces `mlp_post.0` at **every position**. That hands the swapped colour token back to the model, so it measures embedding restoration, not tracking. Position-specific patching gives MLP0 **0.83–0.95 at the swapped token and only 0.07–0.11 at the final position**. The late entity-mover head is the real finding: it carries the colour to the final position only in the last 1–2 layers.
+    - *Item 2, induction:* the null result holds for **random tokens only**. On natural repeated text, baseline L5H0 reaches 0.146 induction attention and order-dependent copying gives ~0.15–0.18 nats in GPT-2-style models. Both grow gradually from 12M to 65M tokens, with no phase transition. Note that 9m-modern, despite its strong prev-token head, shows the *least* order-dependent copying (0.06).
+
+### Run 3 — Track 2: Flagship 24M 3-Domain DiLoCo (`tinylm-t2-*`) — **RUNNING (Round 8 / 55)**
+- **Live training:** **Round 8 / 55** (`52.43M / 360.4M` tokens), all 8 workers (`tinylm-t2-w00..w07`) + coordinator (`sbx-qevxzhezibgdrhsy`) running; `scripts/fleet_monitor.py --prefix tinylm-t2- --interval 900` active locally.
+- **Evaluation suite READY & TESTED (`scripts/eval_track2.py`, `tests/test_eval_track2.py`):**
+  - Supports `--device auto` (uses CUDA on RTX 5060 via `.venv-gpu` or CPU via `.venv`).
+  - Evaluates per-domain val loss/PPL (`val_cosmopedia.bin`, `val_fineweb.bin`, `val_python.bin`), developmental `[seg][seg]` induction phase transition, code-vs-prose MLP neuron Cohen's d & attention entropy modularity, and 3-domain sample generations + 3 figures.
+
+### Track 3 — Synthetic Reasoning & Grokking — **100% DONE LOCALLY ON RTX 5060 ($0 CLOUD COST)**
+- **Track 3A — Modular Addition mod-97 (`results_track3/grokking_mod97/metrics.jsonl`, `checkpoints_track3/grokking_mod97/`):**
+  - Textbook grokking phase transition: memorizes at step 200 (`tr_acc=1.000`, `va_acc=0.268`), **groks at step 1,000–1,200** (`va_acc = 0.998 → 1.000`) as top-5 DFT embedding energy jumps `0.118 → 0.407 → 0.695` peak!
+- **Track 3B — 6-Op Symbolic State Tracking (`results_track3/state_tracking/metrics.jsonl`, `checkpoints_track3/state_tracking/`):**
+  - 4-layer RoPE+SwiGLU hits a **~24% validation ceiling** (vs `6.25%` chance) and overfits (`tr_acc = 0.414`, `va_acc = 0.198`), cleanly demonstrating the serial depth barrier (`n_ops=6 > n_layer=4`) without scratchpad tokens.
+  - **⚠️ Caveat (2026-12-29, `results_track3/README.md`, `results_track3/depth_sweep.json`):** the depth-barrier reading is **refuted** by the depth sweep (2 seeds per configuration).
+    - At 6 ops, **2/4/6/8 layers all reach 0.19–0.22 validation accuracy**, so even n_layer ≥ n_ops fails.
+    - The model also fails **depth-0** questions (answer = the variable's initial value, nothing to compose): 0.15–0.20, versus 1.00 with 2–4 ops.
+    - Training 3× longer memorises: train 0.94, validation 0.15.
+    - This points to a data/optimisation failure (50k fixed samples), not a depth limit.
+    - With 2–4 ops, accuracy falls with each extra dependency hop (3 ops: 1.00 / 0.87 / 0.48 / 0.20).
+    - **Fresh-data control** (`results_track3/fresh_data_s{42,43}.json`): with a new batch every step, 4 layers / 6 ops **escapes the plateau** in seed 43 (validation 0.59 at 12k steps and rising; depth-0 1.00, depth-1 0.82). Seed 42 is still at 0.25. So the failure is memorisation plus a seed-dependent plateau, not depth.
+- **Figure:** `results/figures/track3_grokking_and_state_tracking.png` (generated via `scripts/plot_track3.py`).
+- **Tests:** `.venv/bin/pytest -q` → **13 passed in 7.16s** (0 warnings).
+
+---
+
+## 3. Exact Next Steps When Resuming
+1. **Monitor Track 2 (`24M` 3-Domain DiLoCo)** until `round_id == 55` (`done: true`), download deliverables to `runs/tinylm-25m-diloco/` (plus `data/artifacts_multidomain/{tokenizer.json,val_*.bin}`), and kill all `tinylm-t2-*` VMs.
+2. **Run Track 2 evaluation & interpretability on local RTX 5060 GPU:**
+   ```bash
+   PYTHONPATH=. .venv-gpu/bin/python scripts/eval_track2.py \
+       --run-dir runs/tinylm-25m-diloco \
+       --config configs/tinylm_25m_diloco.yaml \
+       --data-dir data/artifacts_multidomain \
+       --out-dir results/track2 --device cuda
+   ```
+3. **Optional Track 4:** Auto-interpretability / LLM-judge story grading using the separate $50 AI credit pool.
+4. **Final audit before Jan 2:** Confirm `maritime sandboxes list --json` shows **0 running/paused project VMs**.

@@ -1,0 +1,57 @@
+experiment:
+  name: "maritime-tinylm-18m"
+  seed: 42
+  hf_repo_id: ""
+
+model:
+  vocab_size: 10000
+  n_layer: 10
+  d_model: 320
+  n_head: 8
+  d_ff: 1280
+  seq_len: 256
+  dropout: 0.0
+  tie_embeddings: true
+  eos_token_id: 0
+
+data:
+  dataset: "roneneldan/TinyStories"
+  artifacts_dir: "data/artifacts"
+  doc_masking: true
+
+training:
+  target_tokens: 150000000
+  tokens_per_update: 16384
+  micro_batch_size: 16
+  lr: 8.0e-4
+  min_lr: 8.0e-5
+  warmup_steps: 250
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  precision: "fp32"
+  compile_model: false
+  log_interval: 20
+  val_interval: 250
+  val_batches: 32
+  resume_ckpt_interval: 500
+  keep_last_resume_ckpts: 2
+  checkpoints_dir: "checkpoints"
+  results_dir: "results"
+  developmental_milestones:
+    - 0
+    - 1000000
+    - 2000000
+    - 4000000
+    - 8000000
+    - 12000000
+    - 16000000
+    - 25000000
+    - 35000000
+    - 50000000
+    - 65000000
+    - 80000000
+    - 100000000
+    - 125000000
+    - 150000000

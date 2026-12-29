@@ -1,0 +1,35 @@
+experiment:
+  name: "track3-grokking-mod97"
+  seed: 42
+
+task:
+  name: "modular_addition"
+  p: 97
+  train_frac: 0.35
+
+model:
+  vocab_size: 99
+  n_layer: 2
+  d_model: 128
+  n_head: 4
+  d_ff: 512
+  seq_len: 8
+  dropout: 0.0
+  tie_embeddings: true
+  norm_type: "layernorm"
+  pos_emb_type: "learned"
+  mlp_type: "gelu"
+  use_bias: false
+
+training:
+  total_steps: 15000
+  full_batch: true
+  lr: 1.0e-3
+  beta1: 0.9
+  beta2: 0.98
+  weight_decay: 1.0
+  grad_clip: 0.0
+  eval_every: 200
+  save_steps: [1, 200, 500, 1000, 2000, 3500, 5000, 7500, 10000, 15000]
+  checkpoints_dir: "checkpoints_track3/grokking_mod97"
+  results_dir: "results_track3/grokking_mod97"

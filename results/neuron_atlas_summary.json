@@ -1,0 +1,573 @@
+{
+  "tokens_scanned": 999936,
+  "sequences_scanned": 3906,
+  "n_layers": 8,
+  "n_neurons_per_layer": 1024,
+  "total_neurons": 8192,
+  "dead_neurons_total": 0,
+  "dead_fraction_overall": 0.0,
+  "dead_threshold": 0.0001,
+  "active_threshold": 0.001,
+  "layers": [
+    {
+      "layer": 0,
+      "dead_neurons": 0,
+      "dead_fraction": 0.0,
+      "near_dead_fraction": 0.0,
+      "mean_activation": -0.02442333474755287,
+      "mean_max_activation": 2.6040496826171875,
+      "top_neurons": [
+        {
+          "neuron": 111,
+          "max_activation": 4.964123725891113,
+          "mean_activation": 0.040406256914138794,
+          "active_frequency": 0.09845729917287827
+        },
+        {
+          "neuron": 793,
+          "max_activation": 4.928791046142578,
+          "mean_activation": -0.07738486677408218,
+          "active_frequency": 0.08007112145423889
+        },
+        {
+          "neuron": 971,
+          "max_activation": 4.861373424530029,
+          "mean_activation": -0.07522308826446533,
+          "active_frequency": 0.0291458647698164
+        },
+        {
+          "neuron": 624,
+          "max_activation": 4.798928737640381,
+          "mean_activation": 1.2875730991363525,
+          "active_frequency": 0.810995876789093
+        },
+        {
+          "neuron": 821,
+          "max_activation": 4.639484882354736,
+          "mean_activation": 1.6347819566726685,
+          "active_frequency": 0.8895459175109863
+        },
+        {
+          "neuron": 797,
+          "max_activation": 4.427115440368652,
+          "mean_activation": -0.07701732963323593,
+          "active_frequency": 0.10252656042575836
+        },
+        {
+          "neuron": 882,
+          "max_activation": 4.325020790100098,
+          "mean_activation": 0.5940396189689636,
+          "active_frequency": 0.5759658813476562
+        },
+        {
+          "neuron": 496,
+          "max_activation": 4.322462558746338,
+          "mean_activation": 1.9497618675231934,
+          "active_frequency": 0.9807377457618713
+        },
+        {
+          "neuron": 353,
+          "max_activation": 4.306816101074219,
+          "mean_activation": -0.044811271131038666,
+          "active_frequency": 0.14597934484481812
+        },
+        {
+          "neuron": 607,
+          "max_activation": 4.305420398712158,
+          "mean_activation": 0.4997711777687073,
+          "active_frequency": 0.37505200505256653
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "dead_neurons": 0,
+      "dead_fraction": 0.0,
+      "near_dead_fraction": 0.0,
+      "mean_activation": -0.06498648971319199,
+      "mean_max_activation": 2.444888114929199,
+      "top_neurons": [
+        {
+          "neuron": 461,
+          "max_activation": 5.823139667510986,
+          "mean_activation": 0.011063908226788044,
+          "active_frequency": 0.005314340349286795
+        },
+        {
+          "neuron": 78,
+          "max_activation": 4.780679702758789,
+          "mean_activation": -0.02665049210190773,
+          "active_frequency": 0.01002064161002636
+        },
+        {
+          "neuron": 333,
+          "max_activation": 4.476767539978027,
+          "mean_activation": -0.010825364850461483,
+          "active_frequency": 0.022602446377277374
+        },
+        {
+          "neuron": 101,
+          "max_activation": 4.173205852508545,
+          "mean_activation": -0.022883722558617592,
+          "active_frequency": 0.033952172845602036
+        },
+        {
+          "neuron": 559,
+          "max_activation": 4.143879413604736,
+          "mean_activation": -0.057097017765045166,
+          "active_frequency": 0.017620127648115158
+        },
+        {
+          "neuron": 295,
+          "max_activation": 4.142466068267822,
+          "mean_activation": -0.04511315003037453,
+          "active_frequency": 0.031092990189790726
+        },
+        {
+          "neuron": 284,
+          "max_activation": 4.1130146980285645,
+          "mean_activation": -0.004840862937271595,
+          "active_frequency": 0.00940760225057602
+        },
+        {
+          "neuron": 835,
+          "max_activation": 4.094532012939453,
+          "mean_activation": -0.04032688960433006,
+          "active_frequency": 0.0262316782027483
+        },
+        {
+          "neuron": 33,
+          "max_activation": 4.046273231506348,
+          "mean_activation": -0.038894172757864,
+          "active_frequency": 0.02513260766863823
+        },
+        {
+          "neuron": 317,
+          "max_activation": 3.926305055618286,
+          "mean_activation": -0.014910397119820118,
+          "active_frequency": 0.00889056921005249
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "dead_neurons": 0,
+      "dead_fraction": 0.0,
+      "near_dead_fraction": 0.0,
+      "mean_activation": -0.05548156052827835,
+      "mean_max_activation": 2.8529388904571533,
+      "top_neurons": [
+        {
+          "neuron": 165,
+          "max_activation": 5.174556255340576,
+          "mean_activation": 0.1834953874349594,
+          "active_frequency": 0.34456905722618103
+        },
+        {
+          "neuron": 317,
+          "max_activation": 5.14417028427124,
+          "mean_activation": 0.1514899879693985,
+          "active_frequency": 0.12577605247497559
+        },
+        {
+          "neuron": 852,
+          "max_activation": 4.456179141998291,
+          "mean_activation": -0.018315091729164124,
+          "active_frequency": 0.048950131982564926
+        },
+        {
+          "neuron": 641,
+          "max_activation": 4.455103397369385,
+          "mean_activation": -0.041696179658174515,
+          "active_frequency": 0.03647433593869209
+        },
+        {
+          "neuron": 432,
+          "max_activation": 4.362185955047607,
+          "mean_activation": -0.03606387972831726,
+          "active_frequency": 0.01032866071909666
+        },
+        {
+          "neuron": 468,
+          "max_activation": 4.2036566734313965,
+          "mean_activation": -0.06911484152078629,
+          "active_frequency": 0.03535226359963417
+        },
+        {
+          "neuron": 950,
+          "max_activation": 4.202303409576416,
+          "mean_activation": -0.06434080749750137,
+          "active_frequency": 0.08058416098356247
+        },
+        {
+          "neuron": 788,
+          "max_activation": 4.1783127784729,
+          "mean_activation": -0.030396558344364166,
+          "active_frequency": 0.07292066514492035
+        },
+        {
+          "neuron": 356,
+          "max_activation": 4.1640214920043945,
+          "mean_activation": -0.04707182198762894,
+          "active_frequency": 0.048327092081308365
+        },
+        {
+          "neuron": 683,
+          "max_activation": 4.140633583068848,
+          "mean_activation": -0.056392062455415726,
+          "active_frequency": 0.052889384329319
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "dead_neurons": 0,
+      "dead_fraction": 0.0,
+      "near_dead_fraction": 0.0,
+      "mean_activation": -0.03835573419928551,
+      "mean_max_activation": 3.2711682319641113,
+      "top_neurons": [
+        {
+          "neuron": 66,
+          "max_activation": 6.248177528381348,
+          "mean_activation": -0.0053654322400689125,
+          "active_frequency": 0.02150837704539299
+        },
+        {
+          "neuron": 920,
+          "max_activation": 5.1475372314453125,
+          "mean_activation": -0.010637277737259865,
+          "active_frequency": 0.04548291116952896
+        },
+        {
+          "neuron": 53,
+          "max_activation": 5.133365154266357,
+          "mean_activation": -0.05577651411294937,
+          "active_frequency": 0.03793242946267128
+        },
+        {
+          "neuron": 268,
+          "max_activation": 4.972884178161621,
+          "mean_activation": 0.1603716015815735,
+          "active_frequency": 0.3039584457874298
+        },
+        {
+          "neuron": 60,
+          "max_activation": 4.940231800079346,
+          "mean_activation": -0.01933501847088337,
+          "active_frequency": 0.03867447376251221
+        },
+        {
+          "neuron": 857,
+          "max_activation": 4.768843650817871,
+          "mean_activation": -0.03513885661959648,
+          "active_frequency": 0.04239571467041969
+        },
+        {
+          "neuron": 310,
+          "max_activation": 4.756387233734131,
+          "mean_activation": -0.018090518191456795,
+          "active_frequency": 0.04579593241214752
+        },
+        {
+          "neuron": 804,
+          "max_activation": 4.674352169036865,
+          "mean_activation": -0.033202946186065674,
+          "active_frequency": 0.07653389871120453
+        },
+        {
+          "neuron": 38,
+          "max_activation": 4.598684310913086,
+          "mean_activation": -0.03628673404455185,
+          "active_frequency": 0.040290579199790955
+        },
+        {
+          "neuron": 676,
+          "max_activation": 4.586682319641113,
+          "mean_activation": -0.040983956307172775,
+          "active_frequency": 0.035826291888952255
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "dead_neurons": 0,
+      "dead_fraction": 0.0,
+      "near_dead_fraction": 0.0,
+      "mean_activation": -0.03078416921198368,
+      "mean_max_activation": 3.4681923389434814,
+      "top_neurons": [
+        {
+          "neuron": 892,
+          "max_activation": 5.495563983917236,
+          "mean_activation": -0.013875122182071209,
+          "active_frequency": 0.03746639937162399
+        },
+        {
+          "neuron": 662,
+          "max_activation": 5.36310338973999,
+          "mean_activation": -0.03617825359106064,
+          "active_frequency": 0.05585457384586334
+        },
+        {
+          "neuron": 679,
+          "max_activation": 5.3497185707092285,
+          "mean_activation": 0.0025396549608558416,
+          "active_frequency": 0.0541374646127224
+        },
+        {
+          "neuron": 300,
+          "max_activation": 5.302760601043701,
+          "mean_activation": -0.033998485654592514,
+          "active_frequency": 0.06071988493204117
+        },
+        {
+          "neuron": 522,
+          "max_activation": 5.283413887023926,
+          "mean_activation": -0.020672831684350967,
+          "active_frequency": 0.03947252780199051
+        },
+        {
+          "neuron": 855,
+          "max_activation": 5.276272773742676,
+          "mean_activation": -0.04902656376361847,
+          "active_frequency": 0.038240447640419006
+        },
+        {
+          "neuron": 386,
+          "max_activation": 5.209052562713623,
+          "mean_activation": -0.020008377730846405,
+          "active_frequency": 0.11442432552576065
+        },
+        {
+          "neuron": 254,
+          "max_activation": 5.194708347320557,
+          "mean_activation": -0.03564974293112755,
+          "active_frequency": 0.0638720914721489
+        },
+        {
+          "neuron": 238,
+          "max_activation": 5.064513206481934,
+          "mean_activation": -0.05903540551662445,
+          "active_frequency": 0.07057351619005203
+        },
+        {
+          "neuron": 286,
+          "max_activation": 5.047544479370117,
+          "mean_activation": -0.018873216584324837,
+          "active_frequency": 0.09175087511539459
+        }
+      ]
+    },
+    {
+      "layer": 5,
+      "dead_neurons": 0,
+      "dead_fraction": 0.0,
+      "near_dead_fraction": 0.0,
+      "mean_activation": -0.021059850230813026,
+      "mean_max_activation": 3.6842894554138184,
+      "top_neurons": [
+        {
+          "neuron": 738,
+          "max_activation": 6.424491882324219,
+          "mean_activation": -0.018739933148026466,
+          "active_frequency": 0.052467357367277145
+        },
+        {
+          "neuron": 400,
+          "max_activation": 5.86215353012085,
+          "mean_activation": -0.031003490090370178,
+          "active_frequency": 0.0433637760579586
+        },
+        {
+          "neuron": 688,
+          "max_activation": 5.793579578399658,
+          "mean_activation": -0.05009979009628296,
+          "active_frequency": 0.048785123974084854
+        },
+        {
+          "neuron": 123,
+          "max_activation": 5.350839138031006,
+          "mean_activation": -0.005274624098092318,
+          "active_frequency": 0.05929379537701607
+        },
+        {
+          "neuron": 379,
+          "max_activation": 5.341897964477539,
+          "mean_activation": -0.016216419637203217,
+          "active_frequency": 0.07561784237623215
+        },
+        {
+          "neuron": 813,
+          "max_activation": 5.299749374389648,
+          "mean_activation": 0.05225431174039841,
+          "active_frequency": 0.06065988168120384
+        },
+        {
+          "neuron": 328,
+          "max_activation": 5.289544105529785,
+          "mean_activation": 0.026184462010860443,
+          "active_frequency": 0.06211197376251221
+        },
+        {
+          "neuron": 711,
+          "max_activation": 5.259040832519531,
+          "mean_activation": -0.00910064484924078,
+          "active_frequency": 0.08755360543727875
+        },
+        {
+          "neuron": 298,
+          "max_activation": 5.244645595550537,
+          "mean_activation": -0.0291683878749609,
+          "active_frequency": 0.06567320227622986
+        },
+        {
+          "neuron": 378,
+          "max_activation": 5.185410499572754,
+          "mean_activation": 0.039589934051036835,
+          "active_frequency": 0.09348098188638687
+        }
+      ]
+    },
+    {
+      "layer": 6,
+      "dead_neurons": 0,
+      "dead_fraction": 0.0,
+      "near_dead_fraction": 0.0,
+      "mean_activation": -0.014399840496480465,
+      "mean_max_activation": 3.7247073650360107,
+      "top_neurons": [
+        {
+          "neuron": 534,
+          "max_activation": 9.096212387084961,
+          "mean_activation": 0.17697425186634064,
+          "active_frequency": 0.05247535929083824
+        },
+        {
+          "neuron": 145,
+          "max_activation": 6.0714111328125,
+          "mean_activation": -0.013845706358551979,
+          "active_frequency": 0.07112455368041992
+        },
+        {
+          "neuron": 99,
+          "max_activation": 6.053588390350342,
+          "mean_activation": -0.00684801209717989,
+          "active_frequency": 0.10234154760837555
+        },
+        {
+          "neuron": 70,
+          "max_activation": 5.921891212463379,
+          "mean_activation": 0.05655146762728691,
+          "active_frequency": 0.0915338546037674
+        },
+        {
+          "neuron": 414,
+          "max_activation": 5.781829357147217,
+          "mean_activation": 0.032193008810281754,
+          "active_frequency": 0.11521237343549728
+        },
+        {
+          "neuron": 657,
+          "max_activation": 5.6673150062561035,
+          "mean_activation": 0.05770598351955414,
+          "active_frequency": 0.16958685219287872
+        },
+        {
+          "neuron": 867,
+          "max_activation": 5.582740783691406,
+          "mean_activation": 0.0801231861114502,
+          "active_frequency": 0.12390992790460587
+        },
+        {
+          "neuron": 805,
+          "max_activation": 5.545993328094482,
+          "mean_activation": 0.052170343697071075,
+          "active_frequency": 0.10808591544628143
+        },
+        {
+          "neuron": 394,
+          "max_activation": 5.514537334442139,
+          "mean_activation": -0.00573221780359745,
+          "active_frequency": 0.1327964961528778
+        },
+        {
+          "neuron": 191,
+          "max_activation": 5.469488620758057,
+          "mean_activation": 0.01900220476090908,
+          "active_frequency": 0.11256720125675201
+        }
+      ]
+    },
+    {
+      "layer": 7,
+      "dead_neurons": 0,
+      "dead_fraction": 0.0,
+      "near_dead_fraction": 0.0,
+      "mean_activation": 0.005587410647422075,
+      "mean_max_activation": 3.668937921524048,
+      "top_neurons": [
+        {
+          "neuron": 636,
+          "max_activation": 8.60098648071289,
+          "mean_activation": 0.0860801637172699,
+          "active_frequency": 0.10109247267246246
+        },
+        {
+          "neuron": 845,
+          "max_activation": 8.491071701049805,
+          "mean_activation": 0.2247190922498703,
+          "active_frequency": 0.18148961663246155
+        },
+        {
+          "neuron": 571,
+          "max_activation": 7.587628364562988,
+          "mean_activation": -0.014363876543939114,
+          "active_frequency": 0.11014104634523392
+        },
+        {
+          "neuron": 908,
+          "max_activation": 6.913299560546875,
+          "mean_activation": 0.09605014324188232,
+          "active_frequency": 0.057761695235967636
+        },
+        {
+          "neuron": 542,
+          "max_activation": 6.758767604827881,
+          "mean_activation": 0.7388564944267273,
+          "active_frequency": 0.4973548352718353
+        },
+        {
+          "neuron": 160,
+          "max_activation": 6.509142875671387,
+          "mean_activation": 0.20127016305923462,
+          "active_frequency": 0.10887696593999863
+        },
+        {
+          "neuron": 957,
+          "max_activation": 6.4366302490234375,
+          "mean_activation": 1.0588352680206299,
+          "active_frequency": 0.7349730134010315
+        },
+        {
+          "neuron": 396,
+          "max_activation": 6.3240885734558105,
+          "mean_activation": 0.06943153589963913,
+          "active_frequency": 0.06596322357654572
+        },
+        {
+          "neuron": 72,
+          "max_activation": 6.260158061981201,
+          "mean_activation": 0.15188556909561157,
+          "active_frequency": 0.2904635965824127
+        },
+        {
+          "neuron": 375,
+          "max_activation": 6.25211238861084,
+          "mean_activation": 0.028323449194431305,
+          "active_frequency": 0.13637273013591766
+        }
+      ]
+    }
+  ]
+}

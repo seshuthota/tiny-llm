@@ -1,0 +1,78 @@
+Found 16 developmental checkpoints
+[1/16] Evaluating tokens_0000000000.safetensors (tokens=0, step=0) ...
+    val_loss=9.2449 val_ppl=10351.62 clean_acc=0.555 clean_ld=0.063 (18.3s)
+[2/16] Evaluating tokens_0000507904.safetensors (tokens=507,904, step=31) ...
+    val_loss=7.6526 val_ppl=2106.05 clean_acc=0.470 clean_ld=-0.043 (14.5s)
+[3/16] Evaluating tokens_0001015808.safetensors (tokens=1,015,808, step=62) ...
+    val_loss=5.7497 val_ppl=314.08 clean_acc=0.470 clean_ld=-0.105 (14.6s)
+[4/16] Evaluating tokens_0002015232.safetensors (tokens=2,015,232, step=123) ...
+    val_loss=4.1025 val_ppl=60.49 clean_acc=0.535 clean_ld=0.040 (13.8s)
+[5/16] Evaluating tokens_0004014080.safetensors (tokens=4,014,080, step=245) ...
+    val_loss=3.3938 val_ppl=29.78 clean_acc=0.585 clean_ld=0.467 (14.5s)
+[6/16] Evaluating tokens_0006012928.safetensors (tokens=6,012,928, step=367) ...
+    val_loss=3.0118 val_ppl=20.32 clean_acc=0.680 clean_ld=0.819 (14.7s)
+[7/16] Evaluating tokens_0008011776.safetensors (tokens=8,011,776, step=489) ...
+    val_loss=2.7749 val_ppl=16.04 clean_acc=0.750 clean_ld=1.476 (14.8s)
+[8/16] Evaluating tokens_0012009472.safetensors (tokens=12,009,472, step=733) ...
+    val_loss=2.4819 val_ppl=11.96 clean_acc=0.840 clean_ld=2.122 (12.6s)
+[9/16] Evaluating tokens_0016007168.safetensors (tokens=16,007,168, step=977) ...
+    val_loss=2.3066 val_ppl=10.04 clean_acc=0.805 clean_ld=2.373 (13.7s)
+[10/16] Evaluating tokens_0025001984.safetensors (tokens=25,001,984, step=1526) ...
+    val_loss=2.0957 val_ppl=8.13 clean_acc=0.815 clean_ld=2.751 (14.7s)
+[11/16] Evaluating tokens_0035012608.safetensors (tokens=35,012,608, step=2137) ...
+    val_loss=1.9721 val_ppl=7.19 clean_acc=0.820 clean_ld=2.822 (13.8s)
+[12/16] Evaluating tokens_0050003968.safetensors (tokens=50,003,968, step=3052) ...
+    val_loss=1.8599 val_ppl=6.42 clean_acc=0.845 clean_ld=3.467 (13.8s)
+[13/16] Evaluating tokens_0065011712.safetensors (tokens=65,011,712, step=3968) ...
+    val_loss=1.7794 val_ppl=5.93 clean_acc=0.870 clean_ld=3.748 (13.2s)
+[14/16] Evaluating tokens_0080003072.safetensors (tokens=80,003,072, step=4883) ...
+    val_loss=1.7226 val_ppl=5.60 clean_acc=0.860 clean_ld=3.538 (13.8s)
+[15/16] Evaluating tokens_0090013696.safetensors (tokens=90,013,696, step=5494) ...
+    val_loss=1.7025 val_ppl=5.49 clean_acc=0.870 clean_ld=3.594 (13.7s)
+[16/16] Evaluating tokens_0100000000.safetensors (tokens=100,000,000, step=6103) ...
+    val_loss=1.6893 val_ppl=5.42 clean_acc=0.860 clean_ld=3.687 (17.3s)
+
+Loaded final checkpoint tokens_0100000000.safetensors for deep analyses
+
+=== Experiment A: MLP Neuron Atlas ===
+  [neuron atlas] scanned 320/3906 seqs (81,920 tokens)
+  [neuron atlas] scanned 640/3906 seqs (163,840 tokens)
+  [neuron atlas] scanned 960/3906 seqs (245,760 tokens)
+  [neuron atlas] scanned 1280/3906 seqs (327,680 tokens)
+  [neuron atlas] scanned 1600/3906 seqs (409,600 tokens)
+  [neuron atlas] scanned 1920/3906 seqs (491,520 tokens)
+  [neuron atlas] scanned 2240/3906 seqs (573,440 tokens)
+  [neuron atlas] scanned 2560/3906 seqs (655,360 tokens)
+  [neuron atlas] scanned 2880/3906 seqs (737,280 tokens)
+  [neuron atlas] scanned 3200/3906 seqs (819,200 tokens)
+  [neuron atlas] scanned 3520/3906 seqs (901,120 tokens)
+  [neuron atlas] scanned 3840/3906 seqs (983,040 tokens)
+  [neuron atlas] scanned 3906/3906 seqs (999,936 tokens)
+Neuron atlas done in 168.8s: dead=0/8192 (0.00%)
+
+=== Experiment C: Activation Patching & Ablations ===
+  [patching] finished layer 0/8
+  [patching] finished layer 1/8
+  [patching] finished layer 2/8
+  [patching] finished layer 3/8
+  [patching] finished layer 4/8
+  [patching] finished layer 5/8
+  [patching] finished layer 6/8
+  [patching] finished layer 7/8
+/home/user/maritime-tiny-llm/interpretability/run_phase3.py:636: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  np.array(direct["restoration_scores"])
+  [ablation] L5H1: rest=0.173 zero_delta=-0.233 mean_delta=-0.226
+  [ablation] L6H3: rest=0.145 zero_delta=-0.122 mean_delta=-0.105
+  [ablation] L0H7: rest=0.142 zero_delta=-0.036 mean_delta=-0.011
+  [ablation] L3H3: rest=0.094 zero_delta=-0.042 mean_delta=-0.027
+  [ablation] L0H1: rest=0.086 zero_delta=-0.123 mean_delta=-0.087
+  [ablation] L5H6: rest=0.082 zero_delta=-0.309 mean_delta=-0.288
+  [ablation] L7H5: rest=0.077 zero_delta=-0.173 mean_delta=-0.181
+  [ablation] L2H3: rest=0.060 zero_delta=-0.259 mean_delta=-0.246
+Causal interventions done in 33.2s
+
+=== Experiment B: Attention Taxonomy ===
+
+=== Rendering figures ===
+
+Phase 3 complete in 437.5s

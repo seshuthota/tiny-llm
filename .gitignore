@@ -1,0 +1,28 @@
+# Python / envs
+.venv/
+.venv-gpu/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env
+.env.*
+
+# Data, checkpoints, run artifacts (large; regenerate or keep off-repo)
+data/artifacts/
+data/artifacts_*/
+checkpoints/
+checkpoints_track3/
+runs/
+*.bin
+*.safetensors
+*.pt
+*.npy
+*.npz
+
+# Large result dumps
+results/neuron_atlas.json
+
+# Secrets
+*token*.txt
+*.key

@@ -1,0 +1,39 @@
+experiment:
+  name: "track3-state-tracking"
+  seed: 42
+
+task:
+  name: "state_tracking"
+  n_vars: 4
+  n_vals: 16
+  n_ops: 6
+  train_samples: 50000
+  val_samples: 4000
+
+model:
+  vocab_size: 26
+  n_layer: 4
+  d_model: 128
+  n_head: 4
+  d_ff: 512
+  seq_len: 64
+  dropout: 0.0
+  tie_embeddings: true
+  norm_type: "rmsnorm"
+  pos_emb_type: "rope"
+  mlp_type: "swiglu"
+  use_bias: false
+
+training:
+  total_steps: 4000
+  full_batch: false
+  batch_size: 256
+  lr: 1.0e-3
+  beta1: 0.9
+  beta2: 0.95
+  weight_decay: 0.1
+  grad_clip: 1.0
+  eval_every: 200
+  save_steps: [1, 200, 500, 1000, 2000, 3000, 4000]
+  checkpoints_dir: "checkpoints_track3/state_tracking"
+  results_dir: "results_track3/state_tracking"

@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "entity_001",
+    "category": "entity_tracking",
+    "clean_prompt": "Mia has a red ball. Mia puts the ball in a box. Later, Mia opens the box and sees the",
+    "corrupted_prompt": "Mia has a blue ball. Mia puts the ball in a box. Later, Mia opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_002",
+    "category": "entity_tracking",
+    "clean_prompt": "Mia has a blue hat. Mia puts the hat in a bag. Later, Mia opens the bag and sees the",
+    "corrupted_prompt": "Mia has a green hat. Mia puts the hat in a bag. Later, Mia opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_003",
+    "category": "entity_tracking",
+    "clean_prompt": "Mia has a green cup. Mia puts the cup in a basket. Later, Mia opens the basket and sees the",
+    "corrupted_prompt": "Mia has a yellow cup. Mia puts the cup in a basket. Later, Mia opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_004",
+    "category": "entity_tracking",
+    "clean_prompt": "Mia has a yellow box. Mia puts the box in a room. Later, Mia opens the room and sees the",
+    "corrupted_prompt": "Mia has a red box. Mia puts the box in a room. Later, Mia opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_005",
+    "category": "entity_tracking",
+    "clean_prompt": "Mia has a big book. Mia puts the book in a yard. Later, Mia opens the yard and sees the",
+    "corrupted_prompt": "Mia has a small book. Mia puts the book in a yard. Later, Mia opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "entity_006",
+    "category": "entity_tracking",
+    "clean_prompt": "Sam has a red toy. Sam puts the toy in a box. Later, Sam opens the box and sees the",
+    "corrupted_prompt": "Sam has a blue toy. Sam puts the toy in a box. Later, Sam opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_007",
+    "category": "entity_tracking",
+    "clean_prompt": "Sam has a blue car. Sam puts the car in a bag. Later, Sam opens the bag and sees the",
+    "corrupted_prompt": "Sam has a green car. Sam puts the car in a bag. Later, Sam opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_008",
+    "category": "entity_tracking",
+    "clean_prompt": "Sam has a green dog. Sam puts the dog in a basket. Later, Sam opens the basket and sees the",
+    "corrupted_prompt": "Sam has a yellow dog. Sam puts the dog in a basket. Later, Sam opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_009",
+    "category": "entity_tracking",
+    "clean_prompt": "Sam has a yellow cat. Sam puts the cat in a room. Later, Sam opens the room and sees the",
+    "corrupted_prompt": "Sam has a red cat. Sam puts the cat in a room. Later, Sam opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_010",
+    "category": "entity_tracking",
+    "clean_prompt": "Sam has a big bird. Sam puts the bird in a yard. Later, Sam opens the yard and sees the",
+    "corrupted_prompt": "Sam has a small bird. Sam puts the bird in a yard. Later, Sam opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "entity_011",
+    "category": "entity_tracking",
+    "clean_prompt": "Lily has a red ball. Lily puts the ball in a box. Later, Lily opens the box and sees the",
+    "corrupted_prompt": "Lily has a blue ball. Lily puts the ball in a box. Later, Lily opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_012",
+    "category": "entity_tracking",
+    "clean_prompt": "Lily has a blue hat. Lily puts the hat in a bag. Later, Lily opens the bag and sees the",
+    "corrupted_prompt": "Lily has a green hat. Lily puts the hat in a bag. Later, Lily opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_013",
+    "category": "entity_tracking",
+    "clean_prompt": "Lily has a green cup. Lily puts the cup in a basket. Later, Lily opens the basket and sees the",
+    "corrupted_prompt": "Lily has a yellow cup. Lily puts the cup in a basket. Later, Lily opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_014",
+    "category": "entity_tracking",
+    "clean_prompt": "Lily has a yellow box. Lily puts the box in a room. Later, Lily opens the room and sees the",
+    "corrupted_prompt": "Lily has a red box. Lily puts the box in a room. Later, Lily opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_015",
+    "category": "entity_tracking",
+    "clean_prompt": "Lily has a big book. Lily puts the book in a yard. Later, Lily opens the yard and sees the",
+    "corrupted_prompt": "Lily has a small book. Lily puts the book in a yard. Later, Lily opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "entity_016",
+    "category": "entity_tracking",
+    "clean_prompt": "Ben has a red toy. Ben puts the toy in a box. Later, Ben opens the box and sees the",
+    "corrupted_prompt": "Ben has a blue toy. Ben puts the toy in a box. Later, Ben opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_017",
+    "category": "entity_tracking",
+    "clean_prompt": "Ben has a blue car. Ben puts the car in a bag. Later, Ben opens the bag and sees the",
+    "corrupted_prompt": "Ben has a green car. Ben puts the car in a bag. Later, Ben opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_018",
+    "category": "entity_tracking",
+    "clean_prompt": "Ben has a green dog. Ben puts the dog in a basket. Later, Ben opens the basket and sees the",
+    "corrupted_prompt": "Ben has a yellow dog. Ben puts the dog in a basket. Later, Ben opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_019",
+    "category": "entity_tracking",
+    "clean_prompt": "Ben has a yellow cat. Ben puts the cat in a room. Later, Ben opens the room and sees the",
+    "corrupted_prompt": "Ben has a red cat. Ben puts the cat in a room. Later, Ben opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_020",
+    "category": "entity_tracking",
+    "clean_prompt": "Ben has a big bird. Ben puts the bird in a yard. Later, Ben opens the yard and sees the",
+    "corrupted_prompt": "Ben has a small bird. Ben puts the bird in a yard. Later, Ben opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "entity_021",
+    "category": "entity_tracking",
+    "clean_prompt": "Emma has a red ball. Emma puts the ball in a box. Later, Emma opens the box and sees the",
+    "corrupted_prompt": "Emma has a blue ball. Emma puts the ball in a box. Later, Emma opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_022",
+    "category": "entity_tracking",
+    "clean_prompt": "Emma has a blue hat. Emma puts the hat in a bag. Later, Emma opens the bag and sees the",
+    "corrupted_prompt": "Emma has a green hat. Emma puts the hat in a bag. Later, Emma opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_023",
+    "category": "entity_tracking",
+    "clean_prompt": "Emma has a green cup. Emma puts the cup in a basket. Later, Emma opens the basket and sees the",
+    "corrupted_prompt": "Emma has a yellow cup. Emma puts the cup in a basket. Later, Emma opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_024",
+    "category": "entity_tracking",
+    "clean_prompt": "Emma has a yellow box. Emma puts the box in a room. Later, Emma opens the room and sees the",
+    "corrupted_prompt": "Emma has a red box. Emma puts the box in a room. Later, Emma opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_025",
+    "category": "entity_tracking",
+    "clean_prompt": "Emma has a big book. Emma puts the book in a yard. Later, Emma opens the yard and sees the",
+    "corrupted_prompt": "Emma has a small book. Emma puts the book in a yard. Later, Emma opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "entity_026",
+    "category": "entity_tracking",
+    "clean_prompt": "Tom has a red toy. Tom puts the toy in a box. Later, Tom opens the box and sees the",
+    "corrupted_prompt": "Tom has a blue toy. Tom puts the toy in a box. Later, Tom opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_027",
+    "category": "entity_tracking",
+    "clean_prompt": "Tom has a blue car. Tom puts the car in a bag. Later, Tom opens the bag and sees the",
+    "corrupted_prompt": "Tom has a green car. Tom puts the car in a bag. Later, Tom opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_028",
+    "category": "entity_tracking",
+    "clean_prompt": "Tom has a green dog. Tom puts the dog in a basket. Later, Tom opens the basket and sees the",
+    "corrupted_prompt": "Tom has a yellow dog. Tom puts the dog in a basket. Later, Tom opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_029",
+    "category": "entity_tracking",
+    "clean_prompt": "Tom has a yellow cat. Tom puts the cat in a room. Later, Tom opens the room and sees the",
+    "corrupted_prompt": "Tom has a red cat. Tom puts the cat in a room. Later, Tom opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_030",
+    "category": "entity_tracking",
+    "clean_prompt": "Tom has a big bird. Tom puts the bird in a yard. Later, Tom opens the yard and sees the",
+    "corrupted_prompt": "Tom has a small bird. Tom puts the bird in a yard. Later, Tom opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "entity_031",
+    "category": "entity_tracking",
+    "clean_prompt": "Anna has a red ball. Anna puts the ball in a box. Later, Anna opens the box and sees the",
+    "corrupted_prompt": "Anna has a blue ball. Anna puts the ball in a box. Later, Anna opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_032",
+    "category": "entity_tracking",
+    "clean_prompt": "Anna has a blue hat. Anna puts the hat in a bag. Later, Anna opens the bag and sees the",
+    "corrupted_prompt": "Anna has a green hat. Anna puts the hat in a bag. Later, Anna opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_033",
+    "category": "entity_tracking",
+    "clean_prompt": "Anna has a green cup. Anna puts the cup in a basket. Later, Anna opens the basket and sees the",
+    "corrupted_prompt": "Anna has a yellow cup. Anna puts the cup in a basket. Later, Anna opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_034",
+    "category": "entity_tracking",
+    "clean_prompt": "Anna has a yellow box. Anna puts the box in a room. Later, Anna opens the room and sees the",
+    "corrupted_prompt": "Anna has a red box. Anna puts the box in a room. Later, Anna opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_035",
+    "category": "entity_tracking",
+    "clean_prompt": "Anna has a big book. Anna puts the book in a yard. Later, Anna opens the yard and sees the",
+    "corrupted_prompt": "Anna has a small book. Anna puts the book in a yard. Later, Anna opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "entity_036",
+    "category": "entity_tracking",
+    "clean_prompt": "Leo has a red toy. Leo puts the toy in a box. Later, Leo opens the box and sees the",
+    "corrupted_prompt": "Leo has a blue toy. Leo puts the toy in a box. Later, Leo opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_037",
+    "category": "entity_tracking",
+    "clean_prompt": "Leo has a blue car. Leo puts the car in a bag. Later, Leo opens the bag and sees the",
+    "corrupted_prompt": "Leo has a green car. Leo puts the car in a bag. Later, Leo opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_038",
+    "category": "entity_tracking",
+    "clean_prompt": "Leo has a green dog. Leo puts the dog in a basket. Later, Leo opens the basket and sees the",
+    "corrupted_prompt": "Leo has a yellow dog. Leo puts the dog in a basket. Later, Leo opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_039",
+    "category": "entity_tracking",
+    "clean_prompt": "Leo has a yellow cat. Leo puts the cat in a room. Later, Leo opens the room and sees the",
+    "corrupted_prompt": "Leo has a red cat. Leo puts the cat in a room. Later, Leo opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_040",
+    "category": "entity_tracking",
+    "clean_prompt": "Leo has a big bird. Leo puts the bird in a yard. Later, Leo opens the yard and sees the",
+    "corrupted_prompt": "Leo has a small bird. Leo puts the bird in a yard. Later, Leo opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "entity_041",
+    "category": "entity_tracking",
+    "clean_prompt": "Max has a red ball. Max puts the ball in a box. Later, Max opens the box and sees the",
+    "corrupted_prompt": "Max has a blue ball. Max puts the ball in a box. Later, Max opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_042",
+    "category": "entity_tracking",
+    "clean_prompt": "Max has a blue hat. Max puts the hat in a bag. Later, Max opens the bag and sees the",
+    "corrupted_prompt": "Max has a green hat. Max puts the hat in a bag. Later, Max opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_043",
+    "category": "entity_tracking",
+    "clean_prompt": "Max has a green cup. Max puts the cup in a basket. Later, Max opens the basket and sees the",
+    "corrupted_prompt": "Max has a yellow cup. Max puts the cup in a basket. Later, Max opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_044",
+    "category": "entity_tracking",
+    "clean_prompt": "Max has a yellow box. Max puts the box in a room. Later, Max opens the room and sees the",
+    "corrupted_prompt": "Max has a red box. Max puts the box in a room. Later, Max opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_045",
+    "category": "entity_tracking",
+    "clean_prompt": "Max has a big book. Max puts the book in a yard. Later, Max opens the yard and sees the",
+    "corrupted_prompt": "Max has a small book. Max puts the book in a yard. Later, Max opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "entity_046",
+    "category": "entity_tracking",
+    "clean_prompt": "Lucy has a red toy. Lucy puts the toy in a box. Later, Lucy opens the box and sees the",
+    "corrupted_prompt": "Lucy has a blue toy. Lucy puts the toy in a box. Later, Lucy opens the box and sees the",
+    "target": " red",
+    "distractor": " blue",
+    "target_id": 927,
+    "distractor_id": 1073
+  },
+  {
+    "id": "entity_047",
+    "category": "entity_tracking",
+    "clean_prompt": "Lucy has a blue car. Lucy puts the car in a bag. Later, Lucy opens the bag and sees the",
+    "corrupted_prompt": "Lucy has a green car. Lucy puts the car in a bag. Later, Lucy opens the bag and sees the",
+    "target": " blue",
+    "distractor": " green",
+    "target_id": 1073,
+    "distractor_id": 1353
+  },
+  {
+    "id": "entity_048",
+    "category": "entity_tracking",
+    "clean_prompt": "Lucy has a green dog. Lucy puts the dog in a basket. Later, Lucy opens the basket and sees the",
+    "corrupted_prompt": "Lucy has a yellow dog. Lucy puts the dog in a basket. Later, Lucy opens the basket and sees the",
+    "target": " green",
+    "distractor": " yellow",
+    "target_id": 1353,
+    "distractor_id": 1359
+  },
+  {
+    "id": "entity_049",
+    "category": "entity_tracking",
+    "clean_prompt": "Lucy has a yellow cat. Lucy puts the cat in a room. Later, Lucy opens the room and sees the",
+    "corrupted_prompt": "Lucy has a red cat. Lucy puts the cat in a room. Later, Lucy opens the room and sees the",
+    "target": " yellow",
+    "distractor": " red",
+    "target_id": 1359,
+    "distractor_id": 927
+  },
+  {
+    "id": "entity_050",
+    "category": "entity_tracking",
+    "clean_prompt": "Lucy has a big bird. Lucy puts the bird in a yard. Later, Lucy opens the yard and sees the",
+    "corrupted_prompt": "Lucy has a small bird. Lucy puts the bird in a yard. Later, Lucy opens the yard and sees the",
+    "target": " big",
+    "distractor": " small",
+    "target_id": 405,
+    "distractor_id": 793
+  },
+  {
+    "id": "pronoun_001",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Mia was very happy, so",
+    "corrupted_prompt": "One day, Sam was very happy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_002",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Sam felt very tired, so",
+    "corrupted_prompt": "One day, Mia felt very tired, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_003",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Mia was hungry, so",
+    "corrupted_prompt": "One day, Sam was hungry, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_004",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Sam saw a dog, so",
+    "corrupted_prompt": "One day, Mia saw a dog, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_005",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Mia found a toy, so",
+    "corrupted_prompt": "One day, Sam found a toy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_006",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Ben was very happy, so",
+    "corrupted_prompt": "One day, Lily was very happy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_007",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Lily felt very tired, so",
+    "corrupted_prompt": "One day, Ben felt very tired, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_008",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Ben was hungry, so",
+    "corrupted_prompt": "One day, Lily was hungry, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_009",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Lily saw a dog, so",
+    "corrupted_prompt": "One day, Ben saw a dog, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_010",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Ben found a toy, so",
+    "corrupted_prompt": "One day, Lily found a toy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_011",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Emma was very happy, so",
+    "corrupted_prompt": "One day, Tom was very happy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_012",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Tom felt very tired, so",
+    "corrupted_prompt": "One day, Emma felt very tired, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_013",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Emma was hungry, so",
+    "corrupted_prompt": "One day, Tom was hungry, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_014",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Tom saw a dog, so",
+    "corrupted_prompt": "One day, Emma saw a dog, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_015",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Emma found a toy, so",
+    "corrupted_prompt": "One day, Tom found a toy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_016",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Leo was very happy, so",
+    "corrupted_prompt": "One day, Anna was very happy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_017",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Anna felt very tired, so",
+    "corrupted_prompt": "One day, Leo felt very tired, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_018",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Leo was hungry, so",
+    "corrupted_prompt": "One day, Anna was hungry, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_019",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Anna saw a dog, so",
+    "corrupted_prompt": "One day, Leo saw a dog, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_020",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Leo found a toy, so",
+    "corrupted_prompt": "One day, Anna found a toy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_021",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Lucy was very happy, so",
+    "corrupted_prompt": "One day, Max was very happy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_022",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Max felt very tired, so",
+    "corrupted_prompt": "One day, Lucy felt very tired, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_023",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Lucy was hungry, so",
+    "corrupted_prompt": "One day, Max was hungry, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_024",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Max saw a dog, so",
+    "corrupted_prompt": "One day, Lucy saw a dog, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_025",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Lucy found a toy, so",
+    "corrupted_prompt": "One day, Max found a toy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_026",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Jack was very happy, so",
+    "corrupted_prompt": "One day, Sara was very happy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_027",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Sara felt very tired, so",
+    "corrupted_prompt": "One day, Jack felt very tired, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_028",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Jack was hungry, so",
+    "corrupted_prompt": "One day, Sara was hungry, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_029",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Sara saw a dog, so",
+    "corrupted_prompt": "One day, Jack saw a dog, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_030",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Jack found a toy, so",
+    "corrupted_prompt": "One day, Sara found a toy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_031",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Mom was very happy, so",
+    "corrupted_prompt": "One day, Dad was very happy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_032",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Dad felt very tired, so",
+    "corrupted_prompt": "One day, Mom felt very tired, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_033",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Mom was hungry, so",
+    "corrupted_prompt": "One day, Dad was hungry, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_034",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Dad saw a dog, so",
+    "corrupted_prompt": "One day, Mom saw a dog, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_035",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Mom found a toy, so",
+    "corrupted_prompt": "One day, Dad found a toy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_036",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Tim was very happy, so",
+    "corrupted_prompt": "One day, Maya was very happy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_037",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Maya felt very tired, so",
+    "corrupted_prompt": "One day, Tim felt very tired, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_038",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Tim was hungry, so",
+    "corrupted_prompt": "One day, Maya was hungry, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_039",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Maya saw a dog, so",
+    "corrupted_prompt": "One day, Tim saw a dog, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_040",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Tim found a toy, so",
+    "corrupted_prompt": "One day, Maya found a toy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_041",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Kate was very happy, so",
+    "corrupted_prompt": "One day, Bob was very happy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_042",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Bob felt very tired, so",
+    "corrupted_prompt": "One day, Kate felt very tired, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_043",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Kate was hungry, so",
+    "corrupted_prompt": "One day, Bob was hungry, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_044",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Bob saw a dog, so",
+    "corrupted_prompt": "One day, Kate saw a dog, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_045",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Kate found a toy, so",
+    "corrupted_prompt": "One day, Bob found a toy, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_046",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Dan was very happy, so",
+    "corrupted_prompt": "One day, Amy was very happy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_047",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Amy felt very tired, so",
+    "corrupted_prompt": "One day, Dan felt very tired, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_048",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Dan was hungry, so",
+    "corrupted_prompt": "One day, Amy was hungry, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "pronoun_049",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Amy saw a dog, so",
+    "corrupted_prompt": "One day, Dan saw a dog, so",
+    "target": " she",
+    "distractor": " he",
+    "target_id": 338,
+    "distractor_id": 279
+  },
+  {
+    "id": "pronoun_050",
+    "category": "pronoun_resolution",
+    "clean_prompt": "One day, Dan found a toy, so",
+    "corrupted_prompt": "One day, Amy found a toy, so",
+    "target": " he",
+    "distractor": " she",
+    "target_id": 279,
+    "distractor_id": 338
+  },
+  {
+    "id": "causal_001",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, The cup fell on the floor and",
+    "corrupted_prompt": "Once upon a time, The bird spread its wings and",
+    "target": " broke",
+    "distractor": " flew",
+    "target_id": 1695,
+    "distractor_id": 929
+  },
+  {
+    "id": "causal_002",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, It started to rain, so the grass got",
+    "corrupted_prompt": "Once upon a time, The sun was hot, so the grass got",
+    "target": " wet",
+    "distractor": " dry",
+    "target_id": 1568,
+    "distractor_id": 1894
+  },
+  {
+    "id": "causal_003",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, The boy was very cold, so he put on his",
+    "corrupted_prompt": "Once upon a time, The boy was very hot, so he took off his",
+    "target": " coat",
+    "distractor": " hat",
+    "target_id": 2038,
+    "distractor_id": 1257
+  },
+  {
+    "id": "causal_004",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, The girl was very hungry, so she wanted to",
+    "corrupted_prompt": "Once upon a time, The girl was very sleepy, so she wanted to",
+    "target": " eat",
+    "distractor": " sleep",
+    "target_id": 755,
+    "distractor_id": 1380
+  },
+  {
+    "id": "causal_005",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, The ice cream sat in the sun and began to",
+    "corrupted_prompt": "Once upon a time, The water was in the cold and began to",
+    "target": " melt",
+    "distractor": " freeze",
+    "target_id": 3161,
+    "distractor_id": 5515
+  },
+  {
+    "id": "causal_006",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, The night was very dark, so Mom turned on the",
+    "corrupted_prompt": "Once upon a time, The room was very bright, so Mom turned off the",
+    "target": " light",
+    "distractor": " sun",
+    "target_id": 1355,
+    "distractor_id": 735
+  },
+  {
+    "id": "causal_007",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, The dog was very dirty, so they gave it a",
+    "corrupted_prompt": "Once upon a time, The dog was very hungry, so they gave it a",
+    "target": " bath",
+    "distractor": " bone",
+    "target_id": 1786,
+    "distractor_id": 2803
+  },
+  {
+    "id": "causal_008",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, The baby was crying, so Dad tried to make her",
+    "corrupted_prompt": "Once upon a time, The baby was happy, so Dad saw her",
+    "target": " smile",
+    "distractor": " cry",
+    "target_id": 1019,
+    "distractor_id": 972
+  },
+  {
+    "id": "causal_009",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, The wind blew hard and the leaves began to",
+    "corrupted_prompt": "Once upon a time, The rain fell hard and the water began to",
+    "target": " fall",
+    "distractor": " jump",
+    "target_id": 1545,
+    "distractor_id": 864
+  },
+  {
+    "id": "causal_010",
+    "category": "causal_continuation",
+    "clean_prompt": "Once upon a time, The fire was very hot, so it could",
+    "corrupted_prompt": "Once upon a time, The snow was very cold, so it could",
+    "target": " burn",
+    "distractor": " snow",
+    "target_id": 2653,
+    "distractor_id": 1423
+  },
+  {
+    "id": "causal_011",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, The cup fell on the floor and",
+    "corrupted_prompt": "One morning, The bird spread its wings and",
+    "target": " broke",
+    "distractor": " flew",
+    "target_id": 1695,
+    "distractor_id": 929
+  },
+  {
+    "id": "causal_012",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, It started to rain, so the grass got",
+    "corrupted_prompt": "One morning, The sun was hot, so the grass got",
+    "target": " wet",
+    "distractor": " dry",
+    "target_id": 1568,
+    "distractor_id": 1894
+  },
+  {
+    "id": "causal_013",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, The boy was very cold, so he put on his",
+    "corrupted_prompt": "One morning, The boy was very hot, so he took off his",
+    "target": " coat",
+    "distractor": " hat",
+    "target_id": 2038,
+    "distractor_id": 1257
+  },
+  {
+    "id": "causal_014",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, The girl was very hungry, so she wanted to",
+    "corrupted_prompt": "One morning, The girl was very sleepy, so she wanted to",
+    "target": " eat",
+    "distractor": " sleep",
+    "target_id": 755,
+    "distractor_id": 1380
+  },
+  {
+    "id": "causal_015",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, The ice cream sat in the sun and began to",
+    "corrupted_prompt": "One morning, The water was in the cold and began to",
+    "target": " melt",
+    "distractor": " freeze",
+    "target_id": 3161,
+    "distractor_id": 5515
+  },
+  {
+    "id": "causal_016",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, The night was very dark, so Mom turned on the",
+    "corrupted_prompt": "One morning, The room was very bright, so Mom turned off the",
+    "target": " light",
+    "distractor": " sun",
+    "target_id": 1355,
+    "distractor_id": 735
+  },
+  {
+    "id": "causal_017",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, The dog was very dirty, so they gave it a",
+    "corrupted_prompt": "One morning, The dog was very hungry, so they gave it a",
+    "target": " bath",
+    "distractor": " bone",
+    "target_id": 1786,
+    "distractor_id": 2803
+  },
+  {
+    "id": "causal_018",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, The baby was crying, so Dad tried to make her",
+    "corrupted_prompt": "One morning, The baby was happy, so Dad saw her",
+    "target": " smile",
+    "distractor": " cry",
+    "target_id": 1019,
+    "distractor_id": 972
+  },
+  {
+    "id": "causal_019",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, The wind blew hard and the leaves began to",
+    "corrupted_prompt": "One morning, The rain fell hard and the water began to",
+    "target": " fall",
+    "distractor": " jump",
+    "target_id": 1545,
+    "distractor_id": 864
+  },
+  {
+    "id": "causal_020",
+    "category": "causal_continuation",
+    "clean_prompt": "One morning, The fire was very hot, so it could",
+    "corrupted_prompt": "One morning, The snow was very cold, so it could",
+    "target": " burn",
+    "distractor": " snow",
+    "target_id": 2653,
+    "distractor_id": 1423
+  },
+  {
+    "id": "causal_021",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, The cup fell on the floor and",
+    "corrupted_prompt": "Yesterday, The bird spread its wings and",
+    "target": " broke",
+    "distractor": " flew",
+    "target_id": 1695,
+    "distractor_id": 929
+  },
+  {
+    "id": "causal_022",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, It started to rain, so the grass got",
+    "corrupted_prompt": "Yesterday, The sun was hot, so the grass got",
+    "target": " wet",
+    "distractor": " dry",
+    "target_id": 1568,
+    "distractor_id": 1894
+  },
+  {
+    "id": "causal_023",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, The boy was very cold, so he put on his",
+    "corrupted_prompt": "Yesterday, The boy was very hot, so he took off his",
+    "target": " coat",
+    "distractor": " hat",
+    "target_id": 2038,
+    "distractor_id": 1257
+  },
+  {
+    "id": "causal_024",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, The girl was very hungry, so she wanted to",
+    "corrupted_prompt": "Yesterday, The girl was very sleepy, so she wanted to",
+    "target": " eat",
+    "distractor": " sleep",
+    "target_id": 755,
+    "distractor_id": 1380
+  },
+  {
+    "id": "causal_025",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, The ice cream sat in the sun and began to",
+    "corrupted_prompt": "Yesterday, The water was in the cold and began to",
+    "target": " melt",
+    "distractor": " freeze",
+    "target_id": 3161,
+    "distractor_id": 5515
+  },
+  {
+    "id": "causal_026",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, The night was very dark, so Mom turned on the",
+    "corrupted_prompt": "Yesterday, The room was very bright, so Mom turned off the",
+    "target": " light",
+    "distractor": " sun",
+    "target_id": 1355,
+    "distractor_id": 735
+  },
+  {
+    "id": "causal_027",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, The dog was very dirty, so they gave it a",
+    "corrupted_prompt": "Yesterday, The dog was very hungry, so they gave it a",
+    "target": " bath",
+    "distractor": " bone",
+    "target_id": 1786,
+    "distractor_id": 2803
+  },
+  {
+    "id": "causal_028",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, The baby was crying, so Dad tried to make her",
+    "corrupted_prompt": "Yesterday, The baby was happy, so Dad saw her",
+    "target": " smile",
+    "distractor": " cry",
+    "target_id": 1019,
+    "distractor_id": 972
+  },
+  {
+    "id": "causal_029",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, The wind blew hard and the leaves began to",
+    "corrupted_prompt": "Yesterday, The rain fell hard and the water began to",
+    "target": " fall",
+    "distractor": " jump",
+    "target_id": 1545,
+    "distractor_id": 864
+  },
+  {
+    "id": "causal_030",
+    "category": "causal_continuation",
+    "clean_prompt": "Yesterday, The fire was very hot, so it could",
+    "corrupted_prompt": "Yesterday, The snow was very cold, so it could",
+    "target": " burn",
+    "distractor": " snow",
+    "target_id": 2653,
+    "distractor_id": 1423
+  },
+  {
+    "id": "causal_031",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, The cup fell on the floor and",
+    "corrupted_prompt": "In the park, The bird spread its wings and",
+    "target": " broke",
+    "distractor": " flew",
+    "target_id": 1695,
+    "distractor_id": 929
+  },
+  {
+    "id": "causal_032",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, It started to rain, so the grass got",
+    "corrupted_prompt": "In the park, The sun was hot, so the grass got",
+    "target": " wet",
+    "distractor": " dry",
+    "target_id": 1568,
+    "distractor_id": 1894
+  },
+  {
+    "id": "causal_033",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, The boy was very cold, so he put on his",
+    "corrupted_prompt": "In the park, The boy was very hot, so he took off his",
+    "target": " coat",
+    "distractor": " hat",
+    "target_id": 2038,
+    "distractor_id": 1257
+  },
+  {
+    "id": "causal_034",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, The girl was very hungry, so she wanted to",
+    "corrupted_prompt": "In the park, The girl was very sleepy, so she wanted to",
+    "target": " eat",
+    "distractor": " sleep",
+    "target_id": 755,
+    "distractor_id": 1380
+  },
+  {
+    "id": "causal_035",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, The ice cream sat in the sun and began to",
+    "corrupted_prompt": "In the park, The water was in the cold and began to",
+    "target": " melt",
+    "distractor": " freeze",
+    "target_id": 3161,
+    "distractor_id": 5515
+  },
+  {
+    "id": "causal_036",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, The night was very dark, so Mom turned on the",
+    "corrupted_prompt": "In the park, The room was very bright, so Mom turned off the",
+    "target": " light",
+    "distractor": " sun",
+    "target_id": 1355,
+    "distractor_id": 735
+  },
+  {
+    "id": "causal_037",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, The dog was very dirty, so they gave it a",
+    "corrupted_prompt": "In the park, The dog was very hungry, so they gave it a",
+    "target": " bath",
+    "distractor": " bone",
+    "target_id": 1786,
+    "distractor_id": 2803
+  },
+  {
+    "id": "causal_038",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, The baby was crying, so Dad tried to make her",
+    "corrupted_prompt": "In the park, The baby was happy, so Dad saw her",
+    "target": " smile",
+    "distractor": " cry",
+    "target_id": 1019,
+    "distractor_id": 972
+  },
+  {
+    "id": "causal_039",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, The wind blew hard and the leaves began to",
+    "corrupted_prompt": "In the park, The rain fell hard and the water began to",
+    "target": " fall",
+    "distractor": " jump",
+    "target_id": 1545,
+    "distractor_id": 864
+  },
+  {
+    "id": "causal_040",
+    "category": "causal_continuation",
+    "clean_prompt": "In the park, The fire was very hot, so it could",
+    "corrupted_prompt": "In the park, The snow was very cold, so it could",
+    "target": " burn",
+    "distractor": " snow",
+    "target_id": 2653,
+    "distractor_id": 1423
+  },
+  {
+    "id": "causal_041",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, The cup fell on the floor and",
+    "corrupted_prompt": "At home, The bird spread its wings and",
+    "target": " broke",
+    "distractor": " flew",
+    "target_id": 1695,
+    "distractor_id": 929
+  },
+  {
+    "id": "causal_042",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, It started to rain, so the grass got",
+    "corrupted_prompt": "At home, The sun was hot, so the grass got",
+    "target": " wet",
+    "distractor": " dry",
+    "target_id": 1568,
+    "distractor_id": 1894
+  },
+  {
+    "id": "causal_043",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, The boy was very cold, so he put on his",
+    "corrupted_prompt": "At home, The boy was very hot, so he took off his",
+    "target": " coat",
+    "distractor": " hat",
+    "target_id": 2038,
+    "distractor_id": 1257
+  },
+  {
+    "id": "causal_044",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, The girl was very hungry, so she wanted to",
+    "corrupted_prompt": "At home, The girl was very sleepy, so she wanted to",
+    "target": " eat",
+    "distractor": " sleep",
+    "target_id": 755,
+    "distractor_id": 1380
+  },
+  {
+    "id": "causal_045",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, The ice cream sat in the sun and began to",
+    "corrupted_prompt": "At home, The water was in the cold and began to",
+    "target": " melt",
+    "distractor": " freeze",
+    "target_id": 3161,
+    "distractor_id": 5515
+  },
+  {
+    "id": "causal_046",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, The night was very dark, so Mom turned on the",
+    "corrupted_prompt": "At home, The room was very bright, so Mom turned off the",
+    "target": " light",
+    "distractor": " sun",
+    "target_id": 1355,
+    "distractor_id": 735
+  },
+  {
+    "id": "causal_047",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, The dog was very dirty, so they gave it a",
+    "corrupted_prompt": "At home, The dog was very hungry, so they gave it a",
+    "target": " bath",
+    "distractor": " bone",
+    "target_id": 1786,
+    "distractor_id": 2803
+  },
+  {
+    "id": "causal_048",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, The baby was crying, so Dad tried to make her",
+    "corrupted_prompt": "At home, The baby was happy, so Dad saw her",
+    "target": " smile",
+    "distractor": " cry",
+    "target_id": 1019,
+    "distractor_id": 972
+  },
+  {
+    "id": "causal_049",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, The wind blew hard and the leaves began to",
+    "corrupted_prompt": "At home, The rain fell hard and the water began to",
+    "target": " fall",
+    "distractor": " jump",
+    "target_id": 1545,
+    "distractor_id": 864
+  },
+  {
+    "id": "causal_050",
+    "category": "causal_continuation",
+    "clean_prompt": "At home, The fire was very hot, so it could",
+    "corrupted_prompt": "At home, The snow was very cold, so it could",
+    "target": " burn",
+    "distractor": " snow",
+    "target_id": 2653,
+    "distractor_id": 1423
+  },
+  {
+    "id": "attr_001",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The tiny mouse was afraid of the big",
+    "corrupted_prompt": "Once upon a time, The big cat chased the tiny",
+    "target": " cat",
+    "distractor": " mouse",
+    "target_id": 704,
+    "distractor_id": 1322
+  },
+  {
+    "id": "attr_002",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The fish swam happily in the deep",
+    "corrupted_prompt": "Once upon a time, The bird flew happily in the blue",
+    "target": " water",
+    "distractor": " sky",
+    "target_id": 741,
+    "distractor_id": 856
+  },
+  {
+    "id": "attr_003",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The bright sun was shining in the",
+    "corrupted_prompt": "Once upon a time, The silver moon was glowing in the",
+    "target": " morning",
+    "distractor": " night",
+    "target_id": 1514,
+    "distractor_id": 1176
+  },
+  {
+    "id": "attr_004",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The dog wagged its tail and gave a loud",
+    "corrupted_prompt": "Once upon a time, The cat sat down and gave a soft",
+    "target": " bark",
+    "distractor": " meow",
+    "target_id": 2278,
+    "distractor_id": 5335
+  },
+  {
+    "id": "attr_005",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The baker made a sweet cake in the",
+    "corrupted_prompt": "Once upon a time, The farmer grew green corn in the",
+    "target": " kitchen",
+    "distractor": " garden",
+    "target_id": 1221,
+    "distractor_id": 849
+  },
+  {
+    "id": "attr_006",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The bunny had long ears and loved to",
+    "corrupted_prompt": "Once upon a time, The frog sat on a log and loved to",
+    "target": " hop",
+    "distractor": " swim",
+    "target_id": 1156,
+    "distractor_id": 1392
+  },
+  {
+    "id": "attr_007",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The snowman was made of cold white",
+    "corrupted_prompt": "Once upon a time, The sandcastle was made of warm yellow",
+    "target": " snow",
+    "distractor": " sand",
+    "target_id": 1423,
+    "distractor_id": 1218
+  },
+  {
+    "id": "attr_008",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The king wore a shiny gold",
+    "corrupted_prompt": "Once upon a time, The boy wore a warm red",
+    "target": " crown",
+    "distractor": " hat",
+    "target_id": 2771,
+    "distractor_id": 1257
+  },
+  {
+    "id": "attr_009",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The tree had many green",
+    "corrupted_prompt": "Once upon a time, The flower had many pink",
+    "target": " leaves",
+    "distractor": " birds",
+    "target_id": 1513,
+    "distractor_id": 1209
+  },
+  {
+    "id": "attr_010",
+    "category": "narrative_consistency",
+    "clean_prompt": "Once upon a time, The duck swam in the pond and said",
+    "corrupted_prompt": "Once upon a time, The cow stood in the field and said",
+    "target": " quack",
+    "distractor": " moo",
+    "target_id": 4601,
+    "distractor_id": 7091
+  },
+  {
+    "id": "attr_011",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The tiny mouse was afraid of the big",
+    "corrupted_prompt": "One morning, The big cat chased the tiny",
+    "target": " cat",
+    "distractor": " mouse",
+    "target_id": 704,
+    "distractor_id": 1322
+  },
+  {
+    "id": "attr_012",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The fish swam happily in the deep",
+    "corrupted_prompt": "One morning, The bird flew happily in the blue",
+    "target": " water",
+    "distractor": " sky",
+    "target_id": 741,
+    "distractor_id": 856
+  },
+  {
+    "id": "attr_013",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The bright sun was shining in the",
+    "corrupted_prompt": "One morning, The silver moon was glowing in the",
+    "target": " morning",
+    "distractor": " night",
+    "target_id": 1514,
+    "distractor_id": 1176
+  },
+  {
+    "id": "attr_014",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The dog wagged its tail and gave a loud",
+    "corrupted_prompt": "One morning, The cat sat down and gave a soft",
+    "target": " bark",
+    "distractor": " meow",
+    "target_id": 2278,
+    "distractor_id": 5335
+  },
+  {
+    "id": "attr_015",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The baker made a sweet cake in the",
+    "corrupted_prompt": "One morning, The farmer grew green corn in the",
+    "target": " kitchen",
+    "distractor": " garden",
+    "target_id": 1221,
+    "distractor_id": 849
+  },
+  {
+    "id": "attr_016",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The bunny had long ears and loved to",
+    "corrupted_prompt": "One morning, The frog sat on a log and loved to",
+    "target": " hop",
+    "distractor": " swim",
+    "target_id": 1156,
+    "distractor_id": 1392
+  },
+  {
+    "id": "attr_017",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The snowman was made of cold white",
+    "corrupted_prompt": "One morning, The sandcastle was made of warm yellow",
+    "target": " snow",
+    "distractor": " sand",
+    "target_id": 1423,
+    "distractor_id": 1218
+  },
+  {
+    "id": "attr_018",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The king wore a shiny gold",
+    "corrupted_prompt": "One morning, The boy wore a warm red",
+    "target": " crown",
+    "distractor": " hat",
+    "target_id": 2771,
+    "distractor_id": 1257
+  },
+  {
+    "id": "attr_019",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The tree had many green",
+    "corrupted_prompt": "One morning, The flower had many pink",
+    "target": " leaves",
+    "distractor": " birds",
+    "target_id": 1513,
+    "distractor_id": 1209
+  },
+  {
+    "id": "attr_020",
+    "category": "narrative_consistency",
+    "clean_prompt": "One morning, The duck swam in the pond and said",
+    "corrupted_prompt": "One morning, The cow stood in the field and said",
+    "target": " quack",
+    "distractor": " moo",
+    "target_id": 4601,
+    "distractor_id": 7091
+  },
+  {
+    "id": "attr_021",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The tiny mouse was afraid of the big",
+    "corrupted_prompt": "Yesterday, The big cat chased the tiny",
+    "target": " cat",
+    "distractor": " mouse",
+    "target_id": 704,
+    "distractor_id": 1322
+  },
+  {
+    "id": "attr_022",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The fish swam happily in the deep",
+    "corrupted_prompt": "Yesterday, The bird flew happily in the blue",
+    "target": " water",
+    "distractor": " sky",
+    "target_id": 741,
+    "distractor_id": 856
+  },
+  {
+    "id": "attr_023",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The bright sun was shining in the",
+    "corrupted_prompt": "Yesterday, The silver moon was glowing in the",
+    "target": " morning",
+    "distractor": " night",
+    "target_id": 1514,
+    "distractor_id": 1176
+  },
+  {
+    "id": "attr_024",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The dog wagged its tail and gave a loud",
+    "corrupted_prompt": "Yesterday, The cat sat down and gave a soft",
+    "target": " bark",
+    "distractor": " meow",
+    "target_id": 2278,
+    "distractor_id": 5335
+  },
+  {
+    "id": "attr_025",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The baker made a sweet cake in the",
+    "corrupted_prompt": "Yesterday, The farmer grew green corn in the",
+    "target": " kitchen",
+    "distractor": " garden",
+    "target_id": 1221,
+    "distractor_id": 849
+  },
+  {
+    "id": "attr_026",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The bunny had long ears and loved to",
+    "corrupted_prompt": "Yesterday, The frog sat on a log and loved to",
+    "target": " hop",
+    "distractor": " swim",
+    "target_id": 1156,
+    "distractor_id": 1392
+  },
+  {
+    "id": "attr_027",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The snowman was made of cold white",
+    "corrupted_prompt": "Yesterday, The sandcastle was made of warm yellow",
+    "target": " snow",
+    "distractor": " sand",
+    "target_id": 1423,
+    "distractor_id": 1218
+  },
+  {
+    "id": "attr_028",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The king wore a shiny gold",
+    "corrupted_prompt": "Yesterday, The boy wore a warm red",
+    "target": " crown",
+    "distractor": " hat",
+    "target_id": 2771,
+    "distractor_id": 1257
+  },
+  {
+    "id": "attr_029",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The tree had many green",
+    "corrupted_prompt": "Yesterday, The flower had many pink",
+    "target": " leaves",
+    "distractor": " birds",
+    "target_id": 1513,
+    "distractor_id": 1209
+  },
+  {
+    "id": "attr_030",
+    "category": "narrative_consistency",
+    "clean_prompt": "Yesterday, The duck swam in the pond and said",
+    "corrupted_prompt": "Yesterday, The cow stood in the field and said",
+    "target": " quack",
+    "distractor": " moo",
+    "target_id": 4601,
+    "distractor_id": 7091
+  },
+  {
+    "id": "attr_031",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The tiny mouse was afraid of the big",
+    "corrupted_prompt": "In the park, The big cat chased the tiny",
+    "target": " cat",
+    "distractor": " mouse",
+    "target_id": 704,
+    "distractor_id": 1322
+  },
+  {
+    "id": "attr_032",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The fish swam happily in the deep",
+    "corrupted_prompt": "In the park, The bird flew happily in the blue",
+    "target": " water",
+    "distractor": " sky",
+    "target_id": 741,
+    "distractor_id": 856
+  },
+  {
+    "id": "attr_033",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The bright sun was shining in the",
+    "corrupted_prompt": "In the park, The silver moon was glowing in the",
+    "target": " morning",
+    "distractor": " night",
+    "target_id": 1514,
+    "distractor_id": 1176
+  },
+  {
+    "id": "attr_034",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The dog wagged its tail and gave a loud",
+    "corrupted_prompt": "In the park, The cat sat down and gave a soft",
+    "target": " bark",
+    "distractor": " meow",
+    "target_id": 2278,
+    "distractor_id": 5335
+  },
+  {
+    "id": "attr_035",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The baker made a sweet cake in the",
+    "corrupted_prompt": "In the park, The farmer grew green corn in the",
+    "target": " kitchen",
+    "distractor": " garden",
+    "target_id": 1221,
+    "distractor_id": 849
+  },
+  {
+    "id": "attr_036",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The bunny had long ears and loved to",
+    "corrupted_prompt": "In the park, The frog sat on a log and loved to",
+    "target": " hop",
+    "distractor": " swim",
+    "target_id": 1156,
+    "distractor_id": 1392
+  },
+  {
+    "id": "attr_037",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The snowman was made of cold white",
+    "corrupted_prompt": "In the park, The sandcastle was made of warm yellow",
+    "target": " snow",
+    "distractor": " sand",
+    "target_id": 1423,
+    "distractor_id": 1218
+  },
+  {
+    "id": "attr_038",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The king wore a shiny gold",
+    "corrupted_prompt": "In the park, The boy wore a warm red",
+    "target": " crown",
+    "distractor": " hat",
+    "target_id": 2771,
+    "distractor_id": 1257
+  },
+  {
+    "id": "attr_039",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The tree had many green",
+    "corrupted_prompt": "In the park, The flower had many pink",
+    "target": " leaves",
+    "distractor": " birds",
+    "target_id": 1513,
+    "distractor_id": 1209
+  },
+  {
+    "id": "attr_040",
+    "category": "narrative_consistency",
+    "clean_prompt": "In the park, The duck swam in the pond and said",
+    "corrupted_prompt": "In the park, The cow stood in the field and said",
+    "target": " quack",
+    "distractor": " moo",
+    "target_id": 4601,
+    "distractor_id": 7091
+  },
+  {
+    "id": "attr_041",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The tiny mouse was afraid of the big",
+    "corrupted_prompt": "At home, The big cat chased the tiny",
+    "target": " cat",
+    "distractor": " mouse",
+    "target_id": 704,
+    "distractor_id": 1322
+  },
+  {
+    "id": "attr_042",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The fish swam happily in the deep",
+    "corrupted_prompt": "At home, The bird flew happily in the blue",
+    "target": " water",
+    "distractor": " sky",
+    "target_id": 741,
+    "distractor_id": 856
+  },
+  {
+    "id": "attr_043",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The bright sun was shining in the",
+    "corrupted_prompt": "At home, The silver moon was glowing in the",
+    "target": " morning",
+    "distractor": " night",
+    "target_id": 1514,
+    "distractor_id": 1176
+  },
+  {
+    "id": "attr_044",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The dog wagged its tail and gave a loud",
+    "corrupted_prompt": "At home, The cat sat down and gave a soft",
+    "target": " bark",
+    "distractor": " meow",
+    "target_id": 2278,
+    "distractor_id": 5335
+  },
+  {
+    "id": "attr_045",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The baker made a sweet cake in the",
+    "corrupted_prompt": "At home, The farmer grew green corn in the",
+    "target": " kitchen",
+    "distractor": " garden",
+    "target_id": 1221,
+    "distractor_id": 849
+  },
+  {
+    "id": "attr_046",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The bunny had long ears and loved to",
+    "corrupted_prompt": "At home, The frog sat on a log and loved to",
+    "target": " hop",
+    "distractor": " swim",
+    "target_id": 1156,
+    "distractor_id": 1392
+  },
+  {
+    "id": "attr_047",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The snowman was made of cold white",
+    "corrupted_prompt": "At home, The sandcastle was made of warm yellow",
+    "target": " snow",
+    "distractor": " sand",
+    "target_id": 1423,
+    "distractor_id": 1218
+  },
+  {
+    "id": "attr_048",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The king wore a shiny gold",
+    "corrupted_prompt": "At home, The boy wore a warm red",
+    "target": " crown",
+    "distractor": " hat",
+    "target_id": 2771,
+    "distractor_id": 1257
+  },
+  {
+    "id": "attr_049",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The tree had many green",
+    "corrupted_prompt": "At home, The flower had many pink",
+    "target": " leaves",
+    "distractor": " birds",
+    "target_id": 1513,
+    "distractor_id": 1209
+  },
+  {
+    "id": "attr_050",
+    "category": "narrative_consistency",
+    "clean_prompt": "At home, The duck swam in the pond and said",
+    "corrupted_prompt": "At home, The cow stood in the field and said",
+    "target": " quack",
+    "distractor": " moo",
+    "target_id": 4601,
+    "distractor_id": 7091
+  }
+]
