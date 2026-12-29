@@ -1,6 +1,6 @@
 # Maritime TinyLM — Live Session State & Handoff Snapshot
 
-*Last updated: 2026-12-28 (local repo: `/home/curious/Documents/hermes-projects/maritime-tiny-llm`)*
+*Last updated: 2026-12-29 (local repo: `/home/curious/Documents/hermes-projects/maritime-tiny-llm`)*
 
 ---
 
@@ -47,11 +47,15 @@
     - *Item 3, MLP0:* `analyze_track1_circuits.py` (lines 184–189) replaces `mlp_post.0` at **every position**. That hands the swapped colour token back to the model, so it measures embedding restoration, not tracking. Position-specific patching gives MLP0 **0.83–0.95 at the swapped token and only 0.07–0.11 at the final position**. The late entity-mover head is the real finding: it carries the colour to the final position only in the last 1–2 layers.
     - *Item 2, induction:* the null result holds for **random tokens only**. On natural repeated text, baseline L5H0 reaches 0.146 induction attention and order-dependent copying gives ~0.15–0.18 nats in GPT-2-style models. Both grow gradually from 12M to 65M tokens, with no phase transition. Note that 9m-modern, despite its strong prev-token head, shows the *least* order-dependent copying (0.06).
 
-### Run 3 — Track 2: Flagship 24M 3-Domain DiLoCo (`tinylm-t2-*`) — **RUNNING (Round 8 / 55)**
-- **Live training:** **Round 8 / 55** (`52.43M / 360.4M` tokens), all 8 workers (`tinylm-t2-w00..w07`) + coordinator (`sbx-qevxzhezibgdrhsy`) running; `scripts/fleet_monitor.py --prefix tinylm-t2- --interval 900` active locally.
-- **Evaluation suite READY & TESTED (`scripts/eval_track2.py`, `tests/test_eval_track2.py`):**
-  - Supports `--device auto` (uses CUDA on RTX 5060 via `.venv-gpu` or CPU via `.venv`).
-  - Evaluates per-domain val loss/PPL (`val_cosmopedia.bin`, `val_fineweb.bin`, `val_python.bin`), developmental `[seg][seg]` induction phase transition, code-vs-prose MLP neuron Cohen's d & attention entropy modularity, and 3-domain sample generations + 3 figures.
+### Run 3 — Track 2: Flagship 24M 3-Domain DiLoCo (`tinylm-t2-*`) — **TRAINING DONE (55/55) & EVALUATED; VM SHUTDOWN UNVERIFIED**
+- **Training:** finished all **55/55 outer rounds = 360.45M tokens** in 13.6 h (final avg worker loss 3.765). Deliverables are downloaded to `runs/tinylm-25m-diloco/` (`checkpoints_25m/developmental/` 12 checkpoints, `results_25m/diloco_metrics.jsonl`, `coord.log`, `deliverables.tar.gz`; all gitignored).
+- **VMs:** whether the 8 workers (`tinylm-t2-w00..w07`) and the coordinator (`sbx-qevxzhezibgdrhsy`) were killed is **not yet confirmed**. On 2026-12-29 `maritime sandboxes list --json` timed out repeatedly: api.maritime.sh and maritime.sh were unreachable, while other sites loaded. `fleet_monitor.py` is no longer running locally.
+- **Evaluation:** `scripts/eval_track2.py` has run → `results/track2/track2_eval.json`, `eval.log`, 4 figures. Write-up: `REPORT.md` §4 and the site (https://seshuthota.github.io/tiny-llm/#track2).
+  - Val loss at 360M: cosmopedia 3.25 / fineweb-edu 4.40 / Python 3.63 (16k BPE; not comparable with Track 1).
+  - Natural-text order gain: **0.44 / 0.71 / 1.02 nats**, 3–6× Track 1's 0.14–0.18, and still rising. It grows gradually from about 130M tokens.
+  - Random-token induction attention reaches **0.277 (L8H2)**, against at most 0.11 in Track 1. The top prev-token head is at 0.83. But random-token **copy accuracy is only 0.004**, so there is still no working general induction.
+  - Code-vs-prose neurons (|d| > 1) appear only in L9 (1.2% Python / 0.4% prose); other layers are about 0%.
+  - Generations have the shape of each domain but are incoherent.
 
 ### Track 3 — Synthetic Reasoning & Grokking — **100% DONE LOCALLY ON RTX 5060 ($0 CLOUD COST)**
 - **Track 3A — Modular Addition mod-97 (`results_track3/grokking_mod97/metrics.jsonl`, `checkpoints_track3/grokking_mod97/`):**
@@ -66,19 +70,12 @@
     - With 2–4 ops, accuracy falls with each extra dependency hop (3 ops: 1.00 / 0.87 / 0.48 / 0.20).
     - **Fresh-data control** (`results_track3/fresh_data_s{42,43}.json`): with a new batch every step, 4 layers / 6 ops **escapes the plateau** in seed 43 (validation 0.59 at 12k steps and rising; depth-0 1.00, depth-1 0.82). Seed 42 is still at 0.25. So the failure is memorisation plus a seed-dependent plateau, not depth.
 - **Figure:** `results/figures/track3_grokking_and_state_tracking.png` (generated via `scripts/plot_track3.py`).
-- **Tests:** `.venv/bin/pytest -q` → **13 passed in 7.16s** (0 warnings).
+- **Tests:** `.venv/bin/pytest -q` → **14 passed** (2026-12-29).
 
 ---
 
 ## 3. Exact Next Steps When Resuming
-1. **Monitor Track 2 (`24M` 3-Domain DiLoCo)** until `round_id == 55` (`done: true`), download deliverables to `runs/tinylm-25m-diloco/` (plus `data/artifacts_multidomain/{tokenizer.json,val_*.bin}`), and kill all `tinylm-t2-*` VMs.
-2. **Run Track 2 evaluation & interpretability on local RTX 5060 GPU:**
-   ```bash
-   PYTHONPATH=. .venv-gpu/bin/python scripts/eval_track2.py \
-       --run-dir runs/tinylm-25m-diloco \
-       --config configs/tinylm_25m_diloco.yaml \
-       --data-dir data/artifacts_multidomain \
-       --out-dir results/track2 --device cuda
-   ```
-3. **Optional Track 4:** Auto-interpretability / LLM-judge story grading using the separate $50 AI credit pool.
-4. **Final audit before Jan 2:** Confirm `maritime sandboxes list --json` shows **0 running/paused project VMs**.
+1. **Confirm all Track 2 VMs are killed** once Maritime is reachable: `maritime sandboxes list --json` must show no `tinylm-t2-*` or `sbx-qevxzhezibgdrhsy`. Kill any that remain. Never touch `autosim-weather-big`.
+2. **Optional Track 4:** auto-interpretability / LLM-judge story grading using the separate $50 AI-credit pool. Needs user approval.
+3. **Optional, $0 (local GPU):** longer (~30k-step) fresh-data state-tracking runs to see whether seed 42 escapes the plateau and how deep hops get. Track 2 follow-ups on the downloaded checkpoints: position-specific patching / ablation of L8H2, and whether random-token copying appears with longer sequences.
+4. **Final audit before Jan 2:** 0 running/paused project VMs; no secrets in the repo (git: https://github.com/seshuthota/tiny-llm, public).
