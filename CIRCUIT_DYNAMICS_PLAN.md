@@ -51,6 +51,30 @@ distance back, and whether the next token matches the earlier continuation ("ind
   rate (≥ 3% of tokens), so 20% Python raises the mix rate by a small relative amount (< 30%).
 Step 2 (controlled mixes) is designed from step 1's numbers and preregistered then.
 
+**Step 1 result** (`scripts/repetition_stats.py` → `results/e3/repetition_stats.json`). Bigram-key induction-
+predictable rate (ind2): cosmopedia 2.9%, fineweb-edu 4.6%, Python 14.0% (3–5× prose; median distance back 27
+tokens vs 41–53). Training mixes (first 8M tokens): py0 3.42%, py20 4.18%, ratio **1.22**. Both predictions hold:
+prose is ≥ 3%, and 20% Python adds only +22%. (The py20 mix rate is below the 0.2/0.8 blend of the val rates,
+5.8%; not resolved, but it doesn't change the conclusion.)
+
+**Step 2 design (preregistered 2026-12-30, before data was built).** `data/make_repeat_mix.py` splices a span of a
+row's own text (16–64 tokens) later into the same 256-token row, in a fraction p of boundary-free rows of the py0
+stream. Calibration on 8M tokens: ind2 ≈ 3.42% + 9.4% × p. Arms, all seed 42, 16,384 tok/step, constant LR, 90M
+tokens, a checkpoint every 2M tokens, evaluated on the *unmodified* natural val sets:
+- `e3-rep000` p = 0 (py0 dense rerun, base rate 3.4%)
+- `e3-rep008` p = 0.08 (≈ 4.2%, matches py20's rate)
+- `e3-rep036` p = 0.36 (≈ 6.8%, 2×)
+- `e3-rep100` p = 1.0 (≈ 12.8%, 3.7×)
+
+Metric: tokens to prose order gain ≥ 0.3 (as E1). Seed spread in Exp B was 4.7M tokens.
+- **Prediction A (Python null explained):** `rep008` crosses within ±5M tokens of `rep000`.
+- **Prediction B (repetition speeds up induction, Chen et al. transfers to this scale):** `rep100` crosses ≥ 30%
+  earlier (in tokens) than `rep000`, and the crossings are ordered rep000 ≥ rep036 ≥ rep100.
+- If B fails (rep100 within ±5M of rep000), within-context repetition is not the bottleneck for induction onset at
+  24M / this data; the Python null then is not about repetition rate.
+Confound stated in advance: splices also break grammar at two points per modified row, and their distances (median
+≈ 80–90) are longer than Python's.
+
 ## E4. Does the layer-0 precursor predict the state-tracking escape?
 
 REPORT §3.4: on 2 seeds, layer-0 query→queried-variable attention jumps 500–750 steps before depth-0 accuracy

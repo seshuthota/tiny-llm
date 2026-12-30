@@ -64,6 +64,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=REPO / "results/e3/repetition_stats.json")
     ap.add_argument("--train-tokens", type=int, default=8_000_000)
+    ap.add_argument("--extra-dirs", type=Path, nargs="*", default=[], help="also measure these streams' first shard")
     args = ap.parse_args()
     res = {"by_domain_val": {}, "train_mix_first_tokens": {}}
     d20 = REPO / "data/artifacts_local_py20"
@@ -75,6 +76,10 @@ def main() -> None:
         arr = np.memmap(REPO / f"data/artifacts_local_{mix}/train_shard_00.bin", dtype=np.uint16, mode="r")
         res["train_mix_first_tokens"][mix] = window_stats(arr, args.train_tokens)
         print(mix, res["train_mix_first_tokens"][mix], flush=True)
+    for d in args.extra_dirs:
+        arr = np.memmap(d / "train_shard_00.bin", dtype=np.uint16, mode="r")
+        res["train_mix_first_tokens"][d.name] = window_stats(arr, args.train_tokens)
+        print(d.name, res["train_mix_first_tokens"][d.name], flush=True)
     a, b = res["train_mix_first_tokens"]["py20"], res["train_mix_first_tokens"]["py0"]
     res["py20_over_py0"] = {k: a[k] / b[k] for k in ["ind1_hit", "ind2_hit", "key2_seen"]}
     args.out.parent.mkdir(parents=True, exist_ok=True)
