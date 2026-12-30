@@ -8,6 +8,7 @@ earlier claims that didn't survive a control are kept, corrected, in the record.
 - **Full report with every number and its source:** [`REPORT.md`](REPORT.md)
 - **The story, including our mistakes:** [`BLOG.md`](BLOG.md)
 - **Latest preregistered experiments:** [`CIRCUIT_DYNAMICS_PLAN.md`](CIRCUIT_DYNAMICS_PLAN.md)
+- **All model weights (1,256 checkpoints, safetensors):** <https://huggingface.co/CuriousDragon/tiny-llm-checkpoints>
 
 ## What's in it
 
