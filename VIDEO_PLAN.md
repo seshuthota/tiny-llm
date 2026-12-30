@@ -40,7 +40,7 @@
 3. **"Two ways to train: ordinary training vs DiLoCo"** (site §9). What an optimiser step is, why DiLoCo exists (many slow-connected machines), what workers and averaging are, and what we found it cost here.
 4. **"Watching grokking happen"** (site §7). Memorising vs understanding. Modular arithmetic as clock arithmetic. Train vs validation accuracy. The sudden jump. The Fourier "clock" representation that appears, and how removing it breaks the model.
 5. **"Activation patching: how we find which part does what"** (site §4). Two prompts that differ in one word. Swapping one internal piece from one run into the other. Reading off which piece carries the information. The mistake we made (patching every position) and why it misled us.
-6. **"Same prompt, from 12M to 100M tokens"** (site §2). The same story prompt written at each training snapshot. Loss and judge scores rise alongside. Why our tests stopped improving while the stories kept getting better.
+6. **"Same prompt, from 4M to 100M tokens"** (site §2). The same story prompt written at 4M, 12M, 50M and 100M tokens (one prompt picked for clarity, and the video says so), then the 50-prompt averages from both judges. Loss and judge scores rise alongside. Why our tests stopped improving while the stories kept getting better.
 7. *(optional)* **"State tracking: a long plateau, then sudden learning"** (site §8).
 
 ## Process
@@ -48,3 +48,7 @@
 1. Build the pilot (video 1) with the shared pieces, and review it on the tunnel link before going further.
 2. Adjust the voice, pace, style and length from that feedback, then make videos 2–6.
 3. Add the videos to `docs/index.html` and a note under "Reproduce it", then push to GitHub Pages.
+
+## Status (2026-12-30)
+
+Videos 1–6 are made (`scripts/videos/<name>.py`, output in `docs/videos/`) and embedded in the site sections above; video 6 is `stories.py`. Video 7 is not made. Voice: `af_heart` at 0.9; change `VOICE` in `scripts/videos/common.py` and re-run a script to re-voice it (speech is cached per voice).

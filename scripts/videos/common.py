@@ -165,6 +165,9 @@ def lerp(a: float, b: float, x: float) -> float:
 # ---------------------------------------------------------------- build
 def build(name: str, series: str, scenes: list[Scene], poster_at: float | None = None) -> Path:
     all_sents = [s for sc in scenes for s in sc.say]
+    too_long = [s for s in all_sents if len(textwrap.wrap(s, 92)) > 3]
+    if too_long:
+        raise ValueError("captions longer than 3 lines; split these sentences:\n" + "\n".join(too_long))
     paths = speak(all_sents)
     audio_parts, timeline, vtt, t = [], [], [], 0.0
     i = 0
@@ -245,3 +248,34 @@ def build(name: str, series: str, scenes: list[Scene], poster_at: float | None =
     plt.close(fig)
     print(f"[done] {mp4} ({mp4.stat().st_size / 1e6:.1f} MB, {total / 60:.1f} min)")
     return mp4
+
+
+def tag(ax, text: str = "illustration", x: float = 0.99, y: float = 0.99) -> None:
+    """Small italic label, e.g. to mark a schematic picture that is not model data."""
+    ax.text(x, y, text, ha="right", va="top", fontsize=11, color=C["muted"], style="italic", transform=ax.transAxes)
+
+
+def arc(ax, x0, x1, y, rad=-0.45, color=None, lw=2.5, alpha=1.0, ls="-", y1=None) -> None:
+    from matplotlib.patches import FancyArrowPatch
+    ax.add_patch(FancyArrowPatch((x0, y), (x1, y if y1 is None else y1), connectionstyle=f"arc3,rad={rad}",
+                                 arrowstyle="-|>", mutation_scale=16, lw=lw, color=color or C["accent"],
+                                 alpha=alpha, ls=ls, transform=ax.transAxes))
+
+
+def pct(x: float) -> str:
+    if x == 0:
+        return "0%"
+    return f"{100 * x:.0f}%" if x >= 0.01 else f"{100 * x:.2f}%"
+
+
+def code_box(ax, text: str, x: float, y: float, w: float, h: float, title: str = "", color=None,
+             fontsize: int = 12, alpha: float = 1.0, max_lines: int = 14) -> None:
+    """A code panel: monospace text in a light box, clipped to max_lines."""
+    ax.add_patch(plt.Rectangle((x, y - h), w, h, facecolor=C["code"], edgecolor=color or C["line"], lw=2,
+                               alpha=alpha, transform=ax.transAxes))
+    if title:
+        ax.text(x, y + 0.02, title, fontsize=14, weight="bold", color=color or C["ink"], alpha=alpha,
+                transform=ax.transAxes)
+    lines = text.rstrip("\n").split("\n")[:max_lines]
+    ax.text(x + 0.015, y - 0.02, "\n".join(l[:52] for l in lines), va="top", fontsize=fontsize,
+            family="DejaVu Sans Mono", alpha=alpha, transform=ax.transAxes, linespacing=1.3)
