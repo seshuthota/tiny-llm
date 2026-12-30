@@ -1,0 +1,22 @@
+step      1 | batch loss 3.478 acc 0.000 | val 0.066 | d0=0.07 d1=0.07 d2=0.06 d3=0.08 d4=0.05
+step   1000 | batch loss 2.096 acc 0.297 | val 0.245 | d0=0.23 d1=0.32 d2=0.20 d3=0.16 d4=0.11
+step   2000 | batch loss 2.048 acc 0.254 | val 0.247 | d0=0.28 d1=0.32 d2=0.20 d3=0.15 d4=0.10
+step   3000 | batch loss 2.007 acc 0.281 | val 0.258 | d0=0.23 d1=0.34 d2=0.20 d3=0.17 d4=0.15
+step   4000 | batch loss 2.071 acc 0.230 | val 0.253 | d0=0.21 d1=0.33 d2=0.19 d3=0.18 d4=0.14
+step   5000 | batch loss 2.091 acc 0.203 | val 0.246 | d0=0.22 d1=0.33 d2=0.18 d3=0.17 d4=0.16
+step   6000 | batch loss 2.096 acc 0.238 | val 0.256 | d0=0.20 d1=0.34 d2=0.20 d3=0.15 d4=0.16
+step   7000 | batch loss 2.040 acc 0.273 | val 0.246 | d0=0.18 d1=0.33 d2=0.19 d3=0.15 d4=0.16
+step   8000 | batch loss 2.098 acc 0.234 | val 0.262 | d0=0.28 d1=0.34 d2=0.21 d3=0.14 d4=0.16
+step   9000 | batch loss 1.938 acc 0.316 | val 0.274 | d0=0.44 d1=0.35 d2=0.18 d3=0.16 d4=0.16
+step  10000 | batch loss 1.891 acc 0.312 | val 0.311 | d0=0.78 d1=0.35 d2=0.20 d3=0.18 d4=0.17
+step  11000 | batch loss 1.659 acc 0.375 | val 0.414 | d0=0.78 d1=0.53 d2=0.27 d3=0.21 d4=0.17
+step  12000 | batch loss 1.411 acc 0.480 | val 0.536 | d0=0.98 d1=0.72 d2=0.34 d3=0.22 d4=0.16
+step  13000 | batch loss 1.043 acc 0.594 | val 0.606 | d0=0.99 d1=0.79 d2=0.44 d3=0.27 d4=0.20
+step  14000 | batch loss 0.750 acc 0.672 | val 0.674 | d0=1.00 d1=0.83 d2=0.54 d3=0.39 d4=0.24
+step  15000 | batch loss 0.575 acc 0.762 | val 0.778 | d0=1.00 d1=0.93 d2=0.68 d3=0.49 d4=0.35
+step  16000 | batch loss 0.461 acc 0.828 | val 0.859 | d0=1.00 d1=0.98 d2=0.81 d3=0.60 d4=0.50
+step  17000 | batch loss 0.254 acc 0.902 | val 0.879 | d0=1.00 d1=0.99 d2=0.83 d3=0.64 d4=0.57
+step  18000 | batch loss 0.242 acc 0.902 | val 0.915 | d0=1.00 d1=1.00 d2=0.91 d3=0.72 d4=0.55
+step  19000 | batch loss 0.173 acc 0.953 | val 0.979 | d0=0.99 d1=1.00 d2=0.99 d3=0.95 d4=0.83
+step  20000 | batch loss 0.016 acc 0.996 | val 0.991 | d0=0.99 d1=1.00 d2=1.00 d3=0.99 d4=0.88
+wrote results_track3/e4/train_s44.json; training samples identical to a val sample: 0

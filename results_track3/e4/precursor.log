@@ -1,0 +1,15 @@
+seed 44: precursor 8000 escape 9750 lead 1750
+seed 45: precursor 5500 escape 6500 lead 1000
+seed 46: precursor 8000 escape 8250 lead 250
+seed 47: precursor 10000 escape 13500 lead 3500
+seed 48: precursor 12750 escape 13250 lead 500
+seed 49: precursor 9000 escape 9750 lead 750
+seed 50: precursor 8250 escape 8750 lead 500
+seed 51: precursor 10250 escape 10500 lead 250
+{
+ "n_seeds": 8,
+ "n_with_both": 8,
+ "n_precursor_strictly_first": 8,
+ "spearman_precursor_vs_escape": 0.8571428571428572,
+ "verdict": "replicated"
+}

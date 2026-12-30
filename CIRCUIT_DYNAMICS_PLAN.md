@@ -86,3 +86,16 @@ Definitions fixed now:
 
 **Prediction:** precursor precedes escape in ≥ 7/8 seeds, and precursor step predicts escape step across seeds
 with Spearman ρ ≥ 0.7. A lead in < 6/8 seeds or ρ < 0.4 counts as a failure to replicate.
+
+**E4 result (2026-12-30): replicated.** `scripts/run_e4_seeds.sh` → `results_track3/e4/precursor.json`.
+
+| seed | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 |
+|---|---|---|---|---|---|---|---|---|
+| precursor step | 8000 | 5500 | 8000 | 10000 | 12750 | 9000 | 8250 | 10250 |
+| escape step | 9750 | 6500 | 8250 | 13500 | 13250 | 9750 | 8750 | 10500 |
+| lead | 1750 | 1000 | 250 | 3500 | 500 | 750 | 500 | 250 |
+
+- Precursor strictly first in 8/8 seeds; Spearman ρ = 0.86 (0.86 with tie correction; Pearson 0.89). Both
+  preregistered bars (≥ 7/8, ρ ≥ 0.7) pass.
+- The lead is short and variable (median 625 steps, range 250–3,500), so the precursor says *that* the escape is
+  near, not exactly when. With the 2 earlier seeds (leads 500, 250 under the same definitions) it is 10/10.
