@@ -44,8 +44,8 @@ also used 7e-4, so this matches DiLoCo, not the best big-batch AdamW.
 
 - r = 3.53: between the preregistered bars (≥ 4 "explains most", ≤ 2 "does not"), so **partial**. On a log scale
   the 8× batch accounts for ln 3.53 / ln 6.48 ≈ 67% of the DiLoCo/AdamW token gap.
-- Not step-equivalent: the big batch needs 0.44× the steps (953 vs 2,159). An 8× batch is worth ~3.5× fewer
-  tokens-efficient but ~2.3× more step-efficient, the usual picture below the critical batch size.
+- Not step-equivalent: the big batch needs 0.44× the steps (953 vs 2,159). The 8× batch is ~3.5× less
+  token-efficient but ~2.3× more step-efficient, the usual picture below the critical batch size.
 - The dense rerun confirms the old interpolated crossing (35.4M vs ≈ 35.9M).
 - **Residual:** at the same 131k tokens per sequential step, DiLoCo needs 1.84× the tokens (229M vs 125M). → E2.
 
