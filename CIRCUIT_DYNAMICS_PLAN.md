@@ -54,7 +54,10 @@ also used 7e-4, so this matches DiLoCo, not the best big-batch AdamW.
 *Preregistered 2026-12-30, after E1, before any E2 run.* Remaining differences between Track 2 and `e1-bs131k-s42`:
 (i) cosine vs constant inner LR, (ii) DiLoCo's outer optimisation (8 workers × 50 local AdamW steps, averaged
 pseudo-gradients, outer Nesterov lr 0.7 / momentum 0.9), (iii) data (Track 2's multidomain shards, one per worker,
-vs the local py20 stream).
+vs the local py20 stream), (iv) numerics: Track 2 ran on 8 CPU VMs in plain fp32 (Gloo DDP, no autocast); every
+local run uses bf16 autocast + TF32 on the GPU. Hardware itself changes only speed, but (iv) is a real difference
+that REPORT §6's "three changes" list omits. Within-GPU comparisons (E1 runs vs each other, E2 arms vs
+`e1-bs131k-s42`) share (iii) and (iv), so they are clean; only P3 compares against the CPU run.
 
 Runs (seed 42, `data/artifacts_local_py20`, 131,072 tokens per sequential step, checkpoint every 13.1M tokens):
 - `e2-bs131k-cos`: `e1-bs131k-s42` with Track 2's cosine (warmup 200, 7e-4 → 7e-5 over 2,750 steps = 360.4M).
@@ -67,6 +70,8 @@ Predictions:
 - **P2 (outer optimisation is the residual):** `e2-sim-const` crosses at ≥ 187M (≥ 1.5× 124.9M).
 - **P3 (simulator reproduces Track 2):** `e2-sim-cos` crosses within ±25% of 229M. If P3 fails, data (iii) or an
   implementation difference matters and P1/P2 are read with that caveat.
+- **Conditional (added before E2 started):** if P3 fails, rerun `e2-sim-cos` in fp32 (no autocast, TF32 off) to
+  separate numerics (iv) from data (iii).
 Attribution rule: a factor "accounts for" the residual if switching it alone moves the crossing ≥ 50% of the way
 (log scale) from 124.9M to 229M.
 
