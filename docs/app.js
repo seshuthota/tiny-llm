@@ -550,6 +550,8 @@
     ['track4_judge2_agreement', 'Track 4: agreement between two judges'], ['track4_hard_autointerp_and_causality', 'Track 4: hard-decoy auto-interp and causal check'],
     ['tinystories_hidden_progress', 'What improves during the 12M–100M plateau'], ['hidden_progress', 'Track 3: inside the state-tracking plateau'],
     ['extension_python_ablation', 'Extension: 20% vs 0% Python'], ['extension_1b', 'Extension: 360M to 1B tokens'],
+    ['e1_batch', 'Circuit timing E1: batch size, per token vs per step'], ['e2_residual', 'Circuit timing E2: DiLoCo vs AdamW at equal batch'],
+    ['e3_repetition', 'Circuit timing E3: repetition rate vs induction onset'], ['e4_precursor', 'Circuit timing E4: layer-0 precursor vs plateau escape'],
   ];
   document.getElementById('gallery').innerHTML = FIGS.map(([f, cap]) => `<figure><img loading="lazy" src="figures/${f}.png" alt="${cap}"><figcaption>${cap}</figcaption></figure>`).join('');
   const lb = document.getElementById('lightbox');

@@ -28,6 +28,7 @@
   <a href="#track2">Track 2</a>
   <a href="#track4">Track 4</a>
   <a href="#extension">Python &amp; 1B</a>
+  <a href="#dynamics">Circuit timing</a>
   <a href="#corrections">Corrections</a>
   <a href="#figures">Figures</a>
   <a href="#reproduce">Reproduce</a>
@@ -55,10 +56,12 @@
     <div class="card"><span class="big">2.1 → 3.0</span>LLM-judged story quality from 12M to 100M tokens. The diagnostics plateau, but the stories keep getting better.</div>
     <div class="card warn"><span class="big">Refuted</span>the "serial depth barrier" story for state tracking. It was memorisation plus a long plateau; with fresh data, 4 layers solve it (99.5%+).</div>
     <div class="card warn"><span class="big">No</span>Python data is not needed for induction. With 0% or 20% code, copying forms at the same time (≈36M tokens), to the same strength, in the same 3-head circuit (§11).</div>
-    <div class="card"><span class="big">6×</span>faster emergence of copying when the same model and data are trained with plain AdamW instead of DiLoCo. Track 2's slow induction came mostly from how it was trained.</div>
+    <div class="card"><span class="big">6×</span>faster emergence of copying with plain AdamW than with DiLoCo. About two-thirds of that is batch size (DiLoCo used 8× more tokens per step); most of the rest is how DiLoCo merges its workers (§12).</div>
+    <div class="card"><span class="big">49%</span>earlier induction when the training text has 3.7× more repetition. 20% Python adds only +22% repetition, which is why it didn't help (§12).</div>
+    <div class="card"><span class="big">8 / 8</span>seeds where a layer-0 head forms before the state-tracking plateau ends: an internal warning sign, 250–3,500 steps ahead (§12).</div>
     <div class="card warn"><span class="big">6</span>of our own early claims retracted or qualified: the MLP0 "circuit", "backup heads", "no induction at all", "zero random-token copying", "code drives induction", and a too-easy neuron-explanation score.</div>
   </div>
-  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 workers (360M tokens). <b>Track 4</b> had an LLM (<code>gpt-6.3-astra</code>) grade 500 blinded stories and explain 40, then 160, neurons, with a second judge as a check. The <b>extension</b> retrained the Track 2 model with 20% vs 0% Python, and ran one model to 1B tokens.</p>
+  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 workers (360M tokens). <b>Track 4</b> had an LLM (<code>gpt-6.3-astra</code>) grade 500 blinded stories and explain 40, then 160, neurons, with a second judge as a check. The <b>extension</b> retrained the Track 2 model with 20% vs 0% Python, and ran one model to 1B tokens. Four <b>circuit-dynamics</b> experiments then asked what sets when a circuit forms.</p>
 </section>
 
 <!-- ============ SETUP ============ -->
@@ -520,7 +523,7 @@
     </tbody>
   </table></div>
   <div class="callout fix"><b class="t">Both tests negative</b>Python neither speeds up nor strengthens copying on prose. A model that never saw code builds the same 3-head circuit; three random heads do nothing. Which layer the heads land in depends on the starting weights (layer 4 vs layers 6–7), not on the data. What Python does buy is code that parses, a small edge on random-token copying, and no cost to prose per prose token.</div>
-  <p><b>The training method mattered far more.</b> With AdamW, the same model and data cross 0.3 nats about 6× sooner than with DiLoCo and copy random tokens at 0.11–0.17 top-1 accuracy, against 0.004. That comparison changes three things at once (optimiser, learning-rate schedule, data order), so we can't yet say which one matters.</p>
+  <p><b>The training method mattered far more.</b> With AdamW, the same model and data cross 0.3 nats about 6× sooner than with DiLoCo and copy random tokens at 0.11–0.17 top-1 accuracy, against 0.004. That comparison changed several things at once. §12 separates them: mostly batch size per step, then DiLoCo's worker merging.</p>
   <h3>360M → 1B tokens</h3>
   <div class="panel">
     <img loading="lazy" src="figures/extension_1b.png" alt="Exp A curves" style="width:100%;background:#fff;border-radius:6px">
@@ -533,9 +536,66 @@
   </ul>
 </section>
 
+<!-- ============ DYNAMICS ============ -->
+<section id="dynamics">
+  <h2><span class="num">12</span>What sets <em>when</em> a circuit forms</h2>
+  <p class="sub">Four experiments, each with pass/fail thresholds committed to git before the runs (<a href="https://github.com/seshuthota/tiny-llm/blob/main/CIRCUIT_DYNAMICS_PLAN.md">CIRCUIT_DYNAMICS_PLAN.md</a>). <span class="badge done">finished</span></p>
+  <p>§11 left a large unexplained result: the same model and data form induction at ≈36M tokens with AdamW and at ≈229M with DiLoCo. We also wanted to know why Python didn't help, when a 2026 paper found that repetitive data speeds up induction heads. And we wanted to know whether the state-tracking "leading indicator" from §8 is real.</p>
+
+  <h3>E1 · Most of the 6× is batch size</h3>
+  <p>Per <em>optimizer step</em> the two runs are close: ≈2,190 AdamW steps vs ≈1,750 DiLoCo steps. Each DiLoCo step, though, used 8 workers × 16k = 131k tokens. So we trained AdamW with a 131k-token batch on the same data, in the same order.</p>
+  <div class="panel">
+    <img loading="lazy" src="figures/e1_batch.png" alt="E1: per token and per step" style="width:100%;background:#fff;border-radius:6px">
+    <figcaption>Prose order gain per token (left) and per optimizer step (right). The 8× batch needs 3.5× the tokens (124.9M vs 35.4M) but only 0.44× the steps (953 vs 2,159).</figcaption>
+  </div>
+  <p>On a log scale, batch size explains about <b>two-thirds</b> of the gap. That's below our preregistered bar for "explains most" (≥ 4×), so we logged it as <em>partial</em> and tested the rest.</p>
+
+  <h3>E2 · The rest is DiLoCo's way of merging workers</h3>
+  <p>We wrote a one-GPU DiLoCo simulator with the same update rule as the distributed code: 50 local AdamW steps per worker, averaged weight changes, outer Nesterov momentum. At every step, its 8 workers together read exactly the tokens the big-batch AdamW run read. The three arms ran in parallel on three cloud GPUs (Modal, ≈$3).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Run (131k tokens per step)</th><th>Tokens to 0.3 nats</th><th>Share of the remaining gap</th></tr></thead>
+    <tbody>
+      <tr><td>AdamW, constant learning rate</td><td>124.9M</td><td>0%</td></tr>
+      <tr><td>AdamW, cosine</td><td>129.6M</td><td>6%</td></tr>
+      <tr><td><b>DiLoCo (simulated), constant</b></td><td><b>207.1M</b></td><td><b>83%</b></td></tr>
+      <tr><td>DiLoCo (simulated), cosine</td><td>242.9M</td><td>109%</td></tr>
+      <tr><td>DiLoCo (Track 2: CPUs, fp32)</td><td>229.4M</td><td>100%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="panel">
+    <img loading="lazy" src="figures/e2_residual.png" alt="E2 curves" style="width:100%;max-width:640px;background:#fff;border-radius:6px">
+    <figcaption>Both DiLoCo curves are identical up to ≈150M tokens: the delay happens early, and the cosine decay matters only later. The simulation (green) lands within 6% of the original CPU run (dashed purple).</figcaption>
+  </div>
+  <div class="callout fix"><b class="t">The 6.5× gap, decomposed</b>≈67% batch size per step · ≈27% DiLoCo's outer optimisation · ≈10% cosine schedule (mostly together with DiLoCo) · ≈0% hardware and precision. CPU vs GPU and fp32 vs bf16 made no real difference.</div>
+
+  <h3>E3 · Repetition speeds induction up; Python just adds too little of it</h3>
+  <p><a href="https://proceedings.mlr.press/v306/chen26cv.html">Chen, Luo &amp; Pan (ICML 2026)</a> found that repetitive structured data (LaTeX, HTML) speeds up induction heads in Pythia. We counted how often an induction head could be right: tokens whose previous two tokens already appeared earlier in the window, followed by the same token. Python: 14%. Prose: 3–5%. But 20% Python moves the training mix only from 3.4% to 4.2%. We then raised the rate <em>without code</em>, by copying a span of each row's own text later into the same row, and tested on ordinary text.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Repetition rate in training</th><th>Tokens to 0.3 nats</th><th>Order gain at 90M tokens</th></tr></thead>
+    <tbody>
+      <tr><td>3.4% (prose only)</td><td>37.3M</td><td>0.85</td></tr>
+      <tr><td>4.2% (what 20% Python adds)</td><td>38.2M</td><td>1.13</td></tr>
+      <tr><td>6.8%</td><td>29.3M</td><td>4.03</td></tr>
+      <tr><td>12.8%</td><td><b>19.2M</b></td><td><b>4.49</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="panel">
+    <img loading="lazy" src="figures/e3_repetition.png" alt="E3 curves" style="width:100%;max-width:640px;background:#fff;border-radius:6px">
+    <figcaption>Python's dose (+22%) changes nothing. At 3.7× the repetition rate, induction starts 49% earlier and ends up copying far more strongly, at a cost of only +0.07 nats of prose loss. One seed per arm.</figcaption>
+  </div>
+  <div class="callout fix"><b class="t">No contradiction with the paper</b>The catalyst effect is real at 24M parameters. 20% Python was simply too small a dose on top of prose, which already has plenty of repetition.</div>
+
+  <h3>E4 · The state-tracking warning sign replicates</h3>
+  <p>In §8, a layer-0 head (from the query to mentions of the queried variable) switched on just before the model escaped its plateau, but we had only seen it in 2 seeds. We fixed the definitions in advance (head attention ≥ 0.10; depth-0 accuracy ≥ 0.5) and trained 8 new seeds.</p>
+  <div class="panel">
+    <img loading="lazy" src="figures/e4_precursor.png" alt="E4 precursor vs escape" style="width:100%;background:#fff;border-radius:6px">
+    <figcaption>The head forms first in <b>8 of 8</b> seeds (10 of 10 with the originals), and earlier precursors go with earlier escapes (Spearman ρ = 0.86). The lead is short and variable: 250–3,500 steps, median 625.</figcaption>
+  </div>
+</section>
+
 <!-- ============ CORRECTIONS ============ -->
 <section id="corrections">
-  <h2><span class="num">12</span>What we got wrong, and how we checked</h2>
+  <h2><span class="num">13</span>What we got wrong, and how we checked</h2>
   <p>Several claims from earlier analysis sessions didn't hold up when tested more carefully. We kept the record here instead of quietly deleting them.</p>
   <div class="scroll"><table>
     <thead><tr><th>Original claim</th><th>Status</th><th>What showed it</th></tr></thead>
@@ -547,6 +607,8 @@
       <tr><td>"TinyStories lacks pressure for general induction"</td><td><b style="color:var(--accent-2)">Partly confirmed</b></td><td>With code and web text, random-token induction attention reaches 0.28 and natural-text order gain 0.44–1.02 nats, but copying of random tokens still fails (0.004). (§9)</td></tr>
       <tr><td>"Random-token copy accuracy 0.000, so no random-token copying"</td><td><b style="color:var(--bad)">Metric artefact</b></td><td>By loss against a fresh-segment control, Track 1 models gain 0.1–0.7 nats and Track 2 1.1–2.0 nats. (§6, §9)</td></tr>
       <tr><td>"Code and web text are what drive Track 2's induction"</td><td><b style="color:var(--bad)">Not the main factor</b></td><td>0% Python forms induction at the same time and strength; the training method changes it 6×. (§11)</td></tr>
+      <tr><td>"Track 2's slow induction came from DiLoCo"</td><td><b style="color:var(--accent-2)">Mostly batch size</b></td><td>≈67% of the gap is DiLoCo's 8× tokens per step; its worker merging is ≈27%. (§12)</td></tr>
+      <tr><td>"Python doesn't help, so repetition in the data doesn't matter"</td><td><b style="color:var(--accent-2)">Dose effect</b></td><td>20% Python adds only 22% repetition; 3.7× the repetition brings induction 49% earlier. (§12)</td></tr>
       <tr><td>"Judged quality ranks the models exactly by loss (ρ = −1.0)"</td><td><b style="color:var(--accent-2)">Judge-dependent</b></td><td>A second judge gives −0.86; the trend holds. (§10)</td></tr>
       <tr><td>"Neuron explanations reach 0.87 accuracy"</td><td><b style="color:var(--accent-2)">Lenient</b></td><td>With same-token decoys 0.68, against a 0.59 wrong-explanation control. (§10)</td></tr>
       <tr><td>"GPT-2 learned positions stay at 0.05–0.12 previous-token attention"</td><td><b style="color:var(--accent-2)">Random tokens only</b></td><td>On real text the baseline has a 0.31 previous-token head (L3H4). (§3)</td></tr>
@@ -560,11 +622,13 @@
     <li>Claim backup heads only after an ablation-and-compensation test.</li>
     <li>Break synthetic-task accuracy down by dependency depth, and run a fresh-data control before blaming architecture.</li>
     <li>Before crediting a circuit to some data, train without that data, keeping the training method fixed.</li>
+    <li>Compare training runs per optimizer step as well as per token, and change one factor at a time.</li>
+    <li>Write the pass/fail thresholds down before the runs.</li>
   </ul>
   <h3>Known gaps</h3>
   <ul>
     <li>Only 2–3 seeds per setting, so there are no proper error bars.</li>
-    <li>The AdamW-vs-DiLoCo comparison changes the optimiser, schedule and data order at once; the 1B run has no final learning-rate decay.</li>
+    <li>The circuit-dynamics experiments (§12) use one seed per arm, except the 8-seed state-tracking test. The big-batch AdamW run keeps the small batch's learning rate, so it isn't tuned for the big batch. The 1B run has no final learning-rate decay.</li>
     <li>The 18M models' loss and diagnostics are reported at 147M tokens, but the checkpoint analyses (patching, copying, backup heads) use the last downloaded snapshot, at 125M tokens.</li>
     <li>In the narrative-consistency pairs the final token also changes, so they partly test that word itself.</li>
     <li>Direct logit attribution covers only each head's direct path to the output, not paths through later layers.</li>
@@ -573,14 +637,14 @@
 
 <!-- ============ FIGURES ============ -->
 <section id="figures">
-  <h2><span class="num">13</span>Figure gallery</h2>
+  <h2><span class="num">14</span>Figure gallery</h2>
   <p class="sub">The static figures produced by the analysis scripts (<code>results/figures/</code>). Click to enlarge.</p>
   <div class="gallery" id="gallery"></div>
 </section>
 
 <!-- ============ REPRODUCE ============ -->
 <section id="reproduce">
-  <h2><span class="num">14</span>Reproduce it</h2>
+  <h2><span class="num">15</span>Reproduce it</h2>
   <pre><code># environment
 python -m venv .venv && .venv/bin/pip install -e .
 
@@ -601,6 +665,13 @@ PYTHONPATH=. python scripts/eval_track2.py --run-dir runs/tinylm-25m-diloco \
 # Track 4 (local prep, then LLM judge via Maritime's gateway)
 PYTHONPATH=. python scripts/track4_prepare.py && python scripts/track4_extra.py
 python scripts/track4_judge.py && python scripts/track4_analyze.py
+
+# circuit dynamics (§12): batch size, DiLoCo simulation, repetition mixes, precursor seeds
+scripts/run_e1_batch.sh
+modal run scripts/e2_modal.py           # or scripts/run_e2.sh on a local GPU
+python scripts/repetition_stats.py && scripts/run_e3_mixes.sh
+scripts/run_e4_seeds.sh
+PYTHONPATH=. python scripts/e1_e3_analyze.py
 
 # rebuild this site's data from results/
 python scripts/build_site_data.py</code></pre>

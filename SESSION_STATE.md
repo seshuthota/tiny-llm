@@ -6,7 +6,7 @@
 
 ## 1. Billing & Credit Status
 - **Account:** Maritime (`growth` plan, `canceling`, credits expire **Jan 2**).
-- **Compute Credits:** **`$29.26` used of `$100.00`** (`~ $70.74` remaining); confirmed **`blocked: false`** past `$20` (`capCents: 2000` is unused trial field only).
+- **Compute Credits (2026-12-30 live read):** **`$48.80` used of `$100.00`** (`~ $51.20` remaining); confirmed **`blocked: false`** past `$20` (`capCents: 2000` is unused trial field only).
 - **Local GPU:** **NVIDIA GeForce RTX 5060 Laptop GPU (8 GB VRAM)** available via `.venv-gpu` (`torch==2.16.0+cu132`, CUDA 13.2) — `.venv` remains untouched (`torch==2.16.0+cpu`, `tokenizers==0.23.3`) for Maritime CPU parity.
 - **AI Credits:** Separate **$50.00** pool. Used so far: $2.21 (Track 4) + $6.19 (extension D.1 + D.2) ≈ **$8.40**.
 - **Mandatory rules:** Always tell the user cost before starting new paid cloud runs; never touch unrelated `autosim-weather-big`; always use `OMP_WAIT_POLICY=PASSIVE` + `--ddp-ranks 4 --threads 3` (fp32, `doc_masking=true`); keep Maritime VMs awake via `scripts/fleet_monitor.py` (60-min idle timer); never commit/print `DILOCO_TOKEN`, `HF_TOKEN`, or `MARITIME_API_KEY`; kill all VMs before Jan 2.
@@ -82,6 +82,13 @@
 - **Exp B, local GPU** (`training/train_local_gpu.py`, `results/extension/summary.json`): 20% vs 0% Python, 2 seeds each, 360M tokens. Both preregistered tests negative: Python neither accelerates nor strengthens prose induction. AdamW reaches 0.3 nats of order gain ≈6× sooner than Track 2 DiLoCo.
 - **Exp A:** py20-s42 continued to 1B. Order gain keeps rising (prose 1.30 → 1.85); random copying passes its bar (already at 360M); modularity and `ast.parse` don't improve.
 - Checkpoints in `runs/local-24m-*` (gitignored); data in `data/artifacts_local_py{20,0}/` (gitignored).
+
+### Circuit dynamics (CIRCUIT_DYNAMICS_PLAN.md) — **DONE 2026-12-30** (REPORT.md §7, BLOG §6, site §12)
+- E1 batch size (local GPU): AdamW at 131k tok/step needs 3.5× the tokens, 0.44× the steps → ≈67% of the 6× DiLoCo gap ("partial").
+- E2 residual (Modal, 3× L40S, ≈$3 of Modal credits, $0 billed): DiLoCo outer optimisation ≈27%; schedule minor; one-GPU simulator (`training/sim_diloco.py`) within 6% of the CPU run. Modal volume `tinylm-e2` deleted; no Modal apps running.
+- E3 repetition (local): 20% Python adds +22% induction-predictable tokens (no effect); 3.7× repetition → onset 49% earlier.
+- E4 precursor (local, 8 seeds): layer-0 head first in 8/8, ρ = 0.86.
+- Open (not started): second seeds for E1–E3 arms; a learning-rate-tuned big-batch AdamW arm; E3 with repetition at Python-like distances (~27 tokens) instead of splices; steering experiments (use batch size / repetition deliberately to move circuit formation).
 
 ## 3. Exact Next Steps When Resuming
 1. ~~Confirm all Track 2 VMs are killed~~ **Done 2026-12-29: 0 sandboxes on the account.** Start no new paid cloud runs without the user's approval.

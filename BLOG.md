@@ -1,6 +1,6 @@
 # Training Small Language Models from Scratch — and Catching Our Own Interpretability Mistakes
 
-*How we trained 12 language models (3M–24M parameters) from random initialization, watched their internal circuits assemble from step 0, and refuted half of our own initial findings along the way.*
+*How we trained dozens of language models (3M–24M parameters) from random initialization, watched their internal circuits assemble from step 0, refuted half of our own initial findings along the way, and then worked out what sets when a circuit forms.*
 
 ---
 
@@ -8,13 +8,14 @@ Most mechanistic interpretability studies inspect a frozen pretrained checkpoint
 
 We wanted to do something different: **train language models completely from random initialization (custom tokenizer + random weights) and observe how their internal circuits assemble themselves from step 0.**
 
-We ran a 4-track research program — **Maritime TinyLM**:
+We ran a research program in four tracks plus two follow-ups — **Maritime TinyLM**:
 
 1. **Track 1 (TinyStories Scaling & Architecture):** 7 models from 3M to 18M parameters (GPT-2 vs RoPE+SwiGLU+RMSNorm, plus 3 random seeds at 9M), each with 15–16 log-spaced developmental checkpoints.
 2. **Track 2 (Multi-Domain 24M DiLoCo):** A 24M modern Transformer trained across 8 workers via DiLoCo on 360M tokens of Cosmopedia, FineWeb-Edu, and Python code.
 3. **Track 3 (Synthetic Reasoning):** Modular addition (`mod 97`) grokking and 6-operation symbolic state tracking.
 4. **Track 4 (LLM Judge & Auto-Interpretability):** 500 blinded story grades (`gpt-6.3-astra`, re-graded by a second judge) and held-out neuron explanation scoring on 40, then 160, Track 2 MLP neurons.
 5. **Extension (Do Models Need Code to Learn Induction?):** The Track 2 model retrained with plain AdamW on 20% vs 0% Python (2 seeds each), with one run continued to 1B tokens.
+6. **Circuit Dynamics (What Sets *When* a Circuit Forms?):** Four preregistered experiments on batch size, DiLoCo, repetition in the data, and an early-warning signal inside the model.
 
 The most valuable part of the project wasn't the headline scaling curves — it was **the many times a careful control experiment overturned our first interpretation.** Here is the full story, including the mistakes we caught.
 
@@ -147,7 +148,7 @@ It was never a depth limit. It was memorization before plateau escape.
 
 Rerunning both seeds with a checkpoint every 250 steps revealed what is — and isn't — hiding under that flat `~0.25` plateau:
 - **Why `0.25`?** During the plateau, ~78% of predictions are a currently-held in-context value picked at chance across the 4 variables (`p(correct) / p(held) ≈ 0.30`). Even trivial depth-0 questions sit at ~0.22. The `0.12–0.13` nat loss drop during the plateau is almost entirely the model putting more probability mass on in-context values (`0.49 → 0.54`), not learning which variable was queried.
-- **One genuine leading indicator:** A **Layer-0 attention head** linking the query token to mentions of the queried variable grows ~4× during seed 42's plateau (`0.007 → 0.028`, though noisy in seed 43), then **jumps sharply to `0.16–0.57` exactly 500–750 steps *before* depth-0 accuracy moves**, in both seeds.
+- **One genuine leading indicator:** A **Layer-0 attention head** linking the query token to mentions of the queried variable grows ~4× during seed 42's plateau (`0.007 → 0.028`, though noisy in seed 43), then **jumps sharply to `0.16–0.57` exactly 500–750 steps *before* depth-0 accuracy moves**, in both seeds. *(Section 6.4 replicates this on 8 more seeds.)*
 - **No linearly readable running state:** Linear probes for the variables' current values never beat a random-init baseline at intermediate positions — before *or* after the model hits 99.5%+ accuracy — and CKA with the final checkpoint stays flat throughout the plateau. Rather than tracking a forward world-state register as it reads, the model appears to resolve the dependency chain backwards from the query (with the caveat that linear probes cannot rule out a nonlinear encoding).
 
 ---
@@ -193,7 +194,7 @@ We retrained the same 24M model with plain AdamW and a constant learning rate on
 - **Same circuit shape:** In every run, mean-ablating just 3 heads removes `57–91%` of the order gain and most of the random-token copying, while 3 random heads do nothing. Where those heads sit (layer 4 vs layers 6–7) depends on the starting weights, not on the data mix.
 - **What Python *does* buy:** only the Python arm writes code that parses (`23–24%` vs `0%`), and it has a small, consistent edge on random-token copying in both seeds. Prose doesn't suffer either: per prose token seen, the Python arm is slightly *better* on prose.
 
-**The bigger surprise was the training method.** On one machine with AdamW, the same model and data reach Track 2's 360M-token induction level within 60M tokens, about **6× faster**, and copy random tokens at `0.11–0.17` top-1 accuracy vs Track 2's `0.004`. Track 2's "slow, gradual" induction was mostly a property of how it was trained (DiLoCo, a cosine schedule, a different data order), not of the model or the data. We can't yet say which of those three matters most.
+**The bigger surprise was the training method.** On one machine with AdamW, the same model and data reach Track 2's 360M-token induction level within 60M tokens, about **6× faster**, and copy random tokens at `0.11–0.17` top-1 accuracy vs Track 2's `0.004`. Track 2's "slow, gradual" induction was mostly a property of how it was trained, not of the model or the data. *(Section 6 pins down which part of the training: mostly batch size.)*
 
 ![1B continuation](results/figures/extension_1b.png)
 
@@ -201,16 +202,99 @@ We retrained the same 24M model with plain AdamW and a constant learning rate on
 
 ---
 
-## 6. Six Practical Rules We're Taking Forward
+## 6. What Sets *When* a Circuit Forms? Four Preregistered Experiments
 
-If you're doing mechanistic interpretability on small models, these six habits saved us from publishing at least six wrong conclusions:
+Section 5 left us with a result we couldn't explain: the same model, on the same data, formed induction heads at **≈36M tokens** with plain AdamW and at **≈229M tokens** with DiLoCo. We also had a loose end from Track 3 (a "leading indicator" seen in only 2 seeds) and a published paper that seemed to contradict our Python result. So we designed four experiments and committed every pass/fail threshold to git before the runs started ([`CIRCUIT_DYNAMICS_PLAN.md`](CIRCUIT_DYNAMICS_PLAN.md)).
+
+### 6.1 Most of the 6× gap is just batch size
+
+The comparison in Section 5 was made per token. Per *optimizer step*, the two runs look very different. AdamW took ≈2,190 steps of 16k tokens. DiLoCo's 8 workers each took ≈1,750 steps, so each sequential DiLoCo step consumed **8 × 16k = 131k tokens**. DiLoCo was quietly training with an 8× larger batch.
+
+So we trained plain AdamW at 131k tokens per step on the same data, in the same order:
+
+| Run | Tokens per step | Tokens to 0.3 nats | Steps to 0.3 nats |
+| :--- | ---: | ---: | ---: |
+| AdamW, 16k batch | 16k | 35.4M | 2,159 |
+| AdamW, 131k batch | 131k | **124.9M** | **953** |
+| DiLoCo (Track 2) | 131k | 229.4M | 1,750 |
+
+![E1](results/figures/e1_batch.png)
+
+The big batch needs **3.5× more tokens but less than half the steps**: the usual trade-off below the "critical batch size". On a log scale, batch size explains **about two-thirds** of the gap. Our preregistered bar for "explains most of it" was ≥ 4×, so we logged it as *partial* and went after the rest. Our first guess, that DiLoCo and AdamW would match per step, was also wrong: the big batch got there in fewer steps.
+
+### 6.2 The rest is DiLoCo itself, and our simulation reproduces the original run
+
+At the same 131k tokens per step, DiLoCo still needed 1.84× the tokens. Three things still differed: the cosine schedule, DiLoCo's way of merging workers (50 local AdamW steps per worker, average the weight changes, apply them with outer Nesterov momentum), and the hardware. Track 2 ran on CPUs in fp32 on its own data shards; everything since ran on a GPU in bf16.
+
+We wrote a single-GPU DiLoCo simulator ([`training/sim_diloco.py`](training/sim_diloco.py)) with the same update rule as the distributed code. At every step, its 8 workers together read exactly the tokens the big-batch AdamW run read, so only the optimizer differs. We ran the three arms in parallel on Modal (three L40S GPUs, about $3):
+
+| Run (131k tokens per step) | Tokens to 0.3 nats | Share of the remaining gap |
+| :--- | ---: | ---: |
+| AdamW, constant LR | 124.9M | 0% |
+| AdamW, cosine | 129.6M | 6% |
+| **DiLoCo (simulated), constant LR** | **207.1M** | **83%** |
+| DiLoCo (simulated), cosine | 242.9M | 109% |
+| DiLoCo (Track 2, CPU, fp32) | 229.4M | 100% |
+
+![E2](results/figures/e2_residual.png)
+
+All three predictions held:
+- **The schedule barely matters on its own** (+4%).
+- **DiLoCo's worker merging is the remainder.** With identical data per step, it alone delays onset from 125M to 207M tokens.
+- **The simulator reproduces Track 2 within 6%.** CPU vs GPU, fp32 vs bf16, and the data shards made no real difference.
+
+Putting E1 and E2 together, the 6.5× gap breaks down (log scale) as **≈67% batch size per step, ≈27% DiLoCo's outer optimisation, ≈10% the cosine schedule (mostly in combination with DiLoCo), ≈0% hardware and precision.** One pattern we didn't preregister: both DiLoCo curves are identical up to ≈150M tokens, so DiLoCo's delay happens early, and the cosine decay matters only later, where it also leaves less induction at 360M tokens.
+
+### 6.3 Repetition does speed up induction. Python just adds too little of it.
+
+A 2026 ICML paper, [*Mechanistic Data Attribution*](https://proceedings.mlr.press/v306/chen26cv.html) (Chen, Luo & Pan), traced induction heads in Pythia back to their training samples and found that repetitive structured data like LaTeX and HTML acts as a **catalyst**. Python is repetitive and structured, yet in Section 5 it did nothing. Contradiction?
+
+We counted how often an induction head *could* be right: tokens whose preceding two tokens already appeared earlier in the same 256-token window, followed by the same next token.
+- **Python:** 14.0% of tokens. **Prose:** 2.9–4.6%.
+- **But the training mix** only goes from **3.4%** (0% Python) to **4.2%** (20% Python), a +22% bump. Prose already supplies most of the repetition.
+
+Then we raised the repetition rate *without any code*: in some 256-token rows of the prose-only data, we copied a 16–64-token span of the row's own text to a later position. All models were tested on ordinary, unmodified text.
+
+| Repetition rate in training | Tokens to 0.3 nats | Order gain at 90M tokens |
+| :--- | ---: | ---: |
+| 3.4% (prose only) | 37.3M | 0.85 |
+| 4.2% (= what 20% Python adds) | 38.2M | 1.13 |
+| 6.8% | 29.3M | 4.03 |
+| 12.8% | **19.2M** | **4.49** |
+
+![E3](results/figures/e3_repetition.png)
+
+- **Python's dose does nothing:** +22% repetition shifts onset by under 1M tokens.
+- **A big dose does a lot:** at 3.7× the repetition rate, induction starts **49% earlier**, and onset is ordered by rate.
+- So there's no contradiction with the paper. The catalyst effect is real at 24M parameters; our 20% Python was simply too small a dose on top of prose.
+- **Repetition changes *how much* a model copies more than *when* it starts.** The high-repetition models end up copying repeated passages with 4–4.5 nats of benefit, against 0.85, at almost no cost to ordinary prose (+0.07 nats of loss).
+
+### 6.4 The state-tracking warning sign is real
+
+Back in Track 3, a layer-0 attention head seemed to "switch on" just before the model escaped its accuracy plateau, but we'd only seen it in 2 seeds. We fixed the definitions in advance (precursor = that head's attention reaches 0.10; escape = depth-0 accuracy reaches 0.5) and trained 8 new seeds.
+
+![E4](results/figures/e4_precursor.png)
+
+- **The head forms first in 8 of 8 seeds** (10 of 10 counting the originals).
+- **Earlier precursor, earlier escape:** Spearman ρ = 0.86 across seeds.
+- **But the warning is short and variable:** 250 to 3,500 steps (median 625). It tells you an escape is close, not exactly when.
+
+That's an internal mechanism visibly forming before the behaviour it enables shows up in accuracy, and it held up in every seed we tried.
+
+---
+
+## 7. Eight Practical Rules We're Taking Forward
+
+If you're doing mechanistic interpretability on small models, these eight habits saved us from publishing at least eight wrong conclusions:
 
 1. **Always patch at specific positions, on exact same-length pairs.** All-positions patching turns MLP0 into a mirage.
 2. **Never claim "backup heads" from single-head ablations.** Measure compensation directly; intact accuracy usually just means wide logit margins.
 3. **Don't rely on top-1 accuracy alone for weak circuits.** Measuring loss against a fresh-segment control revealed real, growing induction signals that `0.000` top-1 accuracy completely hid.
 4. **Separate natural-text from random-token probes — and control for word priming.** Two-thirds of natural repetition gain in small models is bag-of-words priming, not order-dependent induction.
 5. **Before declaring an architectural "depth barrier," test fresh data and break accuracy down by hop depth.** Seed-dependent plateaus + finite-dataset memorization look eerily like capacity limits.
-6. **Before crediting the data with a circuit, remove that data — and hold the training method fixed.** Our "code drives induction" story didn't survive a 0%-code control, and the biggest effect turned out to be the optimiser and schedule.
+6. **Before crediting the data with a circuit, remove that data — and hold the training method fixed.** Our "code drives induction" story didn't survive a 0%-code control, and the biggest effect turned out to be the training method.
+7. **Compare training runs per optimizer step, not only per token.** Our "DiLoCo is 6× slower" was mostly DiLoCo using an 8× larger batch.
+8. **A null result for a data source can be a dose effect.** Measure the property you think matters (here, how much repetition the data contains) before concluding it doesn't matter.
 
 ---
 

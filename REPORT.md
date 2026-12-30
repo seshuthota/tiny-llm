@@ -1,6 +1,6 @@
 # Maritime TinyLM: CPU-Trained Small Language Models and How Their Circuits Form
 
-*2026-12-30. All four tracks and the extension (§2.6, §5.3–5.5, §6) are complete.*
+*2026-12-30. All four tracks, the extension (§2.6, §5.3–5.5, §6) and the circuit-dynamics experiments (§7) are complete.*
 
 All numbers below come from files in this repo. Each section names its source. Corrections to earlier claims are recorded in the [appendix](#appendix-corrected-and-negative-results).
 
@@ -17,6 +17,8 @@ All numbers below come from files in this repo. Each section names its source. C
 **Track 4: LLM judge** (`gpt-6.3-astra`) grading 500 blinded stories, and auto-labelling 40 Track 2 neurons (§5). A second judge, harder distractors on 160 neurons and a causal check follow in §5.3–5.5.
 
 **Extension: the Track 2 model on one GPU** with plain AdamW: 20% vs 0% Python (2 seeds each, 360M tokens), and one run continued to 1B tokens (§6).
+
+**Circuit dynamics (§7):** four preregistered experiments on what sets *when* a circuit forms: batch size, DiLoCo, repetition in the data, and a leading indicator.
 
 | Model | Params | Tokens | Val loss | Diagnostic acc | Entity tracking | Natural-text order gain (nats) | Random-token copy acc |
 |---|---|---|---|---|---|---|---|
@@ -47,10 +49,13 @@ Sources: `results/track1_comparison.json`; `results/followups/natural_text_copyi
 6. **Grokking (mod-97 addition)** generalises between steps 500 and 1000 using a sparse Fourier code. Ablating the top 5 frequencies drops validation accuracy from 1.00 to 0.016. Keeping only 8 frequencies retains 0.999 (§3.2).
 7. **State tracking:** the "serial depth barrier" explanation is refuted.
    - With 50k fixed samples, extra layers don't help, and with 6 ops the model fails even the questions that need no composition.
-   - With fresh data every step, the same 4-layer model **solves the task in both seeds**: validation 0.997 and 0.995 at 30k steps, with depths 0–4 at ≥ 0.96. Each seed first sits on a ~0.25 plateau of seed-dependent length (escape at about step 7k and 13k), then learns hops in order of depth (§3.1, §3.3). The plateau hides a little progress: loss falls by about 0.13 nats, and a layer-0 head that finds the queried variable forms slowly, then jumps 500–750 steps before accuracy moves. Linear probes find no hidden running state (§3.4).
+   - With fresh data every step, the same 4-layer model **solves the task in both seeds**: validation 0.997 and 0.995 at 30k steps, with depths 0–4 at ≥ 0.96. Each seed first sits on a ~0.25 plateau of seed-dependent length (escape at about step 7k and 13k), then learns hops in order of depth (§3.1, §3.3). The plateau hides a little progress: loss falls by about 0.13 nats, and a layer-0 head that finds the queried variable forms slowly, then jumps 500–750 steps before accuracy moves; this replicates on 8 more seeds (§7.4). Linear probes find no hidden running state (§3.4).
 8. **LLM-judged story quality** keeps rising from 12M to 100M tokens (2.08 → 3.02 of 5) while diagnostic accuracy is flat. The first judge ranks the 7 final models exactly by validation loss (ρ = −1.0); a second judge (`gpt-5.5`) agrees on the trend but gives ρ = −0.86, so "exactly" depends on the judge (§5.3). 18m-modern is best (3.42; real TinyStories 4.38). Coherence and creativity are the weak axes. Track 2 neuron explanations predict held-out activations with 0.87 accuracy, but against snippets that contain the same token without activating the neuron, accuracy drops to 0.68, near a 0.59 control (§5.4). The best-explained neurons are causal for the tokens they promote (§5.5).
 9. **Python data is not needed for induction** (§6.1). With 0% vs 20% Python, prose induction forms at the same time (≈35–39M tokens) and to the same strength (1.34–1.38 vs 1.30–1.38 nats). A model that never saw code still forms strong induction heads (random-token induction attention 0.58–0.66), and 3 heads carry most of the copying in every run. Only the Python arm writes code that parses (23–24% vs 0%).
 10. **Track 2's slow induction came from how it was trained.** The same model and data on one GPU with AdamW and a constant learning rate crosses 0.3 nats of prose order gain about 6× sooner than DiLoCo (≈36M vs ≈229M tokens) and copies random tokens (top-1 0.11–0.17 vs 0.004). Continuing to 1B tokens strengthens natural-text induction (prose order gain 1.30 → 1.85) but not code/prose modularity or parseable Python (§6.2).
+11. **The 6× gap, explained (§7.1–7.2).** About two-thirds is batch size per sequential step: AdamW at DiLoCo's 131k tokens per step needs 3.5× the tokens (but 0.44× the steps). Most of the rest is DiLoCo's outer optimisation: simulated on one GPU with identical data, it delays onset from 125M to 207M tokens. The cosine schedule adds ~10%, mostly through DiLoCo. Hardware and fp32 vs bf16 don't matter (simulation within 6% of the CPU run).
+12. **Repetition in the data speeds induction up; Python just adds too little (§7.3).** Python has 3–5× prose's rate of induction-predictable tokens, but 20% Python raises the mix's rate by only 22%, which moves onset by 0.9M tokens. Raising the rate 3.7× with in-row repeats (no code) brings onset 49% earlier (19M vs 37M tokens) and quintuples late copying.
+13. **The state-tracking precursor replicates (§7.4).** On 8 new seeds, with definitions fixed in advance, the layer-0 head forms before the plateau escape in 8/8 seeds (ρ = 0.86), but the lead is short and variable (250–3,500 steps).
 
 ---
 
@@ -221,7 +226,7 @@ Sources: `scripts/hidden_progress_analysis.py`, `results_track3/hidden_progress/
 
 - **During the plateau the model picks some in-context value without knowing which variable was asked about.** About 78% of predictions are a value that some variable holds. p(correct) / p(held values) stays at chance (0.30), which gives the 0.25 accuracy. Even depth-0 questions score only ~0.22.
 - **There is small hidden progress.** Answer loss falls by 0.12–0.13 nats while accuracy is flat, almost entirely from more probability on in-context values. The weight norm grows by 24% (s42).
-- **One attention head is the leading indicator.** Layer-0 attention from the query to the queried variable's tokens grows about 4× during s42's plateau (0.007 → 0.028). It then jumps to 0.16–0.57, 500–750 steps before depth-0 accuracy moves, in both seeds. After that, depths 0, 1, 2… are solved in order.
+- **One attention head is the leading indicator.** Layer-0 attention from the query to the queried variable's tokens grows about 4× during s42's plateau (0.007 → 0.028). It then jumps to 0.16–0.57, 500–750 steps before depth-0 accuracy moves, in both seeds (on 8 more seeds with preregistered definitions: first in 8/8, lead 250–3,500 steps, §7.4). After that, depths 0, 1, 2… are solved in order.
 - **No hidden running state.** Linear probes for the variables' current values beat a random-initialisation model at no layer or position, before or after the escape. They gain only ~0.09 at the query position once the task is solved. The model appears to resolve the query backwards rather than maintaining a linearly readable running state as it reads (though simple linear probes cannot rule out a nonlinear encoding).
 - CKA with the final checkpoint is flat throughout the plateau, so the representation reorganises only after the escape.
 
@@ -462,7 +467,7 @@ Prose order gain is the mean of cosmopedia and fineweb-edu. The `ast.parse` rate
 - **Python doesn't hurt prose per prose token.** At equal total tokens, the 0% arm is 0.01–0.03 nats better on prose, because it has seen 25% more prose. At an equal prose budget (288M prose tokens), the 20% arm is slightly *better*: 2.979 / 4.111, against 2.994 / 4.116 for the 0% arm at its 288M-token checkpoint.
 - **Only the Python arm writes code that parses** (23–24%; the function body ends in 73–75% of samples). Without Python data, the model ends the function almost every time but never writes a parseable body.
 
-**Compared with Track 2 (§4):** the same model and data mix trained on one GPU with AdamW crosses 0.3 nats of prose order gain about 6× sooner (≈36M vs ≈229M tokens). At 360M tokens it has 2–3× the order gain, 2–2.7× the random-token induction attention, and 0.24–0.29 nats lower loss on every domain. That difference mixes three changes: DiLoCo vs plain AdamW, a cosine vs constant learning rate, and data order. Track 2's slow, gradual induction was mostly a feature of how it was trained, not of the model or the data.
+**Compared with Track 2 (§4):** the same model and data mix trained on one GPU with AdamW crosses 0.3 nats of prose order gain about 6× sooner (≈36M vs ≈229M tokens). At 360M tokens it has 2–3× the order gain, 2–2.7× the random-token induction attention, and 0.24–0.29 nats lower loss on every domain. That difference mixes four changes: DiLoCo vs plain AdamW (including 8× more tokens per sequential step), a cosine vs constant learning rate, data order, and CPU fp32 vs GPU bf16. Track 2's slow, gradual induction was mostly a feature of how it was trained, not of the model or the data. §7.1–7.2 separate these: batch per step ≈67%, DiLoCo's outer optimisation ≈27%, schedule ≈10%, hardware/numerics/data ≈0.
 
 ![Exp B](results/figures/extension_python_ablation.png)
 
@@ -501,6 +506,84 @@ Results against the preregistered tests:
 
 ---
 
+## 7. What sets when a circuit forms (CIRCUIT_DYNAMICS_PLAN E1–E4)
+
+Source: `CIRCUIT_DYNAMICS_PLAN.md` (preregistered predictions, committed before each run), `results/e1/`, `results/e2_modal/`, `results/e3/`, `results_track3/e4/`, figures `results/figures/e{1,2,3,4}_*.png`.
+
+§6 left one large unexplained result: AdamW on one GPU reaches 0.3 nats of prose order gain at ≈36M tokens, Track 2's DiLoCo at ≈229M. Four experiments followed. All four ran on the local RTX 5060 except E2, which ran on three Modal L40S GPUs in parallel (≈$3).
+
+### 7.1 E1: most of the 6× is batch size per step
+
+Per *sequential step*, the two runs are not far apart: AdamW takes ≈2,190 steps of 16,384 tokens, while DiLoCo takes ≈1,750 inner steps per worker, but each DiLoCo step uses 8 × 16,384 tokens. So we trained the same model with AdamW at an 8× batch (131,072 tokens per step) and reran the small batch with dense checkpoints. Same data order, seed 42, constant LR 7e-4.
+
+| Run | Tokens per step | Tokens to 0.3 | Steps to 0.3 |
+|---|---|---|---|
+| AdamW, 16k | 16,384 | 35.4M | 2,159 |
+| AdamW, 131k | 131,072 | 124.9M | 953 |
+| Track 2 DiLoCo | 131,072 | 229.4M | 1,750 |
+
+- The 8× batch needs 3.5× the tokens but only 0.44× the steps. That falls in the preregistered "partial" band (bar: ≥ 4× for "explains most"). On a log scale, batch size per step accounts for ≈67% of the gap.
+- The dense rerun confirms the earlier interpolated crossing (35.4M vs ≈35.9M).
+
+![E1](results/figures/e1_batch.png)
+
+### 7.2 E2: the rest is DiLoCo's outer optimisation
+
+At 131k tokens per step, DiLoCo still needed 1.84× the tokens. Three things still differed: the cosine schedule, DiLoCo's outer optimisation (8 workers × 50 local AdamW steps, averaged pseudo-gradients, outer Nesterov with lr 0.7 / momentum 0.9), and hardware, numerics and data (Track 2 ran on CPUs in fp32 on its own shards). `training/sim_diloco.py` runs the same DiLoCo update on one GPU, with the 8 workers together reading exactly the tokens the 131k AdamW run read at each step.
+
+| Run (131k tokens per step) | Tokens to 0.3 | Share of the remaining gap (log) |
+|---|---|---|
+| AdamW, constant | 124.9M | 0% |
+| AdamW, cosine | 129.6M | 6% |
+| DiLoCo (simulated), constant | 207.1M | 83% |
+| DiLoCo (simulated), cosine | 242.9M | 109% |
+| Track 2 DiLoCo (CPU, fp32) | 229.4M | 100% |
+
+All three predictions passed. The schedule alone is minor (+4%). DiLoCo's outer optimisation alone delays onset to 207M. The simulation with Track 2's settings lands within 6% of the CPU run, so hardware, fp32 vs bf16, and the data shards don't matter here. The two DiLoCo curves are identical up to ≈150M tokens: the delay happens early, and the cosine decay matters only later. Cosine costs more under DiLoCo (+17%) than under AdamW (+4%) and leaves less induction at 360M (0.51 vs 0.96 nats for DiLoCo; 0.78 vs 1.03 for AdamW). That interaction was not preregistered.
+
+**The 6.5× gap, decomposed (log scale):** batch per step ≈67%, DiLoCo outer optimisation ≈27%, cosine ≈10% (mostly with DiLoCo), hardware / numerics / data ≈ −3%.
+
+![E2](results/figures/e2_residual.png)
+
+### 7.3 E3: repetition in the data does speed induction up, and Python adds too little of it
+
+[Chen, Luo & Pan (ICML 2026)](https://proceedings.mlr.press/v306/chen26cv.html) report that repetitive structured data (LaTeX, HTML) speeds up induction heads in Pythia, yet in §6.1, 20% Python did not. We first measured, in the trainer's 256-token windows, how many tokens an induction head could predict: tokens whose preceding bigram already occurred earlier in the same document and window, followed by the same token.
+
+- Python: 14.0%; cosmopedia: 2.9%; fineweb-edu: 4.6%.
+- The 0%-Python training mix is at 3.4%, the 20%-Python mix at 4.2%: only **+22%**. Prose already supplies most of the repetition.
+
+Then we raised the rate without code. In a fraction p of document-free 256-token rows of the 0%-Python stream, a 16–64-token span of the row's own text is copied later into the same row (`data/make_repeat_mix.py`). All arms were evaluated on unmodified natural text.
+
+| Arm | Induction-predictable rate | Tokens to 0.3 | Prose order gain at 90M | Cosmopedia val loss |
+|---|---|---|---|---|
+| p = 0 | 3.4% | 37.3M | 0.85 | 3.274 |
+| p = 0.08 (Python's increase) | 4.2% | 38.2M | 1.13 | 3.285 |
+| p = 0.36 | 6.8% | 29.3M | 4.03 | 3.296 |
+| p = 1.0 | 12.8% | 19.2M | 4.49 | 3.348 |
+
+- Both predictions passed. Python's +22% moves onset by +0.9M tokens, which is nothing. At 3.7× the base rate, onset comes 49% earlier, and onset is ordered by rate. Very roughly, onset scales as rate^−0.5.
+- So Python's null result (§6.1) is a dose effect, not evidence against Chen et al.'s catalyst effect.
+- Repetition changes how much the model copies far more than when it starts: 4.0–4.5 nats of order gain at 90M, against 0.85. The probe repeats a 100-token passage exactly, and these models learned to copy long spans. The cost to ordinary prose is small (+0.07 nats at p = 1).
+- One seed per arm; Exp B's seed spread was 4.7M tokens, smaller than the p = 0.36 and p = 1 shifts.
+
+![E3](results/figures/e3_repetition.png)
+
+### 7.4 E4: the state-tracking precursor replicates on 8 new seeds
+
+§3.4 found, on 2 seeds, that a layer-0 attention head (query → mentions of the queried variable) jumps before depth-0 accuracy moves. With definitions fixed in advance (precursor = attention ≥ 0.10; escape = depth-0 accuracy ≥ 0.5; checkpoints every 250 steps), 8 new seeds (44–51):
+
+| Seed | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 |
+|---|---|---|---|---|---|---|---|---|
+| Precursor step | 8,000 | 5,500 | 8,000 | 10,000 | 12,750 | 9,000 | 8,250 | 10,250 |
+| Escape step | 9,750 | 6,500 | 8,250 | 13,500 | 13,250 | 9,750 | 8,750 | 10,500 |
+
+- The precursor comes strictly first in 8/8 seeds (10/10 with seeds 42–43). Spearman ρ = 0.86 between precursor and escape steps. Both preregistered bars (≥ 7/8, ρ ≥ 0.7) pass.
+- The lead is short and variable (median 625 steps, range 250–3,500), so the head signals that an escape is close, not exactly when. Much of ρ comes from the large seed-to-seed spread in escape time (6,500–13,500).
+
+![E4](results/figures/e4_precursor.png)
+
+---
+
 ## Appendix: corrected and negative results
 
 | Original claim | Status | Evidence |
@@ -514,6 +597,8 @@ Results against the preregistered tests:
 | "LLM-judged quality ranks the models exactly by val loss (ρ = −1.0)" | **Judge-dependent**: a second judge gives ρ = −0.86 (bootstrap −1.0 to −0.54); the trend holds | §5.3 |
 | "Track 4 neuron explanations reach 0.87 accuracy" | **Lenient**: random distractors; with same-token distractors 0.68 against a 0.59 wrong-explanation control | §5.4 |
 | "Code+web text pressure drives Track 2's induction" (§2.5 row above) | **Not the main factor**: 0% Python forms induction at the same time and strength; the training method (DiLoCo vs AdamW, schedule) matters far more | §6.1 |
+| "Track 2's slow induction came from DiLoCo" (§6.1) | **Mostly batch size**: ≈67% of the gap is DiLoCo's 8× tokens per sequential step; DiLoCo's outer optimisation is ≈27% | §7.1–7.2 |
+| "Python doesn't speed up induction, so data repetition doesn't matter" (implied by §6.1) | **Dose effect**: 20% Python raises the repetition rate only 22%; a 3.7× rate brings onset 49% earlier | §7.3 |
 | "GPT-2 learned positions stay at 0.05–0.12 prev-token" | True on random tokens only; the baseline has a 0.31 prev-token head on real text | §2.2 |
 
 **Methodology rules adopted:**
@@ -522,6 +607,8 @@ Results against the preregistered tests:
 - Measure copying by loss against a fresh-segment control, not only by top-1 accuracy.
 - Claim backup heads only after an ablation-and-compensation test.
 - Break synthetic-task accuracy down by dependency depth.
+- Compare training runs per sequential step as well as per token, and change one factor at a time.
+- Write pass/fail thresholds down before the runs (§6.1, §7).
 
 **Known gaps:**
 - Track 4 uses one LLM judge (no human ratings) and 50 prompts per model, so differences of about 0.2 points are at the edge of significance.
@@ -530,4 +617,5 @@ Results against the preregistered tests:
 - Narrative pairs also change the final token, so they partly test the last word itself.
 - Direct logit attribution covers only the direct path.
 - Track 2 is a single seed and a single size, so its comparison with Track 1 also changes the data, tokenizer, size and training method at once.
-- The extension's comparison with Track 2 changes the optimiser (DiLoCo vs AdamW), the learning-rate schedule and the data order at once (§6.1). Exp B has 2 seeds per arm that share their data order, and Exp A is one run with no final learning-rate decay.
+- The extension's comparison with Track 2 changed the optimiser, schedule, data order and numerics at once (§6.1); §7.1–7.2 now separate them, but with one seed per arm. Exp B has 2 seeds per arm that share their data order, and Exp A is one run with no final learning-rate decay.
+- §7: E1–E3 have one seed per arm, and the E1 big-batch run keeps the small batch's learning rate, so it is not the best-tuned big-batch AdamW. E3's in-row splices also break grammar at two points per modified row.
