@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiny LMs on CPUs: how their circuits form</title>
-<meta name="description" content="Training 3M–18M parameter language models on CPUs, watching their circuits form over training, and checking which interpretability claims survive careful tests.">
+<title>Tiny language models: how their circuits form</title>
+<meta name="description" content="Training 3M–18M parameter language models, watching their circuits form over training, and checking which interpretability claims survive careful tests.">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="data.js"></script>
@@ -36,8 +36,8 @@
 
 <header class="hero" id="top">
   <div class="kicker">Research log · December 2026</div>
-  <h1>Tiny language models trained on CPUs, and how their circuits form</h1>
-  <p class="lede">We trained seven small transformers (3M–18M parameters) on children's stories, and a 24M model on web text and code, using only cloud CPUs, saved snapshots throughout training, and looked inside them. We also trained synthetic-reasoning models on a laptop GPU, and retrained the 24M model there to test whether code is what teaches it to copy. This page walks through what we found, with interactive charts built from the result files in the repo. It also covers several of our own earlier claims that did <em>not</em> survive closer tests.</p>
+  <h1>Tiny language models, and how their circuits form</h1>
+  <p class="lede">We trained seven small transformers (3M–18M parameters) on children's stories, and a 24M model on web text and code, saved snapshots throughout training, and looked inside them. We also trained synthetic-reasoning models, and retrained the 24M model to test whether code is what teaches it to copy. This page walks through what we found, with interactive charts built from the result files in the repo. It also covers several of our own earlier claims that did <em>not</em> survive closer tests.</p>
 </header>
 
 <main>
@@ -46,7 +46,7 @@
 <section id="overview">
   <h2><span class="num">0</span>The short version</h2>
   <div class="cards">
-    <div class="card"><span class="big">7</span>TinyStories models: 3M, 9M (×3 seeds), 9M modern, 18M, 18M modern. All trained on CPU, with 15–16 snapshots each.</div>
+    <div class="card"><span class="big">7</span>TinyStories models: 3M, 9M (×3 seeds), 9M modern, 18M, 18M modern, with 15–16 snapshots each.</div>
     <div class="card"><span class="big">~12M</span>tokens is where behaviour stops improving, even though loss keeps falling for another 88M tokens.</div>
     <div class="card"><span class="big">1 head</span>in the last 1–2 layers carries "what colour was the ball?" to the answer position. That arrives too late, which is why entity tracking fails.</div>
     <div class="card"><span class="big">0</span>backup heads. Models survive single-head ablation because their margins are large, not because other heads take over.</div>
@@ -58,13 +58,13 @@
     <div class="card"><span class="big">6×</span>faster emergence of copying when the same model and data are trained with plain AdamW instead of DiLoCo. Track 2's slow induction came mostly from how it was trained.</div>
     <div class="card warn"><span class="big">6</span>of our own early claims retracted or qualified: the MLP0 "circuit", "backup heads", "no induction at all", "zero random-token copying", "code drives induction", and a too-easy neuron-explanation score.</div>
   </div>
-  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 CPU workers (360M tokens). <b>Track 4</b> had an LLM (<code>gpt-6.3-astra</code>) grade 500 blinded stories and explain 40, then 160, neurons, with a second judge as a check. The <b>extension</b> retrained the Track 2 model on one GPU with 20% vs 0% Python, and ran one model to 1B tokens.</p>
+  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 workers (360M tokens). <b>Track 4</b> had an LLM (<code>gpt-6.3-astra</code>) grade 500 blinded stories and explain 40, then 160, neurons, with a second judge as a check. The <b>extension</b> retrained the Track 2 model with 20% vs 0% Python, and ran one model to 1B tokens.</p>
 </section>
 
 <!-- ============ SETUP ============ -->
 <section id="setup">
   <h2><span class="num">1</span>Setup: what we trained, and how</h2>
-  <p class="sub">Small decoder-only transformers with interpretability hooks built in, trained on rented CPU virtual machines.</p>
+  <p class="sub">Small decoder-only transformers with interpretability hooks built in.</p>
 
   <h3>The model</h3>
   <p>Every model is a standard decoder-only transformer. Text is split into tokens (a 10,000-word BPE vocabulary), each token becomes a vector, and that vector passes through a stack of blocks. Each block has an <b>attention</b> layer, which moves information <em>between</em> positions, and an <b>MLP</b>, which transforms information <em>at</em> a position. The running vector at each position is called the <b>residual stream</b>. Every arrow in the diagram below can be recorded or overwritten through a named hook, and that is what makes the experiments further down possible.</p>
@@ -121,25 +121,25 @@
     </tbody>
   </table></div>
 
-  <h3>Training on CPUs</h3>
-  <p>Every Track 1 model was trained in fp32 on 16-vCPU cloud VMs, with no GPU. The setup that worked best was 4 data-parallel processes × 3 threads each, with <code>OMP_WAIT_POLICY=PASSIVE</code> so idle threads don't spin. That gives about 5,400 tokens/second for the 9M model, roughly 5 hours per 100M tokens. Snapshots were saved at roughly log-spaced token counts (0, 1M, 2M, 4M … 100M), so the early, fast-changing period is sampled densely.</p>
+  <h3>Training setup</h3>
+  <p>Every Track 1 model was trained in fp32 with 4 data-parallel processes. Snapshots were saved at roughly log-spaced token counts (0, 1M, 2M, 4M … 100M), so the early, fast-changing period is sampled densely.</p>
   <div class="panel">
   <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 900 170" role="img" aria-label="Training setup">
     <g font-size="13">
       <rect class="box" x="20" y="50" width="150" height="60" rx="8"/><text x="95" y="76" text-anchor="middle">TinyStories</text><text x="95" y="94" text-anchor="middle" font-size="11" class="muted">10k BPE, doc-masked</text>
       <path class="arrow" d="M170 80 H218"/>
       <rect class="box a" x="220" y="20" width="300" height="120" rx="10"/>
-      <text x="370" y="42" text-anchor="middle">16-vCPU VM</text>
+      <text x="370" y="42" text-anchor="middle">data-parallel training</text>
       <g font-size="11">
-        <rect class="cool" x="236" y="58" width="62" height="60" rx="5"/><text x="267" y="85" text-anchor="middle">rank 0</text><text x="267" y="100" text-anchor="middle" class="muted">3 thr</text>
-        <rect class="cool" x="306" y="58" width="62" height="60" rx="5"/><text x="337" y="85" text-anchor="middle">rank 1</text><text x="337" y="100" text-anchor="middle" class="muted">3 thr</text>
-        <rect class="cool" x="376" y="58" width="62" height="60" rx="5"/><text x="407" y="85" text-anchor="middle">rank 2</text><text x="407" y="100" text-anchor="middle" class="muted">3 thr</text>
-        <rect class="cool" x="446" y="58" width="62" height="60" rx="5"/><text x="477" y="85" text-anchor="middle">rank 3</text><text x="477" y="100" text-anchor="middle" class="muted">3 thr</text>
+        <rect class="cool" x="236" y="58" width="62" height="60" rx="5"/><text x="267" y="85" text-anchor="middle">rank 0</text><text x="267" y="100" text-anchor="middle" class="muted">worker</text>
+        <rect class="cool" x="306" y="58" width="62" height="60" rx="5"/><text x="337" y="85" text-anchor="middle">rank 1</text><text x="337" y="100" text-anchor="middle" class="muted">worker</text>
+        <rect class="cool" x="376" y="58" width="62" height="60" rx="5"/><text x="407" y="85" text-anchor="middle">rank 2</text><text x="407" y="100" text-anchor="middle" class="muted">worker</text>
+        <rect class="cool" x="446" y="58" width="62" height="60" rx="5"/><text x="477" y="85" text-anchor="middle">rank 3</text><text x="477" y="100" text-anchor="middle" class="muted">worker</text>
       </g>
       <path class="arrow" d="M520 80 H568"/>
       <rect class="box b" x="570" y="50" width="150" height="60" rx="8"/><text x="645" y="76" text-anchor="middle">checkpoints</text><text x="645" y="94" text-anchor="middle" font-size="11" class="muted">0, 1M, 2M … 100M</text>
       <path class="arrow" d="M720 80 H768"/>
-      <rect class="box" x="770" y="50" width="115" height="60" rx="8"/><text x="827" y="76" text-anchor="middle">analysis</text><text x="827" y="94" text-anchor="middle" font-size="11" class="muted">laptop CPU/GPU</text>
+      <rect class="box" x="770" y="50" width="115" height="60" rx="8"/><text x="827" y="76" text-anchor="middle">analysis</text><text x="827" y="94" text-anchor="middle" font-size="11" class="muted">patching, probes</text>
     </g>
   </svg></div>
   </div>
@@ -240,6 +240,13 @@
 <!-- ============ INDUCTION ============ -->
 <section id="induction">
   <h2><span class="num">6</span>Induction: can they copy?</h2>
+  <div class="panel video">
+    <video controls preload="none" playsinline poster="videos/induction_head.jpg" style="width:100%;border-radius:6px;background:#000">
+      <source src="videos/induction_head.mp4" type="video/mp4">
+      <track kind="captions" src="videos/induction_head.vtt" srclang="en" label="English">
+    </video>
+    <figcaption><b>Explainer video (about 8½ minutes):</b> what an induction head is, starting from the basics, then the real head in our 24M model forming during training, and what breaks when it is switched off. Narrated with a local text-to-speech voice, with captions shown in the video.</figcaption>
+  </div>
   <p>An <b>induction head</b> lets a model continue a repeated sequence: having seen "… A B … A", it predicts "B". In larger models this ability appears suddenly as a phase transition. The standard test uses <em>random</em> tokens repeated twice. On that test, none of our models ever got the copied token as their top guess (accuracy ≈ 0.000). That led to our earlier claim that "100M tokens never forms induction heads", which turned out to be too strong in two ways, shown below.</p>
 
   <p>So we tested on <em>natural</em> text instead. We took 128 held-out TinyStories passages of 100 tokens each and scored the model on the second half under three different first halves:</p>
@@ -283,7 +290,7 @@
 <!-- ============ GROKKING ============ -->
 <section id="grokking">
   <h2><span class="num">7</span>Grokking modular addition</h2>
-  <p class="sub">Track 3a: a small transformer (2 layers, width 128) learns <code>a + b mod 97</code> from 35% of all pairs. Trained on a laptop GPU, $0.</p>
+  <p class="sub">Track 3a: a small transformer (2 layers, width 128) learns <code>a + b mod 97</code> from 35% of all pairs.</p>
   <p>The model memorises the training pairs within 200 steps, while validation accuracy stays low. A few hundred steps later it suddenly <b>generalises</b> ("groks"). This is a known phenomenon, and the explanation is that the network learns to represent numbers as waves (sines and cosines at a few frequencies) and does the addition by rotating those waves. We checked whether that holds for our model, and then confirmed it by removing the frequencies.</p>
   <div class="panel">
     <div class="chart"><canvas id="c-grok"></canvas></div>
@@ -331,9 +338,9 @@
 <!-- ============ TRACK 2 ============ -->
 <section id="track2">
   <h2><span class="num">9</span>Track 2: a 24M model on code and web text</h2>
-  <p class="sub">10 layers, width 384, modern blocks, 16k BPE vocabulary. Trained on 45% cosmopedia, 35% fineweb-edu and 20% Python, using DiLoCo across 8 CPU VMs. 55 rounds, 360M tokens, 13.6 hours. <span class="badge done">finished</span></p>
+  <p class="sub">10 layers, width 384, modern blocks, 16k BPE vocabulary. Trained on 45% cosmopedia, 35% fineweb-edu and 20% Python, using DiLoCo across 8 workers. 55 rounds, 360M tokens. <span class="badge done">finished</span></p>
 
-  <p><b>DiLoCo</b> lets cheap CPU machines with slow networking train one model together. Each of 8 workers takes 50 ordinary optimiser steps on its own data. A coordinator then averages how much each worker changed the weights and applies that as one "outer" step, with Nesterov momentum. The workers only talk once per round, about every 15 minutes, instead of after every step.</p>
+  <p><b>DiLoCo</b> lets machines with slow networking train one model together. Each of 8 workers takes 50 ordinary optimiser steps on its own data. A coordinator then averages how much each worker changed the weights and applies that as one "outer" step, with Nesterov momentum. The workers only talk once per round, about every 15 minutes, instead of after every step.</p>
   <div class="panel">
   <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 900 200" role="img" aria-label="DiLoCo diagram">
     <g font-size="12">
@@ -400,7 +407,7 @@
 <!-- ============ TRACK 4 ============ -->
 <section id="track4">
   <h2><span class="num">10</span>Track 4: an LLM grades the stories</h2>
-  <p class="sub">500 blinded stories graded by <code>gpt-6.3-astra</code>, and 40 Track 2 neurons explained automatically. Total LLM cost $2.21. <span class="badge done">finished</span></p>
+  <p class="sub">500 blinded stories graded by <code>gpt-6.3-astra</code>, and 40 Track 2 neurons explained automatically. <span class="badge done">finished</span></p>
   <p>Each model wrote one story for each of 50 fixed prompts. That covers the 7 final Track 1 models, plus the 9M baseline at 4M, 12M and 50M tokens to see how quality develops. We shuffled the stories, hid which model wrote which, and sent them in batches of 10 to <code>gpt-6.3-astra</code>, OpenAI's newest generally available model, through Maritime's LLM gateway. It scored grammar, coherence, consistency and creativity from 1 to 5. To calibrate the scores, we mixed in 50 real TinyStories stories and re-graded 50 model stories in different batches.</p>
 
   <div class="cards">
@@ -460,7 +467,7 @@
 
 <!-- ============ EXTENSION ============ -->
 <section id="extension">
-  <h2><span class="num">11</span>Does code teach copying? (the 24M model on one GPU)</h2>
+  <h2><span class="num">11</span>Does code teach copying? (the 24M model, retrained)</h2>
   <p class="sub">The Track 2 model and tokenizer, trained with plain AdamW and a constant learning rate: 20% vs 0% Python, 2 seeds each, 360M tokens; then one run continued to 1B tokens. <span class="badge done">finished</span></p>
   <p>Track 2 copied far more than the TinyStories models, and Python, full of repeated names, was the obvious suspect. We wrote down the pass/fail tests before any run finished: Python <em>accelerates</em> induction if its arm reaches 0.3 nats of prose order gain at least 30M tokens sooner, in both seeds; it <em>strengthens</em> induction if the gap between arms is larger than the gap between seeds.</p>
   <div class="panel">
@@ -542,7 +549,7 @@
   <pre><code># environment
 python -m venv .venv && .venv/bin/pip install -e .
 
-# Track 1 follow-ups (CPU; needs the checkpoints)
+# Track 1 follow-ups (needs the checkpoints)
 PYTHONPATH=. .venv/bin/python scripts/followup_patching.py
 PYTHONPATH=. .venv/bin/python scripts/followup_copying.py
 PYTHONPATH=. .venv/bin/python scripts/backup_head_test.py

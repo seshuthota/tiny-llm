@@ -30,3 +30,4 @@ results/neuron_atlas.json
 # data-prep progress logs
 data/prep_*.log
 runs/_views/
+scripts/videos/.cache/
