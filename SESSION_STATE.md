@@ -1,6 +1,6 @@
 # Maritime TinyLM — Live Session State & Handoff Snapshot
 
-*Last updated: 2026-12-29 (local repo: `/home/curious/Documents/hermes-projects/maritime-tiny-llm`)*
+*Last updated: 2026-12-30 (local repo: `/home/curious/Documents/hermes-projects/maritime-tiny-llm`)*
 
 ---
 
@@ -8,7 +8,7 @@
 - **Account:** `curiousechoes27@gmail.com` (`growth` plan, `canceling`, credits expire **Jan 2**).
 - **Compute Credits:** **`$29.26` used of `$100.00`** (`~ $70.74` remaining); confirmed **`blocked: false`** past `$20` (`capCents: 2000` is unused trial field only).
 - **Local GPU:** **NVIDIA GeForce RTX 5060 Laptop GPU (8 GB VRAM)** available via `.venv-gpu` (`torch==2.16.0+cu132`, CUDA 13.2) — `.venv` remains untouched (`torch==2.16.0+cpu`, `tokenizers==0.23.3`) for Maritime CPU parity.
-- **AI Credits:** Separate **$50.00** pool (reserved for Track 4 auto-interpretability / LLM-judge story grading).
+- **AI Credits:** Separate **$50.00** pool. Used so far: $2.21 (Track 4) + $6.19 (extension D.1 + D.2) ≈ **$8.40**.
 - **Mandatory rules:** Always tell the user cost before starting new paid cloud runs; never touch unrelated `autosim-weather-big`; always use `OMP_WAIT_POLICY=PASSIVE` + `--ddp-ranks 4 --threads 3` (fp32, `doc_masking=true`); keep Maritime VMs awake via `scripts/fleet_monitor.py` (60-min idle timer); never commit/print `DILOCO_TOKEN`, `HF_TOKEN`, or `MARITIME_API_KEY`; kill all VMs before Jan 2.
 
 ---
@@ -73,6 +73,15 @@
 - **Tests:** `.venv/bin/pytest -q` → **14 passed** (2026-12-29).
 
 ---
+
+### Extension (EXTENSION_PLAN.md) — **DONE 2026-12-30** (REPORT.md §2.6, §5.3–5.5, §6)
+- **D.1 second judge** (`gpt-5.5`, `results/track4/judge2_summary.json`): agrees per story (r = 0.94), confirms the climb after 12M; ranks final models at ρ = −0.86 (judge 1: −1.0).
+- **D.2 hard distractors, 160 neurons** (`gpt-6.3-astra`, `results/track4/hard/summary.json`): 0.85 with random distractors, 0.68 with same-token distractors, 0.59 for a wrong-explanation control.
+- **D.3 causal check** (`results/track4/causal_neuron_verification.json`): 20/20 best-explained neurons beat all same-layer controls on their promoted tokens (median 0.25 vs 0.0003 nats).
+- **Exp E** (`results/followups/tinystories_hidden_progress.json`): plateau gains are broad; name re-mention loss 3.72 → 1.59; CKA ≥ 0.98 after 16M.
+- **Exp B, local GPU** (`training/train_local_gpu.py`, `results/extension/summary.json`): 20% vs 0% Python, 2 seeds each, 360M tokens. Both preregistered tests negative: Python neither accelerates nor strengthens prose induction. AdamW reaches 0.3 nats of order gain ≈6× sooner than Track 2 DiLoCo.
+- **Exp A:** py20-s42 continued to 1B. Order gain keeps rising (prose 1.30 → 1.85); random copying passes its bar (already at 360M); modularity and `ast.parse` don't improve.
+- Checkpoints in `runs/local-24m-*` (gitignored); data in `data/artifacts_local_py{20,0}/` (gitignored).
 
 ## 3. Exact Next Steps When Resuming
 1. ~~Confirm all Track 2 VMs are killed~~ **Done 2026-12-29: 0 sandboxes on the account.** Start no new paid cloud runs without the user's approval.

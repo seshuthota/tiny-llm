@@ -1,0 +1,48 @@
+final checkpoint: round_21972_tokens_0359989248.safetensors
+top natural induction heads: [('L4H4', 0.375), ('L8H2', 0.272), ('L9H4', 0.168), ('L8H4', 0.156), ('L9H3', 0.141)]
+top prev-token heads: [('L3H4', 0.921), ('L5H5', 0.752), ('L8H5', 0.614), ('L3H0', 0.521), ('L6H4', 0.456)]
+none                                          order_gain cosmopedia=1.036 fineweb=1.659 python=2.658 | val cosmopedia=3.010 fineweb=4.116 python=4.403 | rand64 copy_gain=3.954
+induction_top1 (L4H4)                         order_gain cosmopedia=0.476 fineweb=0.560 python=0.658 | val cosmopedia=3.071 fineweb=4.228 python=4.907 | rand64 copy_gain=0.527
+induction_top3 (L4H4,L8H2,L9H4)               order_gain cosmopedia=0.270 fineweb=0.254 python=0.245 | val cosmopedia=3.107 fineweb=4.287 python=5.109 | rand64 copy_gain=0.221
+prev_token_top1 (L3H4)                        order_gain cosmopedia=0.451 fineweb=0.444 python=0.535 | val cosmopedia=3.191 fineweb=4.367 python=5.022 | rand64 copy_gain=0.484
+prev_token_top2 (L3H4,L5H5)                   order_gain cosmopedia=0.398 fineweb=0.328 python=0.375 | val cosmopedia=3.247 fineweb=4.422 python=5.095 | rand64 copy_gain=0.384
+random L6H6                                   order_gain cosmopedia=1.041 fineweb=1.630 python=2.575 | val cosmopedia=3.031 fineweb=4.137 python=4.409 | rand64 copy_gain=4.009
+random L7H2                                   order_gain cosmopedia=1.029 fineweb=1.645 python=2.643 | val cosmopedia=3.023 fineweb=4.123 python=4.410 | rand64 copy_gain=4.003
+random L0H5                                   order_gain cosmopedia=1.041 fineweb=1.667 python=2.649 | val cosmopedia=3.011 fineweb=4.116 python=4.409 | rand64 copy_gain=4.202
+random L4H3                                   order_gain cosmopedia=1.034 fineweb=1.667 python=2.678 | val cosmopedia=3.015 fineweb=4.123 python=4.404 | rand64 copy_gain=4.074
+random L9H1                                   order_gain cosmopedia=1.033 fineweb=1.660 python=2.663 | val cosmopedia=3.026 fineweb=4.136 python=4.417 | rand64 copy_gain=3.925
+random L8H6                                   order_gain cosmopedia=1.053 fineweb=1.672 python=2.666 | val cosmopedia=3.019 fineweb=4.125 python=4.409 | rand64 copy_gain=4.001
+random L7H0                                   order_gain cosmopedia=1.047 fineweb=1.674 python=2.668 | val cosmopedia=3.024 fineweb=4.124 python=4.413 | rand64 copy_gain=3.980
+random L7H7                                   order_gain cosmopedia=1.047 fineweb=1.664 python=2.672 | val cosmopedia=3.024 fineweb=4.123 python=4.411 | rand64 copy_gain=4.002
+random_x3 (L6H6,L7H2,L0H5)                    order_gain cosmopedia=1.040 fineweb=1.626 python=2.554 | val cosmopedia=3.047 fineweb=4.145 python=4.422 | rand64 copy_gain=4.292
+R7324 uniform S= 32 rep=2 copy_gain=3.884 acc_last=0.057/0.000 top5=0.110 rank=717/8174 ind=0.660 (L4H4)
+R7324 uniform S= 32 rep=3 copy_gain=4.310 acc_last=0.072/0.000 top5=0.140 rank=449/8238 ind=0.335 (L4H4)
+R7324 unigram S= 32 rep=2 copy_gain=4.144 acc_last=0.226/0.009 top5=0.357 rank=27/1887 ind=0.604 (L4H4)
+R7324 unigram S= 32 rep=3 copy_gain=4.945 acc_last=0.291/0.010 top5=0.445 rank=10/1786 ind=0.386 (L4H4)
+R12817 uniform S= 32 rep=2 copy_gain=4.753 acc_last=0.111/0.000 top5=0.186 rank=220/8080 ind=0.736 (L4H4)
+R12817 uniform S= 32 rep=3 copy_gain=5.399 acc_last=0.149/0.000 top5=0.251 rank=98/8134 ind=0.389 (L4H4)
+R12817 unigram S= 32 rep=2 copy_gain=5.092 acc_last=0.324/0.011 top5=0.496 rank=6/1635 ind=0.695 (L4H4)
+R12817 unigram S= 32 rep=3 copy_gain=6.191 acc_last=0.451/0.011 top5=0.628 rank=2/1695 ind=0.454 (L4H4)
+R16479 uniform S= 32 rep=2 copy_gain=5.304 acc_last=0.162/0.000 top5=0.256 rank=137/8254 ind=0.730 (L4H4)
+R16479 uniform S= 32 rep=3 copy_gain=6.222 acc_last=0.227/0.000 top5=0.354 rank=35/8230 ind=0.409 (L4H4)
+R16479 unigram S= 32 rep=2 copy_gain=5.478 acc_last=0.381/0.010 top5=0.547 rank=3/1866 ind=0.717 (L4H4)
+R16479 unigram S= 32 rep=3 copy_gain=6.699 acc_last=0.531/0.011 top5=0.694 rank=1/1877 ind=0.464 (L4H4)
+R21972 uniform S=  8 rep=2 copy_gain=6.850 acc_last=0.218/0.000 top5=0.346 rank=28/8083 ind=0.814 (L4H4)
+R21972 uniform S=  8 rep=3 copy_gain=7.712 acc_last=0.326/0.000 top5=0.470 rank=7/7926 ind=0.444 (L4H4)
+R21972 uniform S= 16 rep=2 copy_gain=6.168 acc_last=0.171/0.000 top5=0.285 rank=56/8131 ind=0.797 (L4H4)
+R21972 uniform S= 16 rep=3 copy_gain=7.073 acc_last=0.260/0.000 top5=0.401 rank=15/8175 ind=0.439 (L4H4)
+R21972 uniform S= 32 rep=2 copy_gain=5.261 acc_last=0.134/0.000 top5=0.224 rank=151/8203 ind=0.744 (L4H4)
+R21972 uniform S= 32 rep=3 copy_gain=6.023 acc_last=0.192/0.000 top5=0.310 rank=51/8210 ind=0.389 (L4H4)
+R21972 uniform S= 64 rep=2 copy_gain=3.954 acc_last=0.076/0.000 top5=0.138 rank=689/8329 ind=0.658 (L4H4)
+R21972 uniform S= 64 rep=3 copy_gain=4.577 acc_last=0.106/0.000 top5=0.190 rank=326/8356 ind=0.373 (L4H4)
+R21972 uniform S=127 rep=2 copy_gain=2.552 acc_last=0.031/0.000 top5=0.062 rank=2140/8034 ind=0.522 (L4H4)
+R21972 unigram S=  8 rep=2 copy_gain=5.636 acc_last=0.328/0.007 top5=0.528 rank=6/1879 ind=0.748 (L4H4)
+R21972 unigram S=  8 rep=3 copy_gain=7.133 acc_last=0.539/0.010 top5=0.713 rank=1/1786 ind=0.444 (L4H4)
+R21972 unigram S= 16 rep=2 copy_gain=5.841 acc_last=0.399/0.010 top5=0.583 rank=3/1674 ind=0.762 (L4H4)
+R21972 unigram S= 16 rep=3 copy_gain=7.287 acc_last=0.576/0.009 top5=0.767 rank=1/1812 ind=0.460 (L4H4)
+R21972 unigram S= 32 rep=2 copy_gain=5.787 acc_last=0.407/0.014 top5=0.588 rank=3/1666 ind=0.748 (L4H4)
+R21972 unigram S= 32 rep=3 copy_gain=7.022 acc_last=0.566/0.014 top5=0.743 rank=1/1689 ind=0.457 (L4H4)
+R21972 unigram S= 64 rep=2 copy_gain=5.022 acc_last=0.346/0.014 top5=0.507 rank=5/1510 ind=0.676 (L4H4)
+R21972 unigram S= 64 rep=3 copy_gain=6.115 acc_last=0.473/0.013 top5=0.638 rank=2/1562 ind=0.451 (L4H4)
+R21972 unigram S=127 rep=2 copy_gain=3.552 acc_last=0.211/0.012 top5=0.349 rank=30/1388 ind=0.538 (L4H4)
+wrote results/extension/local-24m-py0-s42/b360/followups.json

@@ -1,0 +1,17 @@
+{
+ "d3": "ok",
+ "eval_b360:local-24m-py20-s42": "ok",
+ "syntax360:local-24m-py20-s42": "ok",
+ "eval_b360:local-24m-py0-s42": "ok",
+ "syntax360:local-24m-py0-s42": "ok",
+ "eval_b360:local-24m-py20-s43": "ok",
+ "syntax360:local-24m-py20-s43": "ok",
+ "eval_b360:local-24m-py0-s43": "ok",
+ "syntax360:local-24m-py0-s43": "ok",
+ "followups_b360:local-24m-py20-s42": "ok",
+ "followups_b360:local-24m-py0-s42": "ok",
+ "followups_b360:local-24m-py20-s43": "ok",
+ "followups_b360:local-24m-py0-s43": "ok",
+ "eval_a1b": "ok",
+ "syntax_a1b": "ok"
+}

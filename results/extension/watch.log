@@ -1,0 +1,46 @@
+23:53:09 RUN PYTHONPATH=. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python scripts/gpu_capped.py 0.35 scripts/track4_causal_neurons.py > results/track4/causal_neurons.log 2>&1
+23:54:14 EXIT 0
+00:45:14 RUN MODE=eval GPU_FRAC=0.42 scripts/extension_eval.sh local-24m-py20-s42 artifacts_local_py20 359989248 b360
+eval done (eval): local-24m-py20-s42 b360
+00:47:31 EXIT 0
+00:47:31 RUN PYTHONPATH=. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python scripts/gpu_capped.py 0.42 scripts/python_syntax_eval.py --run-dir runs/local-24m-py20-s42 --tokens 360e6 --label local-24m-py20-s42 --out results/extension/python_syntax_local-24m-py20-s42.json
+local-24m-py20-s42@359989248: ast.parse 23/100, function closed 73
+00:49:36 EXIT 0
+02:01:36 RUN MODE=eval GPU_FRAC=0.42 scripts/extension_eval.sh local-24m-py0-s42 artifacts_local_py0 359989248 b360
+eval done (eval): local-24m-py0-s42 b360
+02:03:54 EXIT 0
+02:03:54 RUN PYTHONPATH=. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python scripts/gpu_capped.py 0.42 scripts/python_syntax_eval.py --run-dir runs/local-24m-py0-s42 --tokens 360e6 --label local-24m-py0-s42 --out results/extension/python_syntax_local-24m-py0-s42.json
+local-24m-py0-s42@359989248: ast.parse 0/100, function closed 99
+02:06:24 EXIT 0
+03:18:24 RUN MODE=eval GPU_FRAC=0.42 scripts/extension_eval.sh local-24m-py20-s43 artifacts_local_py20 359989248 b360
+eval done (eval): local-24m-py20-s43 b360
+03:20:41 EXIT 0
+03:20:41 RUN PYTHONPATH=. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python scripts/gpu_capped.py 0.42 scripts/python_syntax_eval.py --run-dir runs/local-24m-py20-s43 --tokens 360e6 --label local-24m-py20-s43 --out results/extension/python_syntax_local-24m-py20-s43.json
+local-24m-py20-s43@359989248: ast.parse 24/100, function closed 75
+03:22:48 EXIT 0
+04:34:48 RUN MODE=eval GPU_FRAC=0.42 scripts/extension_eval.sh local-24m-py0-s43 artifacts_local_py0 359989248 b360
+eval done (eval): local-24m-py0-s43 b360
+04:37:05 EXIT 0
+04:37:05 RUN PYTHONPATH=. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python scripts/gpu_capped.py 0.42 scripts/python_syntax_eval.py --run-dir runs/local-24m-py0-s43 --tokens 360e6 --label local-24m-py0-s43 --out results/extension/python_syntax_local-24m-py0-s43.json
+local-24m-py0-s43@359989248: ast.parse 0/100, function closed 100
+04:39:36 EXIT 0
+06:48:36 RUN MODE=followups GPU_FRAC=0.9 scripts/extension_eval.sh local-24m-py20-s42 artifacts_local_py20 359989248 b360
+eval done (followups): local-24m-py20-s42 b360
+06:50:05 EXIT 0
+06:50:05 RUN MODE=followups GPU_FRAC=0.9 scripts/extension_eval.sh local-24m-py0-s42 artifacts_local_py0 359989248 b360
+eval done (followups): local-24m-py0-s42 b360
+06:51:35 EXIT 0
+06:51:35 RUN MODE=followups GPU_FRAC=0.9 scripts/extension_eval.sh local-24m-py20-s43 artifacts_local_py20 359989248 b360
+eval done (followups): local-24m-py20-s43 b360
+06:53:04 EXIT 0
+06:53:04 RUN MODE=followups GPU_FRAC=0.9 scripts/extension_eval.sh local-24m-py0-s43 artifacts_local_py0 359989248 b360
+eval done (followups): local-24m-py0-s43 b360
+06:54:33 EXIT 0
+06:54:33 RUN GPU_FRAC=0.9 scripts/extension_eval.sh local-24m-py20-s42 artifacts_local_py20 2000000000 a1b 360e6 600e6 800e6 1e9
+eval done (both): local-24m-py20-s42 a1b
+06:58:00 EXIT 0
+06:58:00 RUN PYTHONPATH=. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv-gpu/bin/python scripts/python_syntax_eval.py --run-dir runs/local-24m-py20-s42 --tokens 600e6 1e9 --label local-24m-py20-s42 --out results/extension/python_syntax_local-24m-py20-s42.json
+local-24m-py20-s42@599982080: ast.parse 8/100, function closed 92
+local-24m-py20-s42@999997440: ast.parse 14/100, function closed 93
+07:00:08 EXIT 0
+all evaluations done

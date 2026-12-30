@@ -1,0 +1,702 @@
+{
+ "prereg": "(EXTENSION_PLAN.md, written before any result):\n  B: \"Python accelerates induction\" = py20 reaches prose order gain >= 0.3 nats (mean of cosmopedia, fineweb)\n     at least 30M tokens earlier than py0, in both seeds. \"Python strengthens induction\" = the final (360M)\n     between-arm gap in prose order gain exceeds the seed-to-seed spread within each arm.\n  A: random-token copying \"breaks out\" = uniform-id top-1 >= 0.05 at S=32 AND loss copy gain >= 3 nats;\n     modularity spreads = >= 0.5% of neurons with |d| > 1 in any of layers 5-8;\n     Python coherence = ast.parse success rate (python_syntax_eval.py), 1B vs 360M.",
+ "exp_b": {
+  "runs": {
+   "local-24m-py20-s42": {
+    "arm": "py20",
+    "final_tokens": 359989248.0,
+    "final_val_loss": {
+     "cosmopedia": 2.985,
+     "fineweb": 4.1112,
+     "python": 3.3939
+    },
+    "final_order_gain": {
+     "cosmopedia": 0.9811,
+     "fineweb": 1.6166,
+     "python": 2.1289,
+     "prose": 1.29885
+    },
+    "final_random_induction_attn": 0.7514,
+    "tokens_prose_order_gain_ge_0.3": 35918643.06467333,
+    "tokens_python_order_gain_ge_0.3": 33411693.134969894,
+    "top_induction_heads": [
+     [
+      "L4H2",
+      0.3617
+     ],
+     [
+      "L4H4",
+      0.3188
+     ],
+     [
+      "L9H1",
+      0.2206
+     ]
+    ],
+    "prose_tokens_final": 287991398.40000004,
+    "ablation_top3": {
+     "heads": [
+      "L4H2",
+      "L4H4",
+      "L9H1"
+     ],
+     "order_gain_removed_frac": {
+      "cosmopedia": 0.6780276293233841,
+      "fineweb": 0.7671266786311034,
+      "python": 0.730504103165299
+     },
+     "random3_order_gain_removed_frac": {
+      "cosmopedia": -0.002420086719774117,
+      "fineweb": 0.021969181261216608,
+      "python": 0.006846424384525096
+     },
+     "rand64_copy_gain": [
+      5.0547,
+      0.6542
+     ],
+     "val_loss_rise": {
+      "cosmopedia": 0.0631999999999997,
+      "fineweb": 0.14230000000000054,
+      "python": 0.4148999999999998
+     }
+    },
+    "random_copy_S32_uniform": {
+     "copy_gain": 6.0041,
+     "acc_last": 0.1646,
+     "top5_last": 0.2752
+    }
+   },
+   "local-24m-py20-s43": {
+    "arm": "py20",
+    "final_tokens": 359989248.0,
+    "final_val_loss": {
+     "cosmopedia": 2.9736,
+     "fineweb": 4.1115,
+     "python": 3.3962
+    },
+    "final_order_gain": {
+     "cosmopedia": 1.0443,
+     "fineweb": 1.7069,
+     "python": 2.1731,
+     "prose": 1.3756
+    },
+    "final_random_induction_attn": 0.6375,
+    "tokens_prose_order_gain_ge_0.3": 35536093.61302194,
+    "tokens_python_order_gain_ge_0.3": 32887531.243243244,
+    "top_induction_heads": [
+     [
+      "L7H7",
+      0.3682
+     ],
+     [
+      "L7H1",
+      0.3442
+     ],
+     [
+      "L6H5",
+      0.3202
+     ]
+    ],
+    "prose_tokens_final": 287991398.40000004,
+    "ablation_top3": {
+     "heads": [
+      "L7H7",
+      "L7H1",
+      "L6H5"
+     ],
+     "order_gain_removed_frac": {
+      "cosmopedia": 0.5728182848507745,
+      "fineweb": 0.673758451853579,
+      "python": 0.7241934001286883
+     },
+     "random3_order_gain_removed_frac": {
+      "cosmopedia": -0.017094824329429548,
+      "fineweb": -0.004429937048263,
+      "python": -0.006710175567607113
+     },
+     "rand64_copy_gain": [
+      5.2938,
+      1.0302
+     ],
+     "val_loss_rise": {
+      "cosmopedia": 0.06769999999999987,
+      "fineweb": 0.11460000000000026,
+      "python": 0.3971
+     }
+    },
+    "random_copy_S32_uniform": {
+     "copy_gain": 6.2757,
+     "acc_last": 0.1658,
+     "top5_last": 0.3009
+    }
+   },
+   "local-24m-py0-s42": {
+    "arm": "py0",
+    "final_tokens": 359989248.0,
+    "final_val_loss": {
+     "cosmopedia": 2.9693,
+     "fineweb": 4.0793,
+     "python": 4.4538
+    },
+    "final_order_gain": {
+     "cosmopedia": 1.0232,
+     "fineweb": 1.6619,
+     "python": 2.6569,
+     "prose": 1.3425500000000001
+    },
+    "final_random_induction_attn": 0.6619,
+    "tokens_prose_order_gain_ge_0.3": 34619117.491852194,
+    "tokens_python_order_gain_ge_0.3": 31973794.130570844,
+    "top_induction_heads": [
+     [
+      "L4H4",
+      0.3746
+     ],
+     [
+      "L8H2",
+      0.2722
+     ],
+     [
+      "L9H4",
+      0.1679
+     ]
+    ],
+    "prose_tokens_final": 359989248.0,
+    "val_loss_at_288M_total(=py20 prose budget)": {
+     "cosmopedia": 2.99588,
+     "fineweb": 4.11784,
+     "python": 4.5305
+    },
+    "order_gain_at_288M": {
+     "cosmopedia": 0.9668000000000001,
+     "fineweb": 1.54518,
+     "python": 2.78384,
+     "prose": 1.25599
+    },
+    "ablation_top3": {
+     "heads": [
+      "L4H4",
+      "L8H2",
+      "L9H4"
+     ],
+     "order_gain_removed_frac": {
+      "cosmopedia": 0.7395964082263204,
+      "fineweb": 0.8468495628580042,
+      "python": 0.9077571288842073
+     },
+     "random3_order_gain_removed_frac": {
+      "cosmopedia": -0.0045379936274982935,
+      "fineweb": 0.019837202291227096,
+      "python": 0.03927469716349408
+     },
+     "rand64_copy_gain": [
+      3.954,
+      0.2213
+     ],
+     "val_loss_rise": {
+      "cosmopedia": 0.09739999999999993,
+      "fineweb": 0.17049999999999965,
+      "python": 0.7060000000000004
+     }
+    },
+    "random_copy_S32_uniform": {
+     "copy_gain": 5.2606,
+     "acc_last": 0.1336,
+     "top5_last": 0.2243
+    }
+   },
+   "local-24m-py0-s43": {
+    "arm": "py0",
+    "final_tokens": 359989248.0,
+    "final_val_loss": {
+     "cosmopedia": 2.9635,
+     "fineweb": 4.0771,
+     "python": 4.4881
+    },
+    "final_order_gain": {
+     "cosmopedia": 1.0287,
+     "fineweb": 1.7309,
+     "python": 2.4865,
+     "prose": 1.3798
+    },
+    "final_random_induction_attn": 0.5767,
+    "tokens_prose_order_gain_ge_0.3": 39272751.728107974,
+    "tokens_python_order_gain_ge_0.3": 35317868.962515116,
+    "top_induction_heads": [
+     [
+      "L7H2",
+      0.3724
+     ],
+     [
+      "L8H0",
+      0.3421
+     ],
+     [
+      "L6H2",
+      0.2972
+     ]
+    ],
+    "prose_tokens_final": 359989248.0,
+    "val_loss_at_288M_total(=py20 prose budget)": {
+     "cosmopedia": 2.9937,
+     "fineweb": 4.11398,
+     "python": 4.520639999999999
+    },
+    "order_gain_at_288M": {
+     "cosmopedia": 0.94562,
+     "fineweb": 1.57778,
+     "python": 2.7371399999999997,
+     "prose": 1.2616999999999998
+    },
+    "ablation_top3": {
+     "heads": [
+      "L7H2",
+      "L8H0",
+      "L6H2"
+     ],
+     "order_gain_removed_frac": {
+      "cosmopedia": 0.67330064416883,
+      "fineweb": 0.8020448243992606,
+      "python": 0.8854826348271551
+     },
+     "random3_order_gain_removed_frac": {
+      "cosmopedia": -0.08585712912219967,
+      "fineweb": -0.0443622920517559,
+      "python": -0.03626316001774832
+     },
+     "rand64_copy_gain": [
+      4.2872,
+      0.3233
+     ],
+     "val_loss_rise": {
+      "cosmopedia": 0.09339999999999993,
+      "fineweb": 0.14829999999999988,
+      "python": 0.6253000000000002
+     }
+    },
+    "random_copy_S32_uniform": {
+     "copy_gain": 5.3012,
+     "acc_last": 0.1116,
+     "top5_last": 0.2084
+    }
+   }
+  },
+  "verdict": {
+   "py0_minus_py20_tokens_to_prose_order_gain_0.3": [
+    -1299525.5728211328,
+    3736658.115086034
+   ],
+   "python_accelerates_induction": false,
+   "final_prose_order_gain": {
+    "py20": [
+     1.29885,
+     1.3756
+    ],
+    "py0": [
+     1.3425500000000001,
+     1.3798
+    ]
+   },
+   "gap_py20_minus_py0": -0.023949999999999916,
+   "max_within_arm_spread": 0.07674999999999987,
+   "python_strengthens_induction": false,
+   "final_val_loss_mean": {
+    "py20": {
+     "cosmopedia": 2.9793,
+     "fineweb": 4.11135,
+     "python": 3.39505
+    },
+    "py0": {
+     "cosmopedia": 2.9664,
+     "fineweb": 4.0782,
+     "python": 4.47095
+    }
+   },
+   "py0_val_loss_at_matched_prose_tokens_mean": {
+    "cosmopedia": 2.99479,
+    "fineweb": 4.1159099999999995,
+    "python": 4.52557
+   }
+  }
+ },
+ "exp_a": {
+  "curve": {
+   "tokens": [
+    0.0,
+    29999104.0,
+    59998208.0,
+    89997312.0,
+    119996416.0,
+    149995520.0,
+    179994624.0,
+    209993728.0,
+    239992832.0,
+    269991936.0,
+    299991040.0,
+    329990144.0,
+    359989248.0,
+    419987456.0,
+    479985664.0,
+    539983872.0,
+    599982080.0,
+    659980288.0,
+    719978496.0,
+    779976704.0,
+    839974912.0,
+    899973120.0,
+    959971328.0,
+    999997440.0
+   ],
+   "val_loss": {
+    "cosmopedia": [
+     9.7664,
+     3.8983,
+     3.4821,
+     3.3162,
+     3.2214,
+     3.1752,
+     3.1133,
+     3.0738,
+     3.0574,
+     3.0542,
+     3.027,
+     2.9912,
+     2.985,
+     2.9793,
+     2.9951,
+     2.9288,
+     2.934,
+     2.9338,
+     2.9219,
+     2.9236,
+     2.8996,
+     2.9094,
+     2.8868,
+     2.8991
+    ],
+    "fineweb": [
+     9.793,
+     4.9275,
+     4.5458,
+     4.3813,
+     4.2944,
+     4.2584,
+     4.2021,
+     4.1919,
+     4.1778,
+     4.1501,
+     4.1378,
+     4.0995,
+     4.1112,
+     4.0794,
+     4.1209,
+     4.0554,
+     4.0463,
+     4.0475,
+     4.0412,
+     4.0256,
+     4.0206,
+     4.0349,
+     3.9924,
+     4.0214
+    ],
+    "python": [
+     9.7922,
+     4.541,
+     3.7829,
+     3.7269,
+     3.5144,
+     3.4064,
+     3.4555,
+     3.2868,
+     3.3815,
+     3.5584,
+     3.3415,
+     3.5445,
+     3.3939,
+     3.3737,
+     3.2671,
+     3.2702,
+     3.3413,
+     3.2704,
+     3.2984,
+     3.2722,
+     3.2235,
+     3.2784,
+     3.2387,
+     3.211
+    ]
+   },
+   "order_gain": {
+    "cosmopedia": [
+     -0.0039,
+     0.1561,
+     0.6054,
+     0.7827,
+     0.9235,
+     0.9268,
+     0.9845,
+     1.0197,
+     1.0437,
+     1.0885,
+     1.0883,
+     1.0352,
+     0.9811,
+     1.1056,
+     1.2584,
+     1.1185,
+     1.3202,
+     1.2592,
+     1.3385,
+     1.2811,
+     1.3991,
+     1.3647,
+     1.3754,
+     1.5123
+    ],
+    "fineweb": [
+     -0.0078,
+     0.205,
+     0.9664,
+     1.2582,
+     1.4504,
+     1.5265,
+     1.608,
+     1.6092,
+     1.6892,
+     1.6869,
+     1.7681,
+     1.6476,
+     1.6166,
+     1.7849,
+     1.9272,
+     1.8878,
+     2.0592,
+     1.9784,
+     2.0696,
+     2.0082,
+     2.116,
+     2.1158,
+     2.0933,
+     2.1891
+    ],
+    "python": [
+     0.0005,
+     0.1772,
+     1.2567,
+     1.8191,
+     1.9307,
+     1.9734,
+     2.1178,
+     1.9978,
+     2.108,
+     2.1072,
+     2.1052,
+     2.1312,
+     2.1289,
+     2.2189,
+     2.2289,
+     2.3925,
+     2.4367,
+     2.3251,
+     2.3813,
+     2.3664,
+     2.3355,
+     2.4046,
+     2.4263,
+     2.3943
+    ],
+    "prose": [
+     -0.005849999999999999,
+     0.18055,
+     0.7859,
+     1.0204499999999999,
+     1.18695,
+     1.22665,
+     1.2962500000000001,
+     1.31445,
+     1.36645,
+     1.3877000000000002,
+     1.4282,
+     1.3414,
+     1.29885,
+     1.44525,
+     1.5928,
+     1.50315,
+     1.6897000000000002,
+     1.6188,
+     1.70405,
+     1.64465,
+     1.7575500000000002,
+     1.74025,
+     1.73435,
+     1.8506999999999998
+    ]
+   },
+   "random_induction_attn": [
+    0.0111,
+    0.0501,
+    0.321,
+    0.5292,
+    0.6003,
+    0.6327,
+    0.6955,
+    0.7138,
+    0.7022,
+    0.7074,
+    0.7162,
+    0.7146,
+    0.7514,
+    0.7603,
+    0.7368,
+    0.7144,
+    0.77,
+    0.7367,
+    0.7787,
+    0.7585,
+    0.7419,
+    0.7393,
+    0.7164,
+    0.7031
+   ]
+  },
+  "modularity_final": [
+   {
+    "layer": 0,
+    "python_specialist_frac": 0.0,
+    "prose_specialist_frac": 0.0,
+    "mean_abs_cohens_d": 0.0894
+   },
+   {
+    "layer": 1,
+    "python_specialist_frac": 0.0,
+    "prose_specialist_frac": 0.0,
+    "mean_abs_cohens_d": 0.0629
+   },
+   {
+    "layer": 2,
+    "python_specialist_frac": 0.0,
+    "prose_specialist_frac": 0.0,
+    "mean_abs_cohens_d": 0.0619
+   },
+   {
+    "layer": 3,
+    "python_specialist_frac": 0.0,
+    "prose_specialist_frac": 0.0,
+    "mean_abs_cohens_d": 0.0708
+   },
+   {
+    "layer": 4,
+    "python_specialist_frac": 0.0,
+    "prose_specialist_frac": 0.0,
+    "mean_abs_cohens_d": 0.0627
+   },
+   {
+    "layer": 5,
+    "python_specialist_frac": 0.0,
+    "prose_specialist_frac": 0.0,
+    "mean_abs_cohens_d": 0.0737
+   },
+   {
+    "layer": 6,
+    "python_specialist_frac": 0.0,
+    "prose_specialist_frac": 0.0,
+    "mean_abs_cohens_d": 0.0686
+   },
+   {
+    "layer": 7,
+    "python_specialist_frac": 0.0,
+    "prose_specialist_frac": 0.0,
+    "mean_abs_cohens_d": 0.0847
+   },
+   {
+    "layer": 8,
+    "python_specialist_frac": 0.0,
+    "prose_specialist_frac": 0.0,
+    "mean_abs_cohens_d": 0.0991
+   },
+   {
+    "layer": 9,
+    "python_specialist_frac": 0.002,
+    "prose_specialist_frac": 0.0029,
+    "mean_abs_cohens_d": 0.1817
+   }
+  ],
+  "modularity_spreads(>=0.5% in L5-8)": false,
+  "max_specialist_frac_L5_8": 0.0,
+  "random_copy_S32_uniform_by_tokens": {
+   "359989248": {
+    "copy_gain": 6.0041,
+    "acc_last": 0.1646,
+    "top5_last": 0.2752,
+    "max_induction": 0.8253
+   },
+   "599982080": {
+    "copy_gain": 7.5978,
+    "acc_last": 0.3382,
+    "top5_last": 0.4844,
+    "max_induction": 0.8455
+   },
+   "779976704": {
+    "copy_gain": 7.2857,
+    "acc_last": 0.2876,
+    "top5_last": 0.4219,
+    "max_induction": 0.798
+   },
+   "999997440": {
+    "copy_gain": 6.9215,
+    "acc_last": 0.2412,
+    "top5_last": 0.378,
+    "max_induction": 0.7875
+   }
+  },
+  "random_copy_breaks_out": true,
+  "ablation_top3_at_1B": {
+   "heads": [
+    "L4H2",
+    "L4H4",
+    "L8H2"
+   ],
+   "order_gain_removed_frac": {
+    "cosmopedia": 0.6396012330294485,
+    "fineweb": 0.7558796718322698,
+    "python": 0.7756593314295314
+   }
+  },
+  "generations_1B": {
+   "python": "def fibonacci(n: int) -> list[int]:\n    \"\"\"Return the first n Fibonacci numbers.\"\"\"\n\n\n    if n == 1:\n        return [n] * len(n)\n    elif n == 1:\n        return [n] * len(n) * len(n) * len(n) * len(n) * len(n) // len(n) * len(n) * len(n) * len(n) * len(n) //",
+   "cosmopedia": "In physics, Newton's second law of motion states that it must be considered as a form of an accident or a occurrence. This law is also known as the \"Shape-Shape Theory,\" and it is a principle that states must be ruled by a certain nature, while the laws of the entire system are not treated as any other form of the effect.\nIn general, Newton's law does not apply to humans or other objects,",
+   "fineweb": "The history of the printing press began in the 15th century when Charles D. Grant was regarded as the first printed copy of the manuscript, and later published in 1893. The printing press was later published in 1899 and later published in 1898.\nThe printing press was founded in 1895, when the British publisher Edgar Mifflin died in the first published book, The Cambridge Translation: The Encyclopedia. In 1899,"
+  },
+  "python_syntax": {
+   "local-24m-py0-s42@359989248": {
+    "ast_parse_rate": 0.0,
+    "function_closed_rate": 0.99
+   },
+   "local-24m-py0-s43@359989248": {
+    "ast_parse_rate": 0.0,
+    "function_closed_rate": 1.0
+   },
+   "local-24m-py20-s42@359989248": {
+    "ast_parse_rate": 0.23,
+    "function_closed_rate": 0.73
+   },
+   "local-24m-py20-s42@599982080": {
+    "ast_parse_rate": 0.08,
+    "function_closed_rate": 0.92
+   },
+   "local-24m-py20-s42@999997440": {
+    "ast_parse_rate": 0.14,
+    "function_closed_rate": 0.93
+   },
+   "local-24m-py20-s43@359989248": {
+    "ast_parse_rate": 0.24,
+    "function_closed_rate": 0.75
+   },
+   "track2-diloco@360448000": {
+    "ast_parse_rate": 0.0,
+    "function_closed_rate": 0.97
+   }
+  }
+ }
+}

@@ -1,0 +1,1435 @@
+{
+  "config": "configs/tinylm_25m_diloco.yaml",
+  "device": "cuda",
+  "num_parameters": 23994240,
+  "developmental": [
+    {
+      "round_id": 0,
+      "tokens": 0,
+      "checkpoint": "round_0000_tokens_0000000000.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 9.7664,
+          "ppl": 17437.954,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 9.793,
+          "ppl": 17908.197,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 9.7922,
+          "ppl": 17893.032,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0005,
+        "max_induction": 0.0111,
+        "top_induction_head": "L5H5",
+        "max_prev_token": 0.0113,
+        "top_prev_token_head": "L8H7"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 9.7441,
+          "acc_repeat": 0.014,
+          "max_induction": 0.0073,
+          "top_induction_head": "L9H6",
+          "loss_bag": 9.7402,
+          "acc_bag": 0.0142,
+          "loss_fresh": 9.7534,
+          "acc_fresh": 0.014,
+          "copy_gain": 0.0093,
+          "order_gain": -0.0039
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 9.7883,
+          "acc_repeat": 0.0002,
+          "max_induction": 0.0073,
+          "top_induction_head": "L9H6",
+          "loss_bag": 9.7805,
+          "acc_bag": 0.0003,
+          "loss_fresh": 9.7876,
+          "acc_fresh": 0.0002,
+          "copy_gain": -0.0007,
+          "order_gain": -0.0078
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 9.793,
+          "acc_repeat": 0.0008,
+          "max_induction": 0.0073,
+          "top_induction_head": "L4H0",
+          "loss_bag": 9.7935,
+          "acc_bag": 0.0008,
+          "loss_fresh": 9.7868,
+          "acc_fresh": 0.0009,
+          "copy_gain": -0.0062,
+          "order_gain": 0.0005
+        }
+      }
+    },
+    {
+      "round_id": 1831,
+      "tokens": 29999104,
+      "checkpoint": "round_1831_tokens_0029999104.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.8983,
+          "ppl": 49.317,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.9275,
+          "ppl": 138.029,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 4.541,
+          "ppl": 93.782,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0,
+        "max_induction": 0.0501,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.6782,
+        "top_prev_token_head": "L8H6"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 3.8039,
+          "acc_repeat": 0.3312,
+          "max_induction": 0.0575,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.96,
+          "acc_bag": 0.3117,
+          "loss_fresh": 4.232,
+          "acc_fresh": 0.292,
+          "copy_gain": 0.4281,
+          "order_gain": 0.1561
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 4.6668,
+          "acc_repeat": 0.2448,
+          "max_induction": 0.076,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.8718,
+          "acc_bag": 0.2204,
+          "loss_fresh": 5.0842,
+          "acc_fresh": 0.2066,
+          "copy_gain": 0.4174,
+          "order_gain": 0.205
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 4.4545,
+          "acc_repeat": 0.2675,
+          "max_induction": 0.0676,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.6317,
+          "acc_bag": 0.2449,
+          "loss_fresh": 4.765,
+          "acc_fresh": 0.2326,
+          "copy_gain": 0.3105,
+          "order_gain": 0.1772
+        }
+      }
+    },
+    {
+      "round_id": 3662,
+      "tokens": 59998208,
+      "checkpoint": "round_3662_tokens_0059998208.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.4821,
+          "ppl": 32.527,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.5458,
+          "ppl": 94.238,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.7829,
+          "ppl": 43.944,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0074,
+        "max_induction": 0.321,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.7604,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 3.0407,
+          "acc_repeat": 0.4291,
+          "max_induction": 0.1574,
+          "top_induction_head": "L9H1",
+          "loss_bag": 3.6461,
+          "acc_bag": 0.3378,
+          "loss_fresh": 3.9291,
+          "acc_fresh": 0.3212,
+          "copy_gain": 0.8884,
+          "order_gain": 0.6054
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 3.6286,
+          "acc_repeat": 0.3734,
+          "max_induction": 0.2081,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.595,
+          "acc_bag": 0.2503,
+          "loss_fresh": 4.7771,
+          "acc_fresh": 0.2422,
+          "copy_gain": 1.1485,
+          "order_gain": 0.9664
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.8408,
+          "acc_repeat": 0.4762,
+          "max_induction": 0.2763,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.0975,
+          "acc_bag": 0.2937,
+          "loss_fresh": 4.1582,
+          "acc_fresh": 0.3005,
+          "copy_gain": 1.3174,
+          "order_gain": 1.2567
+        }
+      }
+    },
+    {
+      "round_id": 5493,
+      "tokens": 89997312,
+      "checkpoint": "round_5493_tokens_0089997312.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.3162,
+          "ppl": 27.555,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.3813,
+          "ppl": 79.945,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.7269,
+          "ppl": 41.55,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0253,
+        "max_induction": 0.5292,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.8508,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.747,
+          "acc_repeat": 0.4678,
+          "max_induction": 0.1903,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.5297,
+          "acc_bag": 0.3504,
+          "loss_fresh": 3.8066,
+          "acc_fresh": 0.332,
+          "copy_gain": 1.0596,
+          "order_gain": 0.7827
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 3.202,
+          "acc_repeat": 0.4274,
+          "max_induction": 0.267,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.4602,
+          "acc_bag": 0.2603,
+          "loss_fresh": 4.6298,
+          "acc_fresh": 0.2551,
+          "copy_gain": 1.4278,
+          "order_gain": 1.2582
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.393,
+          "acc_repeat": 0.5371,
+          "max_induction": 0.3469,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.2121,
+          "acc_bag": 0.2955,
+          "loss_fresh": 4.2264,
+          "acc_fresh": 0.3058,
+          "copy_gain": 1.8334,
+          "order_gain": 1.8191
+        }
+      }
+    },
+    {
+      "round_id": 7324,
+      "tokens": 119996416,
+      "checkpoint": "round_7324_tokens_0119996416.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.2214,
+          "ppl": 25.063,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.2944,
+          "ppl": 73.287,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.5144,
+          "ppl": 33.596,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0372,
+        "max_induction": 0.6003,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.8658,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.5617,
+          "acc_repeat": 0.4931,
+          "max_induction": 0.2276,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.4852,
+          "acc_bag": 0.3543,
+          "loss_fresh": 3.7545,
+          "acc_fresh": 0.3355,
+          "copy_gain": 1.1928,
+          "order_gain": 0.9235
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 3.0042,
+          "acc_repeat": 0.4553,
+          "max_induction": 0.3054,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.4546,
+          "acc_bag": 0.2639,
+          "loss_fresh": 4.6018,
+          "acc_fresh": 0.2597,
+          "copy_gain": 1.5976,
+          "order_gain": 1.4504
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.0871,
+          "acc_repeat": 0.5874,
+          "max_induction": 0.379,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.0178,
+          "acc_bag": 0.3095,
+          "loss_fresh": 4.0274,
+          "acc_fresh": 0.325,
+          "copy_gain": 1.9403,
+          "order_gain": 1.9307
+        }
+      }
+    },
+    {
+      "round_id": 9155,
+      "tokens": 149995520,
+      "checkpoint": "round_9155_tokens_0149995520.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.1752,
+          "ppl": 23.931,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.2584,
+          "ppl": 70.695,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.4064,
+          "ppl": 30.158,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0471,
+        "max_induction": 0.6327,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.8934,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.5269,
+          "acc_repeat": 0.496,
+          "max_induction": 0.2373,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.4537,
+          "acc_bag": 0.3553,
+          "loss_fresh": 3.7234,
+          "acc_fresh": 0.3419,
+          "copy_gain": 1.1965,
+          "order_gain": 0.9268
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.8761,
+          "acc_repeat": 0.4702,
+          "max_induction": 0.319,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.4026,
+          "acc_bag": 0.2659,
+          "loss_fresh": 4.5613,
+          "acc_fresh": 0.2614,
+          "copy_gain": 1.6852,
+          "order_gain": 1.5265
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 1.8767,
+          "acc_repeat": 0.6206,
+          "max_induction": 0.4007,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.8501,
+          "acc_bag": 0.3289,
+          "loss_fresh": 3.8713,
+          "acc_fresh": 0.3438,
+          "copy_gain": 1.9946,
+          "order_gain": 1.9734
+        }
+      }
+    },
+    {
+      "round_id": 10986,
+      "tokens": 179994624,
+      "checkpoint": "round_10986_tokens_0179994624.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.1133,
+          "ppl": 22.496,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.2021,
+          "ppl": 66.825,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.4555,
+          "ppl": 31.673,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0625,
+        "max_induction": 0.6955,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.8976,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.4244,
+          "acc_repeat": 0.5103,
+          "max_induction": 0.2746,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.4089,
+          "acc_bag": 0.362,
+          "loss_fresh": 3.661,
+          "acc_fresh": 0.3472,
+          "copy_gain": 1.2366,
+          "order_gain": 0.9845
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.758,
+          "acc_repeat": 0.4837,
+          "max_induction": 0.3615,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.366,
+          "acc_bag": 0.2669,
+          "loss_fresh": 4.5213,
+          "acc_fresh": 0.2682,
+          "copy_gain": 1.7633,
+          "order_gain": 1.608
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 1.8225,
+          "acc_repeat": 0.6266,
+          "max_induction": 0.4432,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.9403,
+          "acc_bag": 0.3207,
+          "loss_fresh": 3.95,
+          "acc_fresh": 0.3366,
+          "copy_gain": 2.1275,
+          "order_gain": 2.1178
+        }
+      }
+    },
+    {
+      "round_id": 12817,
+      "tokens": 209993728,
+      "checkpoint": "round_12817_tokens_0209993728.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.0738,
+          "ppl": 21.625,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.1919,
+          "ppl": 66.149,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.2868,
+          "ppl": 26.757,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.1047,
+        "max_induction": 0.7138,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.9178,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.3954,
+          "acc_repeat": 0.516,
+          "max_induction": 0.2701,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.4151,
+          "acc_bag": 0.3647,
+          "loss_fresh": 3.6295,
+          "acc_fresh": 0.3524,
+          "copy_gain": 1.2341,
+          "order_gain": 1.0197
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.7275,
+          "acc_repeat": 0.4833,
+          "max_induction": 0.3531,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.3367,
+          "acc_bag": 0.2709,
+          "loss_fresh": 4.4782,
+          "acc_fresh": 0.2665,
+          "copy_gain": 1.7507,
+          "order_gain": 1.6092
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 1.7662,
+          "acc_repeat": 0.6369,
+          "max_induction": 0.4198,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.764,
+          "acc_bag": 0.3416,
+          "loss_fresh": 3.773,
+          "acc_fresh": 0.3527,
+          "copy_gain": 2.0068,
+          "order_gain": 1.9978
+        }
+      }
+    },
+    {
+      "round_id": 14648,
+      "tokens": 239992832,
+      "checkpoint": "round_14648_tokens_0239992832.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.0574,
+          "ppl": 21.272,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.1778,
+          "ppl": 65.22,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.3815,
+          "ppl": 29.414,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0496,
+        "max_induction": 0.7022,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.9292,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.3453,
+          "acc_repeat": 0.5211,
+          "max_induction": 0.2828,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.389,
+          "acc_bag": 0.3627,
+          "loss_fresh": 3.6089,
+          "acc_fresh": 0.3562,
+          "copy_gain": 1.2636,
+          "order_gain": 1.0437
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.7284,
+          "acc_repeat": 0.4922,
+          "max_induction": 0.3656,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.4176,
+          "acc_bag": 0.267,
+          "loss_fresh": 4.5237,
+          "acc_fresh": 0.2707,
+          "copy_gain": 1.7953,
+          "order_gain": 1.6892
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 1.7671,
+          "acc_repeat": 0.6385,
+          "max_induction": 0.4306,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.8751,
+          "acc_bag": 0.3288,
+          "loss_fresh": 3.873,
+          "acc_fresh": 0.3427,
+          "copy_gain": 2.1059,
+          "order_gain": 2.108
+        }
+      }
+    },
+    {
+      "round_id": 16479,
+      "tokens": 269991936,
+      "checkpoint": "round_16479_tokens_0269991936.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.0542,
+          "ppl": 21.205,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.1501,
+          "ppl": 63.442,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.5584,
+          "ppl": 35.106,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0779,
+        "max_induction": 0.7074,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.9071,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.3243,
+          "acc_repeat": 0.5246,
+          "max_induction": 0.3017,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.4128,
+          "acc_bag": 0.3605,
+          "loss_fresh": 3.5937,
+          "acc_fresh": 0.3582,
+          "copy_gain": 1.2694,
+          "order_gain": 1.0885
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.6826,
+          "acc_repeat": 0.4907,
+          "max_induction": 0.3794,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.3695,
+          "acc_bag": 0.2689,
+          "loss_fresh": 4.4911,
+          "acc_fresh": 0.2718,
+          "copy_gain": 1.8085,
+          "order_gain": 1.6869
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 1.9429,
+          "acc_repeat": 0.605,
+          "max_induction": 0.418,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.0501,
+          "acc_bag": 0.3158,
+          "loss_fresh": 4.0978,
+          "acc_fresh": 0.3275,
+          "copy_gain": 2.1549,
+          "order_gain": 2.1072
+        }
+      }
+    },
+    {
+      "round_id": 18310,
+      "tokens": 299991040,
+      "checkpoint": "round_18310_tokens_0299991040.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 3.027,
+          "ppl": 20.636,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.1378,
+          "ppl": 62.664,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.3415,
+          "ppl": 28.261,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0734,
+        "max_induction": 0.7162,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.9261,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.3146,
+          "acc_repeat": 0.5315,
+          "max_induction": 0.3034,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.4029,
+          "acc_bag": 0.3574,
+          "loss_fresh": 3.5951,
+          "acc_fresh": 0.3519,
+          "copy_gain": 1.2805,
+          "order_gain": 1.0883
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.5572,
+          "acc_repeat": 0.5055,
+          "max_induction": 0.3846,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.3253,
+          "acc_bag": 0.2687,
+          "loss_fresh": 4.4318,
+          "acc_fresh": 0.2727,
+          "copy_gain": 1.8746,
+          "order_gain": 1.7681
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 1.6913,
+          "acc_repeat": 0.6453,
+          "max_induction": 0.4526,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.7965,
+          "acc_bag": 0.3342,
+          "loss_fresh": 3.8227,
+          "acc_fresh": 0.3493,
+          "copy_gain": 2.1314,
+          "order_gain": 2.1052
+        }
+      }
+    },
+    {
+      "round_id": 20141,
+      "tokens": 329990144,
+      "checkpoint": "round_20141_tokens_0329990144.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 2.9912,
+          "ppl": 19.909,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.0995,
+          "ppl": 60.308,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.5445,
+          "ppl": 34.622,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.0655,
+        "max_induction": 0.7146,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.9267,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.3196,
+          "acc_repeat": 0.5218,
+          "max_induction": 0.2849,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.3548,
+          "acc_bag": 0.3655,
+          "loss_fresh": 3.5749,
+          "acc_fresh": 0.3542,
+          "copy_gain": 1.2553,
+          "order_gain": 1.0352
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.6891,
+          "acc_repeat": 0.494,
+          "max_induction": 0.3688,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.3367,
+          "acc_bag": 0.2774,
+          "loss_fresh": 4.4813,
+          "acc_fresh": 0.2752,
+          "copy_gain": 1.7922,
+          "order_gain": 1.6476
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 1.8764,
+          "acc_repeat": 0.6163,
+          "max_induction": 0.4335,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.0076,
+          "acc_bag": 0.3132,
+          "loss_fresh": 4.036,
+          "acc_fresh": 0.3228,
+          "copy_gain": 2.1596,
+          "order_gain": 2.1312
+        }
+      }
+    },
+    {
+      "round_id": 21972,
+      "tokens": 359989248,
+      "checkpoint": "round_21972_tokens_0359989248.safetensors",
+      "domains": {
+        "cosmopedia": {
+          "loss": 2.985,
+          "ppl": 19.786,
+          "tokens": 32768
+        },
+        "fineweb": {
+          "loss": 4.1112,
+          "ppl": 61.018,
+          "tokens": 32768
+        },
+        "python": {
+          "loss": 3.3939,
+          "ppl": 29.783,
+          "tokens": 32768
+        }
+      },
+      "induction": {
+        "copy_acc": 0.119,
+        "max_induction": 0.7514,
+        "top_induction_head": "L4H2",
+        "max_prev_token": 0.9098,
+        "top_prev_token_head": "L3H0"
+      },
+      "natural_induction": {
+        "cosmopedia": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.3332,
+          "acc_repeat": 0.517,
+          "max_induction": 0.2843,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.3143,
+          "acc_bag": 0.3691,
+          "loss_fresh": 3.5651,
+          "acc_fresh": 0.3555,
+          "copy_gain": 1.2319,
+          "order_gain": 0.9811
+        },
+        "fineweb": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 2.6565,
+          "acc_repeat": 0.4963,
+          "max_induction": 0.3717,
+          "top_induction_head": "L4H2",
+          "loss_bag": 4.2731,
+          "acc_bag": 0.2785,
+          "loss_fresh": 4.4525,
+          "acc_fresh": 0.2744,
+          "copy_gain": 1.796,
+          "order_gain": 1.6166
+        },
+        "python": {
+          "n_segments": 128,
+          "seg_len": 100,
+          "loss_repeat": 1.7413,
+          "acc_repeat": 0.6435,
+          "max_induction": 0.429,
+          "top_induction_head": "L4H2",
+          "loss_bag": 3.8702,
+          "acc_bag": 0.3317,
+          "loss_fresh": 3.8998,
+          "acc_fresh": 0.345,
+          "copy_gain": 2.1585,
+          "order_gain": 2.1289
+        }
+      }
+    }
+  ],
+  "code_vs_prose_modularity": {
+    "per_layer_mlp": [
+      {
+        "layer": 0,
+        "python_specialist_frac": 0.0,
+        "prose_specialist_frac": 0.0,
+        "mean_abs_cohens_d": 0.0923
+      },
+      {
+        "layer": 1,
+        "python_specialist_frac": 0.0,
+        "prose_specialist_frac": 0.0,
+        "mean_abs_cohens_d": 0.065
+      },
+      {
+        "layer": 2,
+        "python_specialist_frac": 0.0,
+        "prose_specialist_frac": 0.0,
+        "mean_abs_cohens_d": 0.0659
+      },
+      {
+        "layer": 3,
+        "python_specialist_frac": 0.0,
+        "prose_specialist_frac": 0.0,
+        "mean_abs_cohens_d": 0.0735
+      },
+      {
+        "layer": 4,
+        "python_specialist_frac": 0.0,
+        "prose_specialist_frac": 0.0,
+        "mean_abs_cohens_d": 0.0625
+      },
+      {
+        "layer": 5,
+        "python_specialist_frac": 0.0,
+        "prose_specialist_frac": 0.0,
+        "mean_abs_cohens_d": 0.0774
+      },
+      {
+        "layer": 6,
+        "python_specialist_frac": 0.0,
+        "prose_specialist_frac": 0.0,
+        "mean_abs_cohens_d": 0.072
+      },
+      {
+        "layer": 7,
+        "python_specialist_frac": 0.0,
+        "prose_specialist_frac": 0.0,
+        "mean_abs_cohens_d": 0.0808
+      },
+      {
+        "layer": 8,
+        "python_specialist_frac": 0.0,
+        "prose_specialist_frac": 0.0,
+        "mean_abs_cohens_d": 0.0999
+      },
+      {
+        "layer": 9,
+        "python_specialist_frac": 0.001,
+        "prose_specialist_frac": 0.001,
+        "mean_abs_cohens_d": 0.1866
+      }
+    ],
+    "top_python_neurons": [
+      {
+        "layer": 9,
+        "neuron": 1023,
+        "cohens_d": 1.12
+      },
+      {
+        "layer": 9,
+        "neuron": 464,
+        "cohens_d": 0.81
+      },
+      {
+        "layer": 9,
+        "neuron": 11,
+        "cohens_d": 0.79
+      },
+      {
+        "layer": 9,
+        "neuron": 244,
+        "cohens_d": 0.731
+      },
+      {
+        "layer": 9,
+        "neuron": 198,
+        "cohens_d": 0.721
+      },
+      {
+        "layer": 9,
+        "neuron": 905,
+        "cohens_d": 0.702
+      },
+      {
+        "layer": 9,
+        "neuron": 320,
+        "cohens_d": 0.665
+      },
+      {
+        "layer": 9,
+        "neuron": 245,
+        "cohens_d": 0.64
+      },
+      {
+        "layer": 9,
+        "neuron": 766,
+        "cohens_d": 0.62
+      },
+      {
+        "layer": 9,
+        "neuron": 152,
+        "cohens_d": 0.619
+      }
+    ],
+    "top_prose_neurons": [
+      {
+        "layer": 9,
+        "neuron": 149,
+        "cohens_d": -1.179
+      },
+      {
+        "layer": 9,
+        "neuron": 870,
+        "cohens_d": -0.832
+      },
+      {
+        "layer": 9,
+        "neuron": 380,
+        "cohens_d": -0.78
+      },
+      {
+        "layer": 9,
+        "neuron": 638,
+        "cohens_d": -0.75
+      },
+      {
+        "layer": 9,
+        "neuron": 818,
+        "cohens_d": -0.738
+      },
+      {
+        "layer": 9,
+        "neuron": 307,
+        "cohens_d": -0.671
+      },
+      {
+        "layer": 9,
+        "neuron": 1012,
+        "cohens_d": -0.666
+      },
+      {
+        "layer": 9,
+        "neuron": 569,
+        "cohens_d": -0.661
+      },
+      {
+        "layer": 9,
+        "neuron": 34,
+        "cohens_d": -0.659
+      },
+      {
+        "layer": 9,
+        "neuron": 895,
+        "cohens_d": -0.645
+      }
+    ],
+    "attn_entropy_code": [
+      [
+        4.2823,
+        4.3502,
+        4.4029,
+        4.2787,
+        3.8373,
+        4.3639,
+        4.2911,
+        4.3752
+      ],
+      [
+        3.4106,
+        4.0391,
+        4.0856,
+        4.3505,
+        4.1274,
+        4.0783,
+        4.2187,
+        3.7863
+      ],
+      [
+        3.3597,
+        3.7608,
+        1.9008,
+        1.5472,
+        2.8355,
+        3.7203,
+        2.5988,
+        4.0441
+      ],
+      [
+        0.3845,
+        2.9922,
+        2.5598,
+        2.7561,
+        1.9544,
+        1.2335,
+        1.8684,
+        3.202
+      ],
+      [
+        2.3974,
+        0.9709,
+        2.0511,
+        3.2371,
+        2.1447,
+        3.4413,
+        3.4273,
+        1.9632
+      ],
+      [
+        3.773,
+        2.9861,
+        3.0194,
+        2.7907,
+        3.4188,
+        1.6174,
+        1.766,
+        2.4913
+      ],
+      [
+        0.9897,
+        2.0365,
+        1.5873,
+        2.2992,
+        2.1435,
+        1.9639,
+        2.088,
+        3.019
+      ],
+      [
+        2.4617,
+        0.8347,
+        2.1375,
+        2.0077,
+        2.6235,
+        2.9528,
+        1.9262,
+        2.1602
+      ],
+      [
+        2.6202,
+        2.741,
+        2.34,
+        2.3473,
+        2.7288,
+        1.2732,
+        1.1952,
+        2.0142
+      ],
+      [
+        2.321,
+        2.3526,
+        2.4509,
+        1.8053,
+        2.6487,
+        2.4701,
+        2.8112,
+        2.0101
+      ]
+    ],
+    "attn_entropy_prose": [
+      [
+        4.3397,
+        4.3807,
+        4.428,
+        4.1274,
+        3.455,
+        4.3459,
+        4.3953,
+        4.3421
+      ],
+      [
+        3.7951,
+        4.1888,
+        4.2952,
+        4.1143,
+        4.1632,
+        4.1356,
+        3.9373,
+        4.1744
+      ],
+      [
+        3.7223,
+        3.8368,
+        2.1756,
+        2.4122,
+        2.6056,
+        4.2263,
+        3.2487,
+        3.9244
+      ],
+      [
+        1.1291,
+        3.1418,
+        2.4247,
+        2.6579,
+        2.8715,
+        1.8423,
+        2.4388,
+        3.644
+      ],
+      [
+        2.8309,
+        2.1626,
+        3.1253,
+        3.3727,
+        3.0562,
+        3.6684,
+        3.1209,
+        3.0864
+      ],
+      [
+        3.8058,
+        2.9714,
+        3.3863,
+        2.2973,
+        3.2821,
+        1.7947,
+        2.5218,
+        2.6862
+      ],
+      [
+        1.2966,
+        2.1251,
+        1.989,
+        2.6482,
+        2.8246,
+        2.1742,
+        2.0179,
+        3.2804
+      ],
+      [
+        2.2427,
+        2.4927,
+        2.1804,
+        2.1978,
+        3.0573,
+        2.7708,
+        2.7198,
+        2.1834
+      ],
+      [
+        1.6401,
+        2.8186,
+        3.2853,
+        2.9625,
+        2.5721,
+        1.4223,
+        1.295,
+        1.8342
+      ],
+      [
+        2.9812,
+        2.9446,
+        2.4453,
+        2.0982,
+        3.0908,
+        3.1721,
+        2.8577,
+        1.918
+      ]
+    ],
+    "attn_entropy_diff_code_minus_prose": [
+      [
+        -0.0575,
+        -0.0304,
+        -0.0251,
+        0.1513,
+        0.3823,
+        0.018,
+        -0.1041,
+        0.0331
+      ],
+      [
+        -0.3845,
+        -0.1497,
+        -0.2095,
+        0.2362,
+        -0.0358,
+        -0.0573,
+        0.2814,
+        -0.388
+      ],
+      [
+        -0.3627,
+        -0.076,
+        -0.2749,
+        -0.865,
+        0.2299,
+        -0.5059,
+        -0.6499,
+        0.1196
+      ],
+      [
+        -0.7446,
+        -0.1496,
+        0.1351,
+        0.0982,
+        -0.9171,
+        -0.6088,
+        -0.5704,
+        -0.4421
+      ],
+      [
+        -0.4334,
+        -1.1917,
+        -1.0741,
+        -0.1356,
+        -0.9115,
+        -0.2271,
+        0.3064,
+        -1.1231
+      ],
+      [
+        -0.0328,
+        0.0147,
+        -0.367,
+        0.4934,
+        0.1367,
+        -0.1773,
+        -0.7558,
+        -0.1949
+      ],
+      [
+        -0.3069,
+        -0.0886,
+        -0.4017,
+        -0.349,
+        -0.6811,
+        -0.2103,
+        0.0701,
+        -0.2614
+      ],
+      [
+        0.219,
+        -1.658,
+        -0.0429,
+        -0.1901,
+        -0.4338,
+        0.182,
+        -0.7936,
+        -0.0232
+      ],
+      [
+        0.9801,
+        -0.0775,
+        -0.9452,
+        -0.6153,
+        0.1567,
+        -0.1491,
+        -0.0998,
+        0.18
+      ],
+      [
+        -0.6602,
+        -0.592,
+        0.0055,
+        -0.293,
+        -0.4422,
+        -0.7021,
+        -0.0465,
+        0.0922
+      ]
+    ]
+  },
+  "generations": {
+    "python": "def fibonacci(n: int) -> list[int]:\n    \"\"\"Return the first n Fibonacci numbers.\"\"\"\n\n\n    def wrapper(*args, **kwargs):\n        # Make sure we're not using this library to handle this array\n        # in case of a list of lists, we will not use the\n        # filtering from the duplicate. If there are multiple\n        # services then call the same list, we'll have the same number of services\n        # to call with the duplicate. If there",
+    "cosmopedia": "In physics, Newton's second law of motion states that if the acceleration is equal to the acceleration, the acceleration is equal to the acceleration of the acceleration. The acceleration of the acceleration is also equal to the acceleration of the acceleration, but if the acceleration is equal to the acceleration of the acceleration, it will be equal to the acceleration of the acceleration.\nIn quantum mechanics, quantum mechanics is the concept of quantum mechanics. It is not only the only theory",
+    "fineweb": "The history of the printing press began in the 15th century when a man named him William Gaythwick was born.\nIn 1815 he was born in the United States. His father, William Gaythwick, was an American. He was born in 1816. He was a German bun. He was an American entrepreneur, and he was born in 1815. He was born in 1817. He was an American historian,"
+  }
+}

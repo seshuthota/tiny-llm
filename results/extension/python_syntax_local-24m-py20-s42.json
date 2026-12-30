@@ -1,0 +1,179 @@
+{
+ "local-24m-py20-s42@359989248": {
+  "checkpoint": "round_21972_tokens_0359989248.safetensors",
+  "tokens": 359989248,
+  "n": 100,
+  "ast_parse_rate": 0.23,
+  "function_closed_rate": 0.73,
+  "examples": [
+   {
+    "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+    "body": "\n\n    # This function takes as an integer as input\n    n_b = n_b - 1\n    # We have the number of square parts to do.\n    for n in range(n):\n        n_b = n_b - 1\n        # We will not have the number of rows, so we can\n        # still run out of rows and rows.\n        if n_b < len(n_b):\n            # We can only find the number of rows, so we can\n        # look at the number of rows and columns to",
+    "parsed": false
+   },
+   {
+    "prompt": "def is_prime(n):\n    \"\"\"Check whether n is a prime number.\"\"\"\n",
+    "body": "",
+    "parsed": false
+   },
+   {
+    "prompt": "def read_json(path):\n    \"\"\"Load a JSON file and return its contents.\"\"\"\n",
+    "body": "\n\n    if path not in.filename:\n        return _bool(\"Layout\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"bool\", \"b",
+    "parsed": false
+   },
+   {
+    "prompt": "def flatten(items):\n    \"\"\"Flatten a nested list into a single list.\"\"\"\n",
+    "body": "\n    # If the list contains a nested list, we need to type the \"b\" names.\n    # We can do this by using the `folder()` function.\n    # This will go through the item type.\n    # The worksheet template is part of the item type, and we need to set the worksheet template.\n    worksheet_type = api.get_uid(items)\n    worksheet_type = worksheet_type.UID()\n    worksheet_type = worksheet_type.UID()\n    wor",
+    "parsed": false
+   },
+   {
+    "prompt": "def count_words(text):\n    \"\"\"Return a dict mapping each word to its count.\"\"\"\n",
+    "body": "\n    str = str(sample_uid)\n    if len(tb_analyses) == 1:\n        return str\n    return str",
+    "parsed": true
+   },
+   {
+    "prompt": "def merge_dicts(a, b):\n    \"\"\"Merge two dictionaries; values in b win.\"\"\"\n",
+    "body": "",
+    "parsed": false
+   },
+   {
+    "prompt": "def reverse_string(s):\n    \"\"\"Return the string s reversed.\"\"\"\n",
+    "body": "\n    # Set the string as the string\n    s = _split_string(s)\n    # Set the string to the string\n    s = s.split(',')\n    s = s.split(':')\n    for s in s:\n        s = s.split(':')\n        s.sort(s)\n        s.sort(s)\n\n    return s",
+    "parsed": true
+   },
+   {
+    "prompt": "def mean(values):\n    \"\"\"Compute the arithmetic mean of a list of numbers.\"\"\"\n",
+    "body": "\n    return items_samples",
+    "parsed": true
+   },
+   {
+    "prompt": "def get_extension(filename):\n    \"\"\"Return the file extension of filename.\"\"\"\n",
+    "body": "",
+    "parsed": false
+   },
+   {
+    "prompt": "def chunk(lst, size):\n    \"\"\"Split lst into chunks of the given size.\"\"\"\n",
+    "body": "\n\n    # Initialize the num(b) bits as the number of rows\n    total_value = len(len(b))\n    total_value = int(num(b)\n    total_value = int(num(b) + total_value)\n    total_value = max(b)\n    total_value = int(num(b) + total_value)\n    total_value = int(num(b) + total_value)\n    total_value = int(num(b) + total_value) + total_value + total_value\n    total_value = int(num(b) + total_value + total_valu",
+    "parsed": false
+   }
+  ]
+ },
+ "local-24m-py20-s42@599982080": {
+  "checkpoint": "round_36620_tokens_0599982080.safetensors",
+  "tokens": 599982080,
+  "n": 100,
+  "ast_parse_rate": 0.08,
+  "function_closed_rate": 0.92,
+  "examples": [
+   {
+    "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+    "body": "\n\n    return n",
+    "parsed": true
+   },
+   {
+    "prompt": "def is_prime(n):\n    \"\"\"Check whether n is a prime number.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def read_json(path):\n    \"\"\"Load a JSON file and return its contents.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def flatten(items):\n    \"\"\"Flatten a nested list into a single list.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def count_words(text):\n    \"\"\"Return a dict mapping each word to its count.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def merge_dicts(a, b):\n    \"\"\"Merge two dictionaries; values in b win.\"\"\"\n",
+    "body": "",
+    "parsed": false
+   },
+   {
+    "prompt": "def reverse_string(s):\n    \"\"\"Return the string s reversed.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def mean(values):\n    \"\"\"Compute the arithmetic mean of a list of numbers.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def get_extension(filename):\n    \"\"\"Return the file extension of filename.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def chunk(lst, size):\n    \"\"\"Split lst into chunks of the given size.\"\"\"\n",
+    "body": "\n\n    lst = list(lst.split('_')).index('lst')), size=nr.duration)\n\n    for lst in range(size):\n        lst.remove('lst') or 'lst')\n\n    return lst",
+    "parsed": false
+   }
+  ]
+ },
+ "local-24m-py20-s42@999997440": {
+  "checkpoint": "round_61035_tokens_0999997440.safetensors",
+  "tokens": 999997440,
+  "n": 100,
+  "ast_parse_rate": 0.14,
+  "function_closed_rate": 0.93,
+  "examples": [
+   {
+    "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def is_prime(n):\n    \"\"\"Check whether n is a prime number.\"\"\"\n",
+    "body": "n_prime_list = [n]",
+    "parsed": true
+   },
+   {
+    "prompt": "def read_json(path):\n    \"\"\"Load a JSON file and return its contents.\"\"\"\n",
+    "body": "```python",
+    "parsed": false
+   },
+   {
+    "prompt": "def flatten(items):\n    \"\"\"Flatten a nested list into a single list.\"\"\"\n",
+    "body": "```",
+    "parsed": false
+   },
+   {
+    "prompt": "def count_words(text):\n    \"\"\"Return a dict mapping each word to its count.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def merge_dicts(a, b):\n    \"\"\"Merge two dictionaries; values in b win.\"\"\"\n",
+    "body": "\n\n    d = _get_dict(a)\n    d.update_dicts(a)\n    return d.update_dicts(a)",
+    "parsed": true
+   },
+   {
+    "prompt": "def reverse_string(s):\n    \"\"\"Return the string s reversed.\"\"\"\n",
+    "body": "```",
+    "parsed": false
+   },
+   {
+    "prompt": "def mean(values):\n    \"\"\"Compute the arithmetic mean of a list of numbers.\"\"\"\n",
+    "body": "```python",
+    "parsed": false
+   },
+   {
+    "prompt": "def get_extension(filename):\n    \"\"\"Return the file extension of filename.\"\"\"\n",
+    "body": "```",
+    "parsed": false
+   },
+   {
+    "prompt": "def chunk(lst, size):\n    \"\"\"Split lst into chunks of the given size.\"\"\"\n",
+    "body": "else:\n    ss = size\n    chunk = size.highest_int_pygb.get_snake_data(data, size)\n    if size == size:\n        return mc.load_stack(ss, size, size, size)\n    else:\n        return size",
+    "parsed": false
+   }
+  ]
+ }
+}

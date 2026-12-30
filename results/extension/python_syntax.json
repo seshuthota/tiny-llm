@@ -1,0 +1,61 @@
+{
+ "track2-diloco@360448000": {
+  "checkpoint": "round_0055_tokens_0360448000.safetensors",
+  "tokens": 360448000,
+  "n": 100,
+  "ast_parse_rate": 0.0,
+  "function_closed_rate": 0.97,
+  "examples": [
+   {
+    "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+    "body": "\"\"\"\n    if isinstance(n, str):\n        # The size of the NIFFS/XXL",
+    "parsed": false
+   },
+   {
+    "prompt": "def is_prime(n):\n    \"\"\"Check whether n is a prime number.\"\"\"\n",
+    "body": "",
+    "parsed": false
+   },
+   {
+    "prompt": "def read_json(path):\n    \"\"\"Load a JSON file and return its contents.\"\"\"\n",
+    "body": "",
+    "parsed": false
+   },
+   {
+    "prompt": "def flatten(items):\n    \"\"\"Flatten a nested list into a single list.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def count_words(text):\n    \"\"\"Return a dict mapping each word to its count.\"\"\"\n",
+    "body": "\targs = parser.startswith('one_words')\n\tdict(text='='Meta_text', format='Beta_text')\n\treturn os.path.path.join(text)\n\t# Inside the text and recursive text will be a list of file names.\n\t# :main in the file should not be passed in the file.\n\t# :fig or File.\n\t# Matplotlib\n\t# \n  return Plot",
+    "parsed": false
+   },
+   {
+    "prompt": "def merge_dicts(a, b):\n    \"\"\"Merge two dictionaries; values in b win.\"\"\"\n",
+    "body": "```",
+    "parsed": false
+   },
+   {
+    "prompt": "def reverse_string(s):\n    \"\"\"Return the string s reversed.\"\"\"\n",
+    "body": "\t\"\"\"\n\t\"\"\"\n\t\"\"\"\n\t-\\0=['\\n', '__main__')\n\tFode = '-'\n\t# bsh this is the desired type\n\t# be in the function that the function is very in the same way as the specified name.\n\n\t#` is a function that is used for every task in the process.\n\t# and the function will use the function name, the function name, and the function name.\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def mean(values):\n    \"\"\"Compute the arithmetic mean of a list of numbers.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def get_extension(filename):\n    \"\"\"Return the file extension of filename.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def chunk(lst, size):\n    \"\"\"Split lst into chunks of the given size.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   }
+  ]
+ }
+}

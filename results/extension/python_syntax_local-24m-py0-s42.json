@@ -1,0 +1,61 @@
+{
+ "local-24m-py0-s42@359989248": {
+  "checkpoint": "round_21972_tokens_0359989248.safetensors",
+  "tokens": 359989248,
+  "n": 100,
+  "ast_parse_rate": 0.0,
+  "function_closed_rate": 0.99,
+  "examples": [
+   {
+    "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def is_prime(n):\n    \"\"\"Check whether n is a prime number.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def read_json(path):\n    \"\"\"Load a JSON file and return its contents.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def flatten(items):\n    \"\"\"Flatten a nested list into a single list.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def count_words(text):\n    \"\"\"Return a dict mapping each word to its count.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def merge_dicts(a, b):\n    \"\"\"Merge two dictionaries; values in b win.\"\"\"\n",
+    "body": "",
+    "parsed": false
+   },
+   {
+    "prompt": "def reverse_string(s):\n    \"\"\"Return the string s reversed.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def mean(values):\n    \"\"\"Compute the arithmetic mean of a list of numbers.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def get_extension(filename):\n    \"\"\"Return the file extension of filename.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def chunk(lst, size):\n    \"\"\"Split lst into chunks of the given size.\"\"\"\n",
+    "body": "",
+    "parsed": false
+   }
+  ]
+ }
+}

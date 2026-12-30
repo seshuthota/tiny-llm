@@ -1,6 +1,6 @@
 # Maritime TinyLM: CPU-Trained Small Language Models and How Their Circuits Form
 
-*2026-12-29. All four tracks are complete.*
+*2026-12-30. All four tracks and the extension (§2.6, §5.3–5.5, §6) are complete.*
 
 All numbers below come from files in this repo. Each section names its source. Corrections to earlier claims are recorded in the [appendix](#appendix-corrected-and-negative-results).
 
@@ -14,7 +14,9 @@ All numbers below come from files in this repo. Each section names its source. C
 
 **Track 3: synthetic reasoning,** trained locally on the GPU.
 
-**Track 4: LLM judge** (`gpt-6.3-astra`) grading 500 blinded stories, and auto-labelling 40 Track 2 neurons (§5).
+**Track 4: LLM judge** (`gpt-6.3-astra`) grading 500 blinded stories, and auto-labelling 40 Track 2 neurons (§5). A second judge, harder distractors on 160 neurons and a causal check follow in §5.3–5.5.
+
+**Extension: the Track 2 model on one GPU** with plain AdamW: 20% vs 0% Python (2 seeds each, 360M tokens), and one run continued to 1B tokens (§6).
 
 | Model | Params | Tokens | Val loss | Diagnostic acc | Entity tracking | Natural-text order gain (nats) | Random-token copy acc |
 |---|---|---|---|---|---|---|---|
@@ -40,13 +42,15 @@ Sources: `results/track1_comparison.json`; `results/followups/natural_text_copyi
    - All learn a weak, **gradually** emerging, order-dependent copying of *natural* text, about 0.15–0.18 nats (baseline L5H0 reaches 0.146 induction attention on natural text).
    - RoPE at 9M nearly eliminates it (0.06).
    - 18m-modern develops random-token induction *attention* (0.11) without any copying (§2.5).
-   - With code and web text (Track 2, 24M), order gain reaches 0.44 / 0.71 / 1.02 nats (cosmopedia / fineweb-edu / Python) and random-token induction attention reaches 0.28 (L8H2). Both grow gradually from about 130M tokens. Random-token copy accuracy is still only 0.004 at 360M tokens.
+   - With code and web text (Track 2, 24M), order gain reaches 0.44 / 0.71 / 1.02 nats (cosmopedia / fineweb-edu / Python) and random-token induction attention reaches 0.28 (L8H2). Both grow gradually from about 130M tokens. Random-token copy accuracy is still only 0.004 at 360M tokens. This slowness belongs to the DiLoCo run: trained on one GPU with AdamW, the same model reaches these levels within 60M tokens (§6).
    - Mean-ablating the top 3 induction heads (L8H2, L9H4, L9H5) removes 70–81% of the natural-text order gain and 88% of the random-token copy gain; random control heads change neither (§4.5).
 6. **Grokking (mod-97 addition)** generalises between steps 500 and 1000 using a sparse Fourier code. Ablating the top 5 frequencies drops validation accuracy from 1.00 to 0.016. Keeping only 8 frequencies retains 0.999 (§3.2).
 7. **State tracking:** the "serial depth barrier" explanation is refuted.
    - With 50k fixed samples, extra layers don't help, and with 6 ops the model fails even the questions that need no composition.
    - With fresh data every step, the same 4-layer model **solves the task in both seeds**: validation 0.997 and 0.995 at 30k steps, with depths 0–4 at ≥ 0.96. Each seed first sits on a ~0.25 plateau of seed-dependent length (escape at about step 7k and 13k), then learns hops in order of depth (§3.1, §3.3). The plateau hides a little progress: loss falls by about 0.13 nats, and a layer-0 head that finds the queried variable forms slowly, then jumps 500–750 steps before accuracy moves. Linear probes find no hidden running state (§3.4).
-8. **LLM-judged story quality** keeps rising from 12M to 100M tokens (2.08 → 3.02 of 5) while diagnostic accuracy is flat, and it ranks the 7 final models exactly by validation loss. 18m-modern is best (3.42; real TinyStories 4.38). Coherence and creativity are the weak axes. Track 2 neuron explanations predict held-out activations with 0.87 accuracy (§5).
+8. **LLM-judged story quality** keeps rising from 12M to 100M tokens (2.08 → 3.02 of 5) while diagnostic accuracy is flat. The first judge ranks the 7 final models exactly by validation loss (ρ = −1.0); a second judge (`gpt-5.5`) agrees on the trend but gives ρ = −0.86, so "exactly" depends on the judge (§5.3). 18m-modern is best (3.42; real TinyStories 4.38). Coherence and creativity are the weak axes. Track 2 neuron explanations predict held-out activations with 0.87 accuracy, but against snippets that contain the same token without activating the neuron, accuracy drops to 0.68, near a 0.59 control (§5.4). The best-explained neurons are causal for the tokens they promote (§5.5).
+9. **Python data is not needed for induction** (§6.1). With 0% vs 20% Python, prose induction forms at the same time (≈35–39M tokens) and to the same strength (1.34–1.38 vs 1.30–1.38 nats). A model that never saw code still forms strong induction heads (random-token induction attention 0.58–0.66), and 3 heads carry most of the copying in every run. Only the Python arm writes code that parses (23–24% vs 0%).
+10. **Track 2's slow induction came from how it was trained.** The same model and data on one GPU with AdamW and a constant learning rate crosses 0.3 nats of prose order gain about 6× sooner than DiLoCo (≈36M vs ≈229M tokens) and copies random tokens (top-1 0.11–0.17 vs 0.004). Continuing to 1B tokens strengthens natural-text induction (prose order gain 1.30 → 1.85) but not code/prose modularity or parseable Python (§6.2).
 
 ---
 
@@ -424,6 +428,79 @@ Results:
 
 ---
 
+## 6. Extension: single-GPU runs of the Track 2 model (EXTENSION_PLAN Exp B, Exp A)
+
+Source: `training/train_local_gpu.py`, `scripts/run_extension_queue.sh`, `scripts/extension_eval.sh`, `scripts/extension_analyze.py` → `results/extension/summary.json`, `results/extension/<run>/`, `results/figures/extension_python_ablation.png`.
+
+Setup:
+- Same 24M model and tokenizer as Track 2 (§4), 16,384 tokens per update.
+- AdamW with warmup then a **constant** learning rate (7e-4), so arms can be compared at any token count and Exp A can continue without re-warming.
+- Data is streamed in a fixed order that is the same for both seeds of an arm; the seed changes only the initial weights.
+- Every run is evaluated at 13 checkpoints (every 30M tokens) with the Track 2 evaluation (§4.2).
+
+### 6.1 Does Python help induction form? (Exp B: 20% vs 0% Python, 2 seeds each, 360M tokens)
+
+The preregistered tests, written before any run finished:
+- **"Python accelerates induction"** if the 20%-Python arm reaches prose order gain ≥ 0.3 nats at least 30M tokens earlier than the 0% arm, in both seeds.
+- **"Python strengthens induction"** if the gap between arms in final prose order gain is larger than the spread between seeds within an arm.
+
+| Run | Tokens to prose order gain ≥ 0.3 | Final prose order gain | Random-token induction attention | Random-token copy acc | Val loss cosmo / fineweb / Python | `ast.parse` rate |
+|---|---|---|---|---|---|---|
+| py20-s42 | 35.9M | 1.30 | 0.75 | 0.119 | 2.985 / 4.111 / 3.394 | 23% |
+| py20-s43 | 35.5M | 1.38 | 0.64 | 0.096 | 2.974 / 4.112 / 3.396 | 24% |
+| py0-s42 | 34.6M | 1.34 | 0.66 | 0.069 | 2.969 / 4.079 / 4.454 | 0% |
+| py0-s43 | 39.3M | 1.38 | 0.58 | 0.056 | 2.963 / 4.077 / 4.488 | 0% |
+| Track 2 DiLoCo (§4) | ~229M | 0.57 | 0.28 | 0.004 | 3.25 / 4.40 / 3.63 | 0% |
+
+Prose order gain is the mean of cosmopedia and fineweb-edu. The `ast.parse` rate comes from 100 samples (10 prompts × 10) from `scripts/python_syntax_eval.py`. A sample passes only if the function body ends, contains a real statement, and parses.
+
+**Verdict: both preregistered tests are negative. Python neither accelerates nor strengthens induction on prose.**
+- **Timing:** 0%-Python reaches the threshold 1.3M tokens *earlier* (s42) and 3.7M tokens later (s43) than 20%-Python, far below the 30M bar. In all four runs, natural-text order gain rises sharply between 30M and 60M tokens.
+- **Strength:** final prose order gain differs by −0.02 nats between arms (20% minus 0%), against 0.08 between seeds of one arm.
+- **A 0%-Python model forms strong induction.** Its random-token induction attention reaches 0.58–0.66, and its order gain on held-out Python (2.5–2.7 nats) is higher than the Python-trained arm's (2.1–2.2). The model has never seen code and can't otherwise predict it, so copying earlier tokens of the file pays off more.
+- **A weak hint, not preregistered:** the Python arm is slightly ahead on random-token measures in both seeds (induction attention 0.64–0.75 vs 0.58–0.66, copy accuracy 0.10–0.12 vs 0.06–0.07). With two seeds per arm this is suggestive only.
+- **Python doesn't hurt prose per prose token.** At equal total tokens, the 0% arm is 0.01–0.03 nats better on prose, because it has seen 25% more prose. At an equal prose budget (288M prose tokens), the 20% arm is slightly *better*: 2.979 / 4.111, against 2.994 / 4.116 for the 0% arm at its 288M-token checkpoint.
+- **Only the Python arm writes code that parses** (23–24%; the function body ends in 73–75% of samples). Without Python data, the model ends the function almost every time but never writes a parseable body.
+
+**Compared with Track 2 (§4):** the same model and data mix trained on one GPU with AdamW crosses 0.3 nats of prose order gain about 6× sooner (≈36M vs ≈229M tokens). At 360M tokens it has 2–3× the order gain, 2–2.7× the random-token induction attention, and 0.24–0.29 nats lower loss on every domain. That difference mixes three changes: DiLoCo vs plain AdamW, a cosine vs constant learning rate, and data order. Track 2's slow, gradual induction was mostly a feature of how it was trained, not of the model or the data.
+
+![Exp B](results/figures/extension_python_ablation.png)
+
+**Which heads copy, and are they causal?** Source: `results/extension/<run>/b360/followups.json`, same method as §4.5 (mean-ablate the top 3 natural-text induction heads, against 3 random heads).
+
+| Run | Top 3 induction heads | Order gain removed (cosmo / fineweb / Python) | Random 3 heads | Random-token copy gain, S=64 (intact → ablated) | Uniform S=32 copy gain / top-1 |
+|---|---|---|---|---|---|
+| py20-s42 | L4H2, L4H4, L9H1 | 68% / 77% / 73% | −0.2% to +2% | 5.05 → 0.65 | 6.00 / 0.165 |
+| py20-s43 | L7H7, L7H1, L6H5 | 57% / 67% / 72% | −2% to 0% | 5.29 → 1.03 | 6.28 / 0.166 |
+| py0-s42 | L4H4, L8H2, L9H4 | 74% / 85% / 91% | 0% to +4% | 3.95 → 0.22 | 5.26 / 0.134 |
+| py0-s43 | L7H2, L8H0, L6H2 | 67% / 80% / 89% | −9% to −4% | 4.29 → 0.32 | 5.30 / 0.112 |
+
+- **In every run, 3 heads carry most of the copying,** on natural text and on random tokens, and random heads do nothing. That replicates §4.5.
+- **The heads sit in different layers in each seed** (L4 in s42, L6–L7 in s43), but the two arms of one seed, which start from the same initial weights, put them in similar places. The starting weights decide where the circuit forms; Python data does not.
+- **Random-token copying works in all four runs.** Copy gain is 4–6 nats and top-1 accuracy on uniform random tokens is 0.11–0.17, against 1.1–2.0 nats and 0.004 for Track 2 (§4.5). The Python arm is about 1 nat ahead on random-token copy gain in both seeds, matching the small edge in the table above.
+- **Modularity:** Python- and prose-preferring neurons (|Cohen's d| > 1) are rare and almost all in L9, in both arms: 0–0.9% of L9 neurons, against 1.6% in Track 2. A model that never saw Python has at least as many "Python neurons" as one that did, so this measure picks up surface statistics of the text, not learned code features.
+
+### 6.2 What does more data buy? (Exp A: py20-s42 continued from 360M to 1B tokens)
+
+Source: `results/extension/local-24m-py20-s42/a1b/`, `results/extension/python_syntax_local-24m-py20-s42.json`, `results/figures/extension_1b.png`. The run resumes with its optimizer state and the same constant learning rate, so there is no re-warm and no decay.
+
+![Exp A](results/figures/extension_1b.png)
+
+| Tokens | Val loss cosmo / fineweb / Python | Order gain cosmo / fineweb / Python | Uniform S=32 copy gain / top-1 | `ast.parse` rate (function closed) |
+|---|---|---|---|---|
+| 360M | 2.985 / 4.111 / 3.394 | 0.98 / 1.62 / 2.13 | 6.00 / 0.165 | 23% (73%) |
+| 600M | 2.934 / 4.046 / 3.341 | 1.32 / 2.06 / 2.44 | 7.60 / 0.338 | 8% (92%) |
+| 1B | 2.899 / 4.021 / 3.211 | 1.51 / 2.19 / 2.39 | 6.92 / 0.241 | 14% (93%) |
+
+Results against the preregistered tests:
+- **Random-token copying "breaks out": passes, but already at 360M.** The bar (top-1 ≥ 0.05 and copy gain ≥ 3 nats on uniform tokens, S=32) was set against Track 2's 0.004. All four Exp B runs already clear it at 360M. From 360M to 1B, top-1 peaks at 0.34 (600M) and ends at 0.24. Copy gain stays at 6–8 nats.
+- **Modularity spreads: fails.** No layer from L5 to L8 has any neuron with |d| > 1, at 360M or at 1B. Mean |d| in L9 stays at 0.18. Code/prose specialisation doesn't grow with 2.8× more data.
+- **Python gets more coherent: fails on `ast.parse`.** The parse rate goes 23% → 8% → 14% (100 samples each; the difference isn't significant). The function body now ends in 93% of samples, against 73%, but the code inside still rarely parses. The 1B sample for `fibonacci` returns `[n] * len(n)` and then repeats `* len(n)`.
+- **Natural-text induction keeps strengthening:** order gain on prose rises from 1.30 to 1.85 nats (cosmopedia 0.98 → 1.51), while loss falls only 0.09 nats on prose and 0.18 on Python. The same three-head ablation still removes 64–78% of order gain at 1B (L4H2, L4H4, L8H2). L8H2 replaced L9H1 in the top 3, and the core heads are unchanged.
+- **Learning slows.** Loss falls 0.09 nats on prose over the last 640M tokens, against 0.8–0.9 nats between 30M and 360M. A constant learning rate leaves some loss on the table that a final decay would recover.
+
+---
+
 ## Appendix: corrected and negative results
 
 | Original claim | Status | Evidence |
@@ -434,6 +511,9 @@ Results:
 | "Random-token copy accuracy 0.000 → no random-token copying" | **Metric artefact**: by loss against a fresh-segment control, Track 1 models gain 0.08–0.74 nats and Track 2 1.1–2.0 nats; copying is weak and unreliable, not absent | §2.5, §4.5 |
 | "TinyStories lacks pressure for general induction" (Track 1 analysis) | **Partly confirmed**: with code and web text (Track 2), random-token induction attention reaches 0.28 and order gain 0.44–1.02 nats, but random-token copying still fails (0.004) | §2.5, §4.2 |
 | "Track 3B demonstrates the serial depth barrier" | **Refuted**: extra layers don't help, depth-0 questions fail, longer training memorises; with fresh data, 4 layers learns 6 ops (both seeds ≥ 0.995 at 30k steps, depths 0–4 ≥ 0.96) | §3.1, §3.3 |
+| "LLM-judged quality ranks the models exactly by val loss (ρ = −1.0)" | **Judge-dependent**: a second judge gives ρ = −0.86 (bootstrap −1.0 to −0.54); the trend holds | §5.3 |
+| "Track 4 neuron explanations reach 0.87 accuracy" | **Lenient**: random distractors; with same-token distractors 0.68 against a 0.59 wrong-explanation control | §5.4 |
+| "Code+web text pressure drives Track 2's induction" (§2.5 row above) | **Not the main factor**: 0% Python forms induction at the same time and strength; the training method (DiLoCo vs AdamW, schedule) matters far more | §6.1 |
 | "GPT-2 learned positions stay at 0.05–0.12 prev-token" | True on random tokens only; the baseline has a 0.31 prev-token head on real text | §2.2 |
 
 **Methodology rules adopted:**
@@ -450,3 +530,4 @@ Results:
 - Narrative pairs also change the final token, so they partly test the last word itself.
 - Direct logit attribution covers only the direct path.
 - Track 2 is a single seed and a single size, so its comparison with Track 1 also changes the data, tokenizer, size and training method at once.
+- The extension's comparison with Track 2 changes the optimiser (DiLoCo vs AdamW), the learning-rate schedule and the data order at once (§6.1). Exp B has 2 seeds per arm that share their data order, and Exp A is one run with no final learning-rate decay.

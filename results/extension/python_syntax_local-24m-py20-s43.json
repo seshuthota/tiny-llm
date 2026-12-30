@@ -1,0 +1,61 @@
+{
+ "local-24m-py20-s43@359989248": {
+  "checkpoint": "round_21972_tokens_0359989248.safetensors",
+  "tokens": 359989248,
+  "n": 100,
+  "ast_parse_rate": 0.24,
+  "function_closed_rate": 0.75,
+  "examples": [
+   {
+    "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+    "body": "",
+    "parsed": false
+   },
+   {
+    "prompt": "def is_prime(n):\n    \"\"\"Check whether n is a prime number.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def read_json(path):\n    \"\"\"Load a JSON file and return its contents.\"\"\"\n",
+    "body": "```python",
+    "parsed": false
+   },
+   {
+    "prompt": "def flatten(items):\n    \"\"\"Flatten a nested list into a single list.\"\"\"\n",
+    "body": "\n    # Remove the items we wish to sort.\n    items = []\n    for child in items:\n        if child['getUID'] != '':\n            if child['getUID'] != '':\n                continue\n            continue\n        items = [['UID'] for brain in items.split('.')]\n        items.sort(lambda a: an_analyses.index(items[0]) for brain in items.split('.')[0])\n        return items",
+    "parsed": true
+   },
+   {
+    "prompt": "def count_words(text):\n    \"\"\"Return a dict mapping each word to its count.\"\"\"\n",
+    "body": "\n\n    # We must specify the count of words to get number of characters.\n    n = len(parser)\n    n = len(parser)\n    n = len(parser)\n    n = len(parser)\n    n = len(parser)\n    n += len(parser)\n    n += len(parser)\n    return n",
+    "parsed": true
+   },
+   {
+    "prompt": "def merge_dicts(a, b):\n    \"\"\"Merge two dictionaries; values in b win.\"\"\"\n",
+    "body": "\n    d = b.transform_dicts()\n    d.solve_dulphor(d.getCalculation())\n    d.solve_dulphor(d)\n    d.return d\n    d.unstack_dulphor(d)\n    d.unstack_dulphor(d.getCalculation())\n    d.unstack_dulphor(d)\n    d.unstack_dulphor(d.getCalculation())\n    d.unstack_dulphor(d)\n    d.unstack_dulphor(d.getCalculation())\n    d.unstack_dulphor(d.getCalculation())\n    d.unstack_dulphor(d.getCalculation())\n    d.un",
+    "parsed": false
+   },
+   {
+    "prompt": "def reverse_string(s):\n    \"\"\"Return the string s reversed.\"\"\"\n",
+    "body": "\n\n    # Try to specify a new string for the duplicate format\n    ar = api.get_tool(\"portal_type\", None)\n    ar.sort(lambda s: s.split(\"\\t\")[0]).extend(ar.split(\"\\t\")[0] + '\\t')\n    ar.sort(lambda s: s.split(\"\\t\")[1] + '\\t')\n    ar.sort(lambda s: s.split(\"\\t\")[0] + '\\t')\n    ar.sort(lambda s: s.split(\"\\t\")[0] + '\\t')\n    ar.sort(lambda s: s.split(\"\\t\")[0] + '\\t')\n    ar.sort(lambda s: s.split(\"\\t\")",
+    "parsed": false
+   },
+   {
+    "prompt": "def mean(values):\n    \"\"\"Compute the arithmetic mean of a list of numbers.\"\"\"\n",
+    "body": "\n    for c in values:\n        if not c and len(values) > 2:\n            return None\n    return value",
+    "parsed": true
+   },
+   {
+    "prompt": "def get_extension(filename):\n    \"\"\"Return the file extension of filename.\"\"\"\n",
+    "body": "```\n",
+    "parsed": false
+   },
+   {
+    "prompt": "def chunk(lst, size):\n    \"\"\"Split lst into chunks of the given size.\"\"\"\n",
+    "body": "```python",
+    "parsed": false
+   }
+  ]
+ }
+}
