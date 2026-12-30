@@ -1,0 +1,32 @@
+{
+ "e3-rep000": {
+  "p": 0.0,
+  "tokens_to_0.3": 37258305.240997225,
+  "final_prose_order_gain": 0.8462,
+  "final_random_token_induction_attn": 0.4316
+ },
+ "e3-rep008": {
+  "p": 0.08,
+  "tokens_to_0.3": 38166238.870588236,
+  "final_prose_order_gain": 1.13305,
+  "final_random_token_induction_attn": 0.5376
+ },
+ "e3-rep036": {
+  "p": 0.36,
+  "tokens_to_0.3": 29347865.76100629,
+  "final_prose_order_gain": 4.02735,
+  "final_random_token_induction_attn": 0.8573
+ },
+ "e3-rep100": {
+  "p": 1.0,
+  "tokens_to_0.3": 19185515.35483871,
+  "final_prose_order_gain": 4.48875,
+  "final_random_token_induction_attn": 0.911
+ },
+ "verdict": {
+  "A_rep008_within_5M_of_rep000": true,
+  "B_rep100_ge_30pct_earlier": true,
+  "B_ordered": true,
+  "B_fails_rep100_within_5M": false
+ }
+}

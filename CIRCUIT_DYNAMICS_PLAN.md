@@ -161,3 +161,24 @@ including a cancelled first launch) → `results/e2_modal/<arm>/track2_eval.json
 **E1 + E2 decomposition of the 6.5× token gap (35.4M → 229M), log scale:** 8× batch per step ≈ 67%; DiLoCo's
 outer optimisation ≈ 27%; cosine schedule ≈ 3% alone, ≈ 9% more in combination with DiLoCo; hardware, numerics
 and data ≈ −3% (the CPU run was slightly *faster* than its GPU simulation).
+
+**E3 step 2 result (2026-12-30): A and B both pass.** `scripts/run_e3_mixes.sh` → `results/e3/<arm>/`,
+`results/e3/summary.json`, `results/figures/e3_repetition.png`.
+
+| arm | p | ind2 rate (≈) | tokens to 0.3 | prose order gain at 90M | random-token induction attn | val loss cosmo / fineweb |
+|---|---|---|---|---|---|---|
+| `e3-rep000` | 0 | 3.4% | 37.3M | 0.85 | 0.43 | 3.274 / 4.379 |
+| `e3-rep008` | 0.08 | 4.2% | 38.2M | 1.13 | 0.54 | 3.285 / 4.383 |
+| `e3-rep036` | 0.36 | 6.8% | 29.3M | 4.03 | 0.86 | 3.296 / 4.360 |
+| `e3-rep100` | 1.0 | 12.8% | 19.2M | 4.49 | 0.91 | 3.348 / 4.399 |
+
+- **A:** raising the repetition rate by as much as 20% Python does (+22%) moves onset by +0.9M tokens (within
+  ±5M). This is consistent with the Python null being a dose effect: Python adds too little repetition to a
+  prose mix that already has plenty.
+- **B:** at 3.7× the base rate, onset comes 49% earlier (19.2M vs 37.3M), and onset is ordered by rate. Chen et
+  al.'s "repetitive data is a catalyst" transfers to 24M / 16k-token batches. Roughly, onset ∝ rate^−0.5.
+- Not preregistered: repetition changes *how much* the model copies far more than *when* it starts. At 90M
+  tokens, order gain on unmodified natural text is 4.0–4.5 nats (vs 0.85): the probe repeats a 100-token passage
+  exactly, and these models learned to copy long spans. The cost is small: +0.07 nats on cosmopedia at p = 1,
+  where 72% of rows carry a grammar-breaking splice.
+- One seed per arm (Exp B's seed spread was 4.7M tokens): the rep036 and rep100 shifts (8M, 18M) exceed it.
