@@ -162,7 +162,7 @@ def main():
     (DOCS / "data.js").write_text("window.DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
     figs = DOCS / "figures"
     figs.mkdir(exist_ok=True)
-    for d in ("results/figures", "results/track2/figures"):
+    for d in ("results/figures", "results/track2/figures", "results_track3/figures"):
         for f in (REPO / d).glob("*.png"):
             shutil.copy2(f, figs / f.name)
     print("wrote", DOCS / "data.js", (DOCS / "data.js").stat().st_size, "bytes")

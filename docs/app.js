@@ -547,6 +547,9 @@
     ['track2_domain_scaling', 'Track 2: per-domain loss'], ['track2_natural_text_induction', 'Track 2: natural-text induction by domain'],
     ['track2_induction_phase_transition', 'Track 2: random-token induction probe'], ['track2_code_vs_prose_modularity', 'Track 2: code vs prose modularity'],
     ['track4_llm_judge_scores', 'Track 4: LLM-judge story scores'],
+    ['track4_judge2_agreement', 'Track 4: agreement between two judges'], ['track4_hard_autointerp_and_causality', 'Track 4: hard-decoy auto-interp and causal check'],
+    ['tinystories_hidden_progress', 'What improves during the 12M–100M plateau'], ['hidden_progress', 'Track 3: inside the state-tracking plateau'],
+    ['extension_python_ablation', 'Extension: 20% vs 0% Python'], ['extension_1b', 'Extension: 360M to 1B tokens'],
   ];
   document.getElementById('gallery').innerHTML = FIGS.map(([f, cap]) => `<figure><img loading="lazy" src="figures/${f}.png" alt="${cap}"><figcaption>${cap}</figcaption></figure>`).join('');
   const lb = document.getElementById('lightbox');

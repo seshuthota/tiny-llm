@@ -27,6 +27,7 @@
   <a href="#state">State tracking</a>
   <a href="#track2">Track 2</a>
   <a href="#track4">Track 4</a>
+  <a href="#extension">Python &amp; 1B</a>
   <a href="#corrections">Corrections</a>
   <a href="#figures">Figures</a>
   <a href="#reproduce">Reproduce</a>
@@ -36,7 +37,7 @@
 <header class="hero" id="top">
   <div class="kicker">Research log · December 2026</div>
   <h1>Tiny language models trained on CPUs, and how their circuits form</h1>
-  <p class="lede">We trained seven small transformers (3M–18M parameters) on children's stories, and a 24M model on web text and code, using only cloud CPUs, saved snapshots throughout training, and looked inside them. We also trained two synthetic-reasoning models on a laptop GPU. This page walks through what we found, with interactive charts built from the result files in the repo. It also covers several of our own earlier claims that did <em>not</em> survive closer tests.</p>
+  <p class="lede">We trained seven small transformers (3M–18M parameters) on children's stories, and a 24M model on web text and code, using only cloud CPUs, saved snapshots throughout training, and looked inside them. We also trained synthetic-reasoning models on a laptop GPU, and retrained the 24M model there to test whether code is what teaches it to copy. This page walks through what we found, with interactive charts built from the result files in the repo. It also covers several of our own earlier claims that did <em>not</em> survive closer tests.</p>
 </header>
 
 <main>
@@ -53,9 +54,11 @@
     <div class="card"><span class="big">8 of 48</span>Fourier frequencies run the mod-97 addition circuit. Removing the top 5 drops accuracy from 100% to 1.6%.</div>
     <div class="card"><span class="big">2.1 → 3.0</span>LLM-judged story quality from 12M to 100M tokens. The diagnostics plateau, but the stories keep getting better.</div>
     <div class="card warn"><span class="big">Refuted</span>the "serial depth barrier" story for state tracking. It was memorisation plus a long plateau; with fresh data, 4 layers solve it (99.5%+).</div>
-    <div class="card warn"><span class="big">4</span>of our own early claims retracted: the MLP0 "circuit", "backup heads", "no induction at all", and "zero random-token copying".</div>
+    <div class="card warn"><span class="big">No</span>Python data is not needed for induction. With 0% or 20% code, copying forms at the same time (≈36M tokens), to the same strength, in the same 3-head circuit (§11).</div>
+    <div class="card"><span class="big">6×</span>faster emergence of copying when the same model and data are trained with plain AdamW instead of DiLoCo. Track 2's slow induction came mostly from how it was trained.</div>
+    <div class="card warn"><span class="big">6</span>of our own early claims retracted or qualified: the MLP0 "circuit", "backup heads", "no induction at all", "zero random-token copying", "code drives induction", and a too-easy neuron-explanation score.</div>
   </div>
-  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 CPU workers (360M tokens). <b>Track 4</b> had an LLM (<code>gpt-6.3-astra</code>) grade 500 blinded stories and explain 40 neurons.</p>
+  <p>The project ran in tracks. <b>Track 1</b> trained small models on TinyStories and compared size, architecture and seed. <b>Track 3</b> ran synthetic reasoning tasks (modular addition and variable tracking) where the right answer is known exactly. <b>Track 2</b> trained a 24M model on web text and Python code with DiLoCo across 8 CPU workers (360M tokens). <b>Track 4</b> had an LLM (<code>gpt-6.3-astra</code>) grade 500 blinded stories and explain 40, then 160, neurons, with a second judge as a check. The <b>extension</b> retrained the Track 2 model on one GPU with 20% vs 0% Python, and ran one model to 1B tokens.</p>
 </section>
 
 <!-- ============ SETUP ============ -->
@@ -155,6 +158,7 @@
     <figcaption>Validation loss (right axis, dashed) and diagnostic accuracy by category (left axis). The x-axis is tokens seen, on a log scale. Pronouns are learned first (96% by 6M tokens), then cause-and-effect (100% by 12M), then narrative consistency. Entity tracking stays near its starting level for the whole run.</figcaption>
   </div>
   <div class="callout"><b class="t">The plateau</b>Behaviour reaches its ceiling around <b>12M tokens</b> (84% accuracy). The remaining 88M tokens lower loss from 2.48 to 1.69 but raise diagnostic accuracy only from 0.84 to 0.86. Loss keeps improving on things these diagnostics don't measure: an LLM judge scores the stories 2.08 → 3.02 out of 5 over the same stretch (§10).</div>
+  <div class="callout"><b class="t">What improves during the plateau</b>Splitting the loss by token type between 12M and 100M tokens: the 0.9-nat drop is shared evenly between words new to the story and words already used in it, and is largest per token on rare words (6.93 → 4.17 nats). Loss on a character's name when it <em>reappears</em> falls from 3.72 to 1.59, against 0.87 for a first mention. Positions 32–255 improve about twice as much as positions 1–31. Neighbouring snapshots have representation similarity (CKA) ≥ 0.98 after 16M tokens, so the gains are fine-grained, not a reorganisation.</div>
   <p>A <b>logit lens</b> (decoding the residual stream at each layer as if it were the last) shows <em>where</em> each answer appears. The pronoun answer shows up suddenly at layer 2. The entity answer peaks at layer 6 and then the last layer <em>weakens</em> it. That was the first hint of the late-arrival story in §4.</p>
 </section>
 
@@ -401,7 +405,7 @@
 
   <div class="cards">
     <div class="card"><span class="big">2.1 → 3.0</span>judged quality of the baseline from 12M to 100M tokens, while diagnostic accuracy stays flat (0.84 → 0.86).</div>
-    <div class="card"><span class="big">ρ = −1.0</span>rank correlation between judged quality and validation loss across the 7 final models. For diagnostic accuracy it is only 0.68.</div>
+    <div class="card"><span class="big">ρ = −1.0</span>rank correlation between judged quality and validation loss across the 7 final models (diagnostic accuracy: 0.68). A second judge, <code>gpt-5.5</code>, gives −0.86: the trend holds, "exactly" doesn't.</div>
     <div class="card"><span class="big">3.42 / 4.38</span>best model (18m-modern) vs real TinyStories stories. Coherence and creativity are the gap.</div>
     <div class="card"><span class="big">r = 0.95</span>the judge's agreement with itself when re-grading 50 stories blind; always within ±1 point.</div>
   </div>
@@ -436,11 +440,60 @@
     <div class="chart tall"><canvas id="c-t4-neur"></canvas></div>
     <figcaption>Held-out detection accuracy per neuron (orange: fires more on Python, blue: fires more on prose). The mean is 0.87, and 85% of neurons reach ≥ 0.8. Hover a bar to read its explanation. Several "prose" neurons turn out to fire on code tokens too, so the code/prose split is a tendency, not a clean partition. The test is lenient, because the decoy snippets are random positions.</figcaption>
   </div>
+
+  <h3>Follow-ups: a second judge, harder decoys, and a causal check</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Test (160 neurons)</th><th>Detection accuracy</th></tr></thead>
+    <tbody>
+      <tr><td>Random decoy snippets</td><td>0.85</td></tr>
+      <tr><td>Decoys from the same domain</td><td>0.86</td></tr>
+      <tr><td>Decoys containing the neuron's top token, without it firing (95 neurons)</td><td><b>0.68</b></td></tr>
+      <tr><td>Control: judge given a <em>different</em> neuron's explanation</td><td>0.59</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Second judge:</b> <code>gpt-5.5</code> re-graded all 500 stories blind. It agrees per story (r = 0.94) and confirms the climb from 12M to 100M tokens (p &lt; 0.001).</li>
+    <li><b>The real chance level is 0.59, not 0.5,</b> because the top snippets resemble each other. With same-token decoys, prose neurons score 0.55: many explanations amount to "fires on token X". Randomly chosen neurons are as explainable as the selected specialists, and 65 of 160 are pure token detectors.</li>
+    <li><b>The explanations still point at causal neurons.</b> Mean-ablating the 20 best-explained neurons lowers the log-probability of the tokens each one promotes by a median 0.25 nats, against 0.0003 for random neurons of the same layer; all 20 beat all their controls. What a neuron fires on and what it promotes rarely match.</li>
+  </ul>
+</section>
+
+<!-- ============ EXTENSION ============ -->
+<section id="extension">
+  <h2><span class="num">11</span>Does code teach copying? (the 24M model on one GPU)</h2>
+  <p class="sub">The Track 2 model and tokenizer, trained with plain AdamW and a constant learning rate: 20% vs 0% Python, 2 seeds each, 360M tokens; then one run continued to 1B tokens. <span class="badge done">finished</span></p>
+  <p>Track 2 copied far more than the TinyStories models, and Python, full of repeated names, was the obvious suspect. We wrote down the pass/fail tests before any run finished: Python <em>accelerates</em> induction if its arm reaches 0.3 nats of prose order gain at least 30M tokens sooner, in both seeds; it <em>strengthens</em> induction if the gap between arms is larger than the gap between seeds.</p>
+  <div class="panel">
+    <img loading="lazy" src="figures/extension_python_ablation.png" alt="Exp B curves" style="width:100%;background:#fff;border-radius:6px">
+    <figcaption>Blue: 20% Python. Orange: 0% Python. Solid: seed 42; dashed: seed 43. The dotted line is the 0.3-nat threshold.</figcaption>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Run</th><th>Tokens to prose order gain ≥ 0.3</th><th>Final prose order gain</th><th>Random-token induction attention</th><th>Top 3 heads: order gain removed</th><th>Code that parses</th></tr></thead>
+    <tbody>
+      <tr><td>20% Python, s42</td><td>35.9M</td><td>1.30</td><td>0.75</td><td>68–77%</td><td>23%</td></tr>
+      <tr><td>20% Python, s43</td><td>35.5M</td><td>1.38</td><td>0.64</td><td>57–72%</td><td>24%</td></tr>
+      <tr><td>0% Python, s42</td><td>34.6M</td><td>1.34</td><td>0.66</td><td>74–91%</td><td>0%</td></tr>
+      <tr><td>0% Python, s43</td><td>39.3M</td><td>1.38</td><td>0.58</td><td>67–89%</td><td>0%</td></tr>
+      <tr><td>Track 2 (DiLoCo)</td><td>≈229M</td><td>0.57</td><td>0.28</td><td>70–81%</td><td>0%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout fix"><b class="t">Both tests negative</b>Python neither speeds up nor strengthens copying on prose. A model that never saw code builds the same 3-head circuit; three random heads do nothing. Which layer the heads land in depends on the starting weights (layer 4 vs layers 6–7), not on the data. What Python does buy is code that parses, a small edge on random-token copying, and no cost to prose per prose token.</div>
+  <p><b>The training method mattered far more.</b> With AdamW, the same model and data cross 0.3 nats about 6× sooner than with DiLoCo and copy random tokens at 0.11–0.17 top-1 accuracy, against 0.004. That comparison changes three things at once (optimiser, learning-rate schedule, data order), so we can't yet say which one matters.</p>
+  <h3>360M → 1B tokens</h3>
+  <div class="panel">
+    <img loading="lazy" src="figures/extension_1b.png" alt="Exp A curves" style="width:100%;background:#fff;border-radius:6px">
+    <figcaption>One 20%-Python run continued with the same optimizer state and learning rate. The dashed line marks 360M tokens.</figcaption>
+  </div>
+  <ul>
+    <li>Copying from context keeps strengthening through the same heads: prose order gain 1.30 → 1.85 nats, while prose loss falls only 0.09.</li>
+    <li>Code/prose-specialist neurons stay confined to the last layer, and a model with no Python has at least as many by this measure.</li>
+    <li>Code that parses doesn't improve (23% → 14%, within noise), although functions now end properly 93% of the time.</li>
+  </ul>
 </section>
 
 <!-- ============ CORRECTIONS ============ -->
 <section id="corrections">
-  <h2><span class="num">11</span>What we got wrong, and how we checked</h2>
+  <h2><span class="num">12</span>What we got wrong, and how we checked</h2>
   <p>Several claims from earlier analysis sessions didn't hold up when tested more carefully. We kept the record here instead of quietly deleting them.</p>
   <div class="scroll"><table>
     <thead><tr><th>Original claim</th><th>Status</th><th>What showed it</th></tr></thead>
@@ -451,6 +504,9 @@
       <tr><td>"Track 3B demonstrates the serial depth barrier"</td><td><b style="color:var(--bad)">Refuted</b></td><td>More layers don't help, depth-0 questions fail, longer training memorises, and with fresh data 4 layers solve it in both seeds (≥ 99.5%). (§8)</td></tr>
       <tr><td>"TinyStories lacks pressure for general induction"</td><td><b style="color:var(--accent-2)">Partly confirmed</b></td><td>With code and web text, random-token induction attention reaches 0.28 and natural-text order gain 0.44–1.02 nats, but copying of random tokens still fails (0.004). (§9)</td></tr>
       <tr><td>"Random-token copy accuracy 0.000, so no random-token copying"</td><td><b style="color:var(--bad)">Metric artefact</b></td><td>By loss against a fresh-segment control, Track 1 models gain 0.1–0.7 nats and Track 2 1.1–2.0 nats. (§6, §9)</td></tr>
+      <tr><td>"Code and web text are what drive Track 2's induction"</td><td><b style="color:var(--bad)">Not the main factor</b></td><td>0% Python forms induction at the same time and strength; the training method changes it 6×. (§11)</td></tr>
+      <tr><td>"Judged quality ranks the models exactly by loss (ρ = −1.0)"</td><td><b style="color:var(--accent-2)">Judge-dependent</b></td><td>A second judge gives −0.86; the trend holds. (§10)</td></tr>
+      <tr><td>"Neuron explanations reach 0.87 accuracy"</td><td><b style="color:var(--accent-2)">Lenient</b></td><td>With same-token decoys 0.68, against a 0.59 wrong-explanation control. (§10)</td></tr>
       <tr><td>"GPT-2 learned positions stay at 0.05–0.12 previous-token attention"</td><td><b style="color:var(--accent-2)">Random tokens only</b></td><td>On real text the baseline has a 0.31 previous-token head (L3H4). (§3)</td></tr>
     </tbody>
   </table></div>
@@ -461,10 +517,12 @@
     <li>Measure copying by loss against a fresh-segment control, not only by top-1 accuracy.</li>
     <li>Claim backup heads only after an ablation-and-compensation test.</li>
     <li>Break synthetic-task accuracy down by dependency depth, and run a fresh-data control before blaming architecture.</li>
+    <li>Before crediting a circuit to some data, train without that data, keeping the training method fixed.</li>
   </ul>
   <h3>Known gaps</h3>
   <ul>
     <li>Only 2–3 seeds per setting, so there are no proper error bars.</li>
+    <li>The AdamW-vs-DiLoCo comparison changes the optimiser, schedule and data order at once; the 1B run has no final learning-rate decay.</li>
     <li>The 18M models' loss and diagnostics are reported at 147M tokens, but the checkpoint analyses (patching, copying, backup heads) use the last downloaded snapshot, at 125M tokens.</li>
     <li>In the narrative-consistency pairs the final token also changes, so they partly test that word itself.</li>
     <li>Direct logit attribution covers only each head's direct path to the output, not paths through later layers.</li>
@@ -473,14 +531,14 @@
 
 <!-- ============ FIGURES ============ -->
 <section id="figures">
-  <h2><span class="num">12</span>Figure gallery</h2>
+  <h2><span class="num">13</span>Figure gallery</h2>
   <p class="sub">The static figures produced by the analysis scripts (<code>results/figures/</code>). Click to enlarge.</p>
   <div class="gallery" id="gallery"></div>
 </section>
 
 <!-- ============ REPRODUCE ============ -->
 <section id="reproduce">
-  <h2><span class="num">13</span>Reproduce it</h2>
+  <h2><span class="num">14</span>Reproduce it</h2>
   <pre><code># environment
 python -m venv .venv && .venv/bin/pip install -e .
 

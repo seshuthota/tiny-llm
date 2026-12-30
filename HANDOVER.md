@@ -7,7 +7,7 @@ This document contains everything another agent needs to launch, monitor, recove
 ## 1. Current State (Already Completed)
 
 - **Local repository:** `/home/curious/Documents/hermes-projects/maritime-tiny-llm`
-- **Maritime CLI:** Installed and authenticated (`curiousechoes27@gmail.com`, Growth plan).
+- **Maritime CLI:** Installed and authenticated (Growth plan).
 - **Provisioned Maritime VM (ready to train):**
   - **Sandbox ID:** `sbx-746rbg5zlzjlmiyn`
   - **Name:** `maritime-tinylm-v1`

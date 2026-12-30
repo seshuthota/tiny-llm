@@ -5,7 +5,7 @@
 ---
 
 ## 1. Billing & Credit Status
-- **Account:** `curiousechoes27@gmail.com` (`growth` plan, `canceling`, credits expire **Jan 2**).
+- **Account:** Maritime (`growth` plan, `canceling`, credits expire **Jan 2**).
 - **Compute Credits:** **`$29.26` used of `$100.00`** (`~ $70.74` remaining); confirmed **`blocked: false`** past `$20` (`capCents: 2000` is unused trial field only).
 - **Local GPU:** **NVIDIA GeForce RTX 5060 Laptop GPU (8 GB VRAM)** available via `.venv-gpu` (`torch==2.16.0+cu132`, CUDA 13.2) — `.venv` remains untouched (`torch==2.16.0+cpu`, `tokenizers==0.23.3`) for Maritime CPU parity.
 - **AI Credits:** Separate **$50.00** pool. Used so far: $2.21 (Track 4) + $6.19 (extension D.1 + D.2) ≈ **$8.40**.
