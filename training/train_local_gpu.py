@@ -41,6 +41,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from model.config import ModelConfig  # noqa: E402
 from model.transformer import TinyLM, build_doc_causal_mask  # noqa: E402
+from training.optimizer import get_lr  # noqa: E402
 
 VAL = {"cosmopedia": "val_cosmopedia.bin", "fineweb": "val_fineweb.bin", "python": "val_python.bin"}
 
@@ -124,6 +125,8 @@ def main() -> None:
     ap.add_argument("--tokens-per-update", type=int, default=16384)
     ap.add_argument("--warmup-steps", type=int, default=200)
     ap.add_argument("--decay-tokens", type=float, default=0.0)
+    ap.add_argument("--cosine-total-tokens", type=float, default=0.0,
+                    help="> 0: cosine decay to min_lr over this many tokens (Track 2 DiLoCo's schedule) instead of WSD")
     ap.add_argument("--ckpt-every-tokens", type=float, default=30e6)
     ap.add_argument("--keep-resume-at", type=float, nargs="*", default=[360e6])
     ap.add_argument("--resume", type=Path, default=None)
@@ -194,7 +197,10 @@ def main() -> None:
         save(0)
     t_log, tok_log = time.time(), 0
     while step < total_steps and (args.max_steps is None or step < args.max_steps):
-        lr = lr_at(step, total_steps, float(tc["lr"]), float(tc["min_lr"]), args.warmup_steps, decay_steps)
+        if args.cosine_total_tokens > 0:
+            lr = get_lr(step, int(args.cosine_total_tokens) // tpu, float(tc["lr"]), float(tc["min_lr"]), args.warmup_steps)
+        else:
+            lr = lr_at(step, total_steps, float(tc["lr"]), float(tc["min_lr"]), args.warmup_steps, decay_steps)
         for g in opt.param_groups:
             g["lr"] = lr
         base = step * tpu

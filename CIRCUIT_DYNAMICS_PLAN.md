@@ -34,10 +34,41 @@ crossing = first linear-interpolated crossing of 0.3 nats.
 Caveat stated in advance: same peak LR at 8× batch is not LR-tuned for the big batch; DiLoCo's inner workers
 also used 7e-4, so this matches DiLoCo, not the best big-batch AdamW.
 
-## E2. The residual gap (only if E1 leaves one)
+**E1 result (2026-12-30): partial.** `results/e1/summary.json`, `results/figures/e1_batch.png`.
 
-Single-factor swaps from the big-batch run: cosine vs constant LR; DiLoCo's data order; DiLoCo outer Nesterov
-(simulated on one GPU: 8 sequential inner trajectories of 50 steps, averaged). Predictions written before E2 starts.
+| run | tokens/step | tokens to 0.3 | steps to 0.3 | prose order gain at end |
+|---|---|---|---|---|
+| `e1-bs16k-s42` | 16,384 | 35.4M | 2,159 | 1.04 (90M) |
+| `e1-bs131k-s42` | 131,072 | 124.9M | 953 | 1.13 (480M); 1.03 at 360M |
+| Track 2 DiLoCo | 131,072 | 229.4M | 1,750 | 0.57 (360M) |
+
+- r = 3.53: between the preregistered bars (≥ 4 "explains most", ≤ 2 "does not"), so **partial**. On a log scale
+  the 8× batch accounts for ln 3.53 / ln 6.48 ≈ 67% of the DiLoCo/AdamW token gap.
+- Not step-equivalent: the big batch needs 0.44× the steps (953 vs 2,159). An 8× batch is worth ~3.5× fewer
+  tokens-efficient but ~2.3× more step-efficient, the usual picture below the critical batch size.
+- The dense rerun confirms the old interpolated crossing (35.4M vs ≈ 35.9M).
+- **Residual:** at the same 131k tokens per sequential step, DiLoCo needs 1.84× the tokens (229M vs 125M). → E2.
+
+## E2. The residual 1.84× (DiLoCo vs big-batch AdamW at equal tokens per step)
+
+*Preregistered 2026-12-30, after E1, before any E2 run.* Remaining differences between Track 2 and `e1-bs131k-s42`:
+(i) cosine vs constant inner LR, (ii) DiLoCo's outer optimisation (8 workers × 50 local AdamW steps, averaged
+pseudo-gradients, outer Nesterov lr 0.7 / momentum 0.9), (iii) data (Track 2's multidomain shards, one per worker,
+vs the local py20 stream).
+
+Runs (seed 42, `data/artifacts_local_py20`, 131,072 tokens per sequential step, checkpoint every 13.1M tokens):
+- `e2-bs131k-cos`: `e1-bs131k-s42` with Track 2's cosine (warmup 200, 7e-4 → 7e-5 over 2,750 steps = 360.4M).
+- `e2-sim-const`: DiLoCo simulated on one GPU (`training/sim_diloco.py`, same update rule as `distributed/`),
+  constant inner LR; at each sequential step the 8 workers read exactly the tokens `e1-bs131k-s42` read.
+- `e2-sim-cos`: the same with the cosine schedule, i.e. Track 2's algorithm on the local data.
+
+Predictions:
+- **P1 (schedule is minor):** `e2-bs131k-cos` crosses within ±20% of 124.9M.
+- **P2 (outer optimisation is the residual):** `e2-sim-const` crosses at ≥ 187M (≥ 1.5× 124.9M).
+- **P3 (simulator reproduces Track 2):** `e2-sim-cos` crosses within ±25% of 229M. If P3 fails, data (iii) or an
+  implementation difference matters and P1/P2 are read with that caveat.
+Attribution rule: a factor "accounts for" the residual if switching it alone moves the crossing ≥ 50% of the way
+(log scale) from 124.9M to 229M.
 
 ## E3. Why did Python not speed up induction?
 

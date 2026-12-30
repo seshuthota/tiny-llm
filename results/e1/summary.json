@@ -1,0 +1,32 @@
+{
+ "e1-bs16k-s42": {
+  "tokens_per_step": 16384,
+  "tokens_to_0.3": 35374755.88520971,
+  "steps_to_0.3": 2159.1037527593817,
+  "final_tokens": 89997312.0,
+  "final_prose_order_gain": 1.0439500000000002,
+  "final_random_token_induction_attn": 0.5499
+ },
+ "e1-bs131k-s42": {
+  "tokens_per_step": 131072,
+  "tokens_to_0.3": 124901466.61946902,
+  "steps_to_0.3": 952.9225663716813,
+  "final_tokens": 479985664.0,
+  "final_prose_order_gain": 1.12865,
+  "final_random_token_induction_attn": 0.5393
+ },
+ "Track 2 DiLoCo (8x16k)": {
+  "tokens_per_step": 131072,
+  "tokens_to_0.3": 229392221.78217822,
+  "steps_to_0.3": 1750.1237623762377,
+  "final_tokens": 360448000.0,
+  "final_prose_order_gain": 0.5722,
+  "final_random_token_induction_attn": 0.2766
+ },
+ "verdict": {
+  "r_tokens": 3.5308078739757662,
+  "step_ratio": 0.4413509842469708,
+  "batch_explains_gap": "partial",
+  "step_equivalent_within_30pct": false
+ }
+}
