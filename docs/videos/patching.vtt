@@ -1,0 +1,385 @@
+WEBVTT
+
+00:01.500 --> 00:05.280
+When a language model gives the right answer, how do we find out which
+
+00:05.280 --> 00:06.950
+parts inside it did the work?
+
+00:07.440 --> 00:11.370
+One of the most useful tools for this is called activation patching.
+
+00:11.780 --> 00:15.600
+In this video, we explain how it works, show what it revealed in our
+
+00:15.600 --> 00:19.700
+small story models, and describe a mistake we made with it, and how we
+
+00:19.700 --> 00:20.390
+fixed it.
+
+00:23.247 --> 00:24.637
+Let's start with an example.
+
+00:25.262 --> 00:28.112
+Our small model, trained on children's stories, reads:
+
+00:28.782 --> 00:30.732
+one day, Mia was very happy, so.
+
+00:31.222 --> 00:34.622
+It then predicts the next word, she, with ninety seven percent
+
+00:34.622 --> 00:35.192
+probability.
+
+00:35.959 --> 00:40.079
+To do that, the model has to carry a piece of information, that Mia is
+
+00:40.079 --> 00:43.449
+a girl, from the word Mia all the way to the blank at the end.
+
+00:43.990 --> 00:45.600
+But where does that information travel?
+
+00:46.070 --> 00:48.480
+Through which layer, which part, at which position?
+
+00:51.541 --> 00:55.311
+Activation patching starts with two versions of the same prompt.
+
+00:55.902 --> 00:58.372
+In the second version, we swap just one word:
+
+00:58.802 --> 00:59.692
+Mia becomes Sam.
+
+01:00.362 --> 01:03.512
+Now the model predicts he, with ninety six percent probability.
+
+01:04.274 --> 01:07.694
+Everything else in the two prompts is identical, so the only
+
+01:07.694 --> 01:10.764
+difference is the information carried by that one word.
+
+01:11.302 --> 01:14.902
+We measure how much the model prefers she over he, using a score
+
+01:14.902 --> 01:16.472
+called the logit difference.
+
+01:17.122 --> 01:21.002
+It is strongly positive for the Mia version, and strongly negative for
+
+01:21.002 --> 01:21.952
+the Sam version.
+
+01:24.933 --> 01:27.463
+Now picture the inside of the model as a grid.
+
+01:28.036 --> 01:32.056
+Each column is one position in the prompt, and each row is one layer
+
+01:32.056 --> 01:32.786
+of the model.
+
+01:33.296 --> 01:34.686
+Our model has eight layers.
+
+01:35.320 --> 01:39.040
+Each box is the model's internal state at that position after that
+
+01:39.040 --> 01:39.470
+layer:
+
+01:40.040 --> 01:43.760
+a list of numbers, a bit like running notes that the model keeps as it
+
+01:43.760 --> 01:44.210
+reads.
+
+01:44.865 --> 01:48.635
+The box at the top right, at the last position after the last layer,
+
+01:48.825 --> 01:50.635
+is turned into the model's answer.
+
+01:53.525 --> 01:54.735
+Here is the experiment.
+
+01:55.285 --> 01:58.195
+We run the model on the corrupted prompt, the one with Sam.
+
+01:58.782 --> 02:02.762
+But at one chosen box, we replace the model's internal state with the
+
+02:02.762 --> 02:06.372
+state from the same box in the clean run, the one with Mia.
+
+02:06.941 --> 02:10.261
+Then we let the model carry on, and see whether its answer switches
+
+02:10.261 --> 02:11.771
+back from he towards she.
+
+02:12.198 --> 02:15.518
+If it switches back completely, we call that one hundred percent
+
+02:15.518 --> 02:16.168
+restoration:
+
+02:16.858 --> 02:19.708
+that box was carrying the information we care about.
+
+02:20.118 --> 02:22.848
+If nothing changes, the restoration is zero.
+
+02:25.893 --> 02:29.973
+We did this at every layer, for the box at the word Mia and the box at
+
+02:29.973 --> 02:33.873
+the final position, and averaged over many pairs of prompts like this
+
+02:33.873 --> 02:34.263
+one.
+
+02:34.713 --> 02:37.993
+Patching the box at the word Mia restores the answer fully in the
+
+02:37.993 --> 02:42.083
+first layers, which makes sense, because that is where the name is.
+
+02:42.653 --> 02:46.213
+In later layers it restores less and less, because by then the
+
+02:46.213 --> 02:48.123
+information has already moved on.
+
+02:48.632 --> 02:52.232
+The interesting question is the final position, where the answer is
+
+02:52.232 --> 02:52.782
+produced.
+
+02:53.332 --> 02:55.262
+Here the information arrives gradually.
+
+02:55.959 --> 02:58.289
+After layer one, almost nothing is restored.
+
+02:59.259 --> 03:01.009
+After layer three, about a third.
+
+03:01.539 --> 03:05.479
+After layer six, about seventy percent, and after layer seven, about
+
+03:05.479 --> 03:06.439
+ninety percent.
+
+03:06.439 --> 03:10.239
+So the pronoun information is moved to the answer step by step,
+
+03:10.239 --> 03:11.609
+through the middle layers.
+
+03:14.831 --> 03:16.321
+Now a harder kind of question.
+
+03:17.016 --> 03:18.306
+Mia has a red ball.
+
+03:18.636 --> 03:20.006
+She puts the ball in a box.
+
+03:20.376 --> 03:22.766
+Later, she opens the box and sees the.
+
+03:22.856 --> 03:24.186
+The answer should be red.
+
+03:24.456 --> 03:26.706
+In the corrupted version, the ball is blue.
+
+03:27.287 --> 03:28.397
+Here is something telling.
+
+03:28.907 --> 03:31.737
+For this pair, the model prefers red in both versions.
+
+03:32.307 --> 03:35.767
+When the ball is blue, its preference for red shrinks, but it never
+
+03:35.767 --> 03:37.257
+actually switches to blue.
+
+03:37.814 --> 03:41.674
+Across fifty colour questions like this, our model leans towards the
+
+03:41.674 --> 03:46.134
+mentioned colour every single time, but changes its answer in only one
+
+03:46.134 --> 03:46.624
+of them.
+
+03:49.482 --> 03:50.632
+Patching shows why.
+
+03:51.219 --> 03:54.579
+For colours, almost nothing reaches the final position through the
+
+03:54.579 --> 03:55.689
+first six layers:
+
+03:56.139 --> 03:57.789
+at most about twenty percent.
+
+03:58.204 --> 04:01.494
+Then, after layer seven, it jumps to over eighty percent.
+
+04:02.075 --> 04:05.895
+The colour information arrives right at the end, with almost no layers
+
+04:05.895 --> 04:07.025
+left to use it.
+
+04:07.415 --> 04:10.855
+That helps explain why the model leans the right way but rarely
+
+04:10.855 --> 04:12.105
+changes its answer.
+
+04:15.251 --> 04:18.741
+We can zoom in further, and patch one attention head at a time.
+
+04:19.228 --> 04:23.248
+This grid shows the restoration from each of the sixty four heads, at
+
+04:23.248 --> 04:25.638
+the final position, for the colour questions.
+
+04:26.363 --> 04:29.413
+A single head restores sixty four percent on its own.
+
+04:29.863 --> 04:33.413
+It sits in the seventh layer, which is labelled layer six here,
+
+04:33.543 --> 04:35.433
+because the labels count from zero.
+
+04:36.123 --> 04:38.613
+One head does most of the work of carrying the colour.
+
+04:39.215 --> 04:41.955
+When we trained the same kind of model again from different random
+
+04:41.955 --> 04:46.315
+starting weights, a different single head did this job, but always in
+
+04:46.315 --> 04:47.525
+the same late layers.
+
+04:50.663 --> 04:52.053
+Now for a mistake we made.
+
+04:52.635 --> 04:56.735
+In our first analysis, we patched every position at once, and found
+
+04:56.735 --> 04:59.995
+that the very first layer of the model restored about eighty nine
+
+04:59.995 --> 05:01.425
+percent of the answer.
+
+05:01.955 --> 05:03.345
+It looked like the key circuit.
+
+05:03.972 --> 05:07.812
+But patching every position at once also copies in the swapped word
+
+05:07.812 --> 05:08.342
+itself.
+
+05:08.992 --> 05:10.742
+Of course the answer comes back:
+
+05:10.952 --> 05:12.982
+we had simply put Mia back into the prompt.
+
+05:14.003 --> 05:17.343
+When we patched only at the swapped word, the first layer restored
+
+05:17.343 --> 05:18.653
+ninety four percent.
+
+05:19.218 --> 05:22.718
+But when we patched only at the final position, it restored just
+
+05:22.718 --> 05:23.628
+eleven percent.
+
+05:24.305 --> 05:26.575
+So the first layer does not do any reasoning.
+
+05:27.145 --> 05:30.535
+It mostly just passes each word along to the rest of the model.
+
+05:33.577 --> 05:35.167
+That mistake taught us some rules.
+
+05:35.805 --> 05:39.805
+First, patch at specific positions, either the swapped word or the
+
+05:39.805 --> 05:42.515
+final position, and never everywhere at once.
+
+05:43.110 --> 05:46.950
+Second, only compare prompts with the same number of tokens, so that
+
+05:46.950 --> 05:48.280
+positions line up.
+
+05:48.610 --> 05:51.650
+Some of our original pairs had different lengths, which quietly
+
+05:51.650 --> 05:53.160
+misaligned the comparison.
+
+05:54.042 --> 05:57.602
+And third, show that a part matters by restoring it, not just by
+
+05:57.602 --> 05:58.692
+looking at what it does.
+
+06:01.735 --> 06:02.465
+To sum up.
+
+06:02.535 --> 06:06.895
+Activation patching runs a corrupted prompt, copies in one internal
+
+06:06.895 --> 06:10.415
+state from the clean run, and checks whether the right answer comes
+
+06:10.415 --> 06:10.945
+back.
+
+06:11.515 --> 06:15.435
+In our story model, pronoun information moves to the answer gradually,
+
+06:15.435 --> 06:16.885
+through the middle layers.
+
+06:17.562 --> 06:21.862
+Colour information arrives only in the last layer or two, carried by a
+
+06:21.862 --> 06:25.562
+single head, which helps explain why the model is weak at colour
+
+06:25.562 --> 06:26.192
+questions.
+
+06:26.915 --> 06:30.595
+And patching everything at once misled us, so we now patch specific
+
+06:30.595 --> 06:33.165
+positions, on carefully matched pairs.

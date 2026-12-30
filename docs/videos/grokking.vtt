@@ -1,0 +1,391 @@
+WEBVTT
+
+00:01.500 --> 00:04.880
+Sometimes a model that seems to have only memorised its training
+
+00:04.880 --> 00:08.970
+examples suddenly starts to understand the rule behind them.
+
+00:09.403 --> 00:11.233
+Researchers call this grokking.
+
+00:11.663 --> 00:15.483
+In this video, we watch it happen in a tiny model that we trained, and
+
+00:15.483 --> 00:17.353
+we look inside to see what changed.
+
+00:20.367 --> 00:22.857
+Imagine two students preparing for a maths test.
+
+00:23.470 --> 00:27.410
+The first student, student A, memorises the answers to every practice
+
+00:27.410 --> 00:28.080
+question.
+
+00:28.727 --> 00:30.997
+Student B learns the method for solving them.
+
+00:31.510 --> 00:34.280
+On the practice questions, both get everything right.
+
+00:34.590 --> 00:35.740
+You cannot tell them apart.
+
+00:36.762 --> 00:40.642
+But on new questions, student A fails, while student B still gets them
+
+00:40.642 --> 00:41.152
+right.
+
+00:41.602 --> 00:44.152
+New questions are the real test of understanding.
+
+00:46.793 --> 00:50.293
+Our model's task is a kind of arithmetic that you already know from
+
+00:50.293 --> 00:50.703
+clocks.
+
+00:51.432 --> 00:55.072
+If it is nine o'clock and you add five hours, you do not get fourteen
+
+00:55.072 --> 00:55.942
+o'clock.
+
+00:56.292 --> 00:59.202
+You go round the clock face, and land on two o'clock.
+
+00:59.719 --> 01:02.369
+When you pass twelve, you wrap around and start again.
+
+01:02.886 --> 01:06.626
+Our task works the same way, but with ninety seven positions instead
+
+01:06.626 --> 01:07.296
+of twelve.
+
+01:07.846 --> 01:11.176
+For example, forty five plus seventy one is one hundred and sixteen.
+
+01:12.602 --> 01:15.232
+That is past ninety seven, so we wrap around:
+
+01:16.262 --> 01:18.732
+one hundred and sixteen minus ninety seven is nineteen.
+
+01:19.459 --> 01:23.019
+The model is shown forty five plus seventy one, and has to answer
+
+01:23.019 --> 01:23.609
+nineteen.
+
+01:26.668 --> 01:28.098
+How many questions are there?
+
+01:28.640 --> 01:32.500
+Each of the two numbers can be anything from zero to ninety six, so
+
+01:32.500 --> 01:35.760
+there are ninety seven times ninety seven, which is nine thousand four
+
+01:35.760 --> 01:38.630
+hundred and nine possible questions.
+
+01:39.273 --> 01:42.783
+We show the model only thirty five percent of them during training.
+
+01:43.353 --> 01:46.833
+The other sixty five percent are kept hidden, and used as new
+
+01:46.833 --> 01:48.203
+questions to test it.
+
+01:48.669 --> 01:49.759
+The model is tiny:
+
+01:50.029 --> 01:51.119
+just two layers.
+
+01:51.689 --> 01:54.009
+Each number is stored inside it as a list of one hundred and twenty
+
+01:54.009 --> 01:57.239
+eight values, which the model learns.
+
+02:00.230 --> 02:02.140
+Here is what happens during training.
+
+02:02.710 --> 02:06.590
+The gold line is accuracy on the practice questions, and the blue line
+
+02:06.590 --> 02:08.420
+is accuracy on the new questions.
+
+02:09.114 --> 02:12.754
+Very quickly, by step two hundred, the model gets every practice
+
+02:12.754 --> 02:13.764
+question right.
+
+02:14.286 --> 02:17.436
+But on new questions, it gets only about a quarter right.
+
+02:17.946 --> 02:21.486
+Like student A, it has memorised the practice set without learning the
+
+02:21.486 --> 02:21.896
+rule.
+
+02:22.445 --> 02:25.485
+If we stopped training here, we would conclude that the model cannot
+
+02:25.485 --> 02:26.815
+learn clock arithmetic.
+
+02:30.117 --> 02:31.127
+But we kept training.
+
+02:31.833 --> 02:34.103
+There is a brief wobble around step six hundred.
+
+02:34.493 --> 02:36.343
+Then something remarkable happens.
+
+02:36.941 --> 02:40.801
+Between step six hundred and step one thousand, accuracy on new
+
+02:40.801 --> 02:43.811
+questions shoots up to almost one hundred percent.
+
+02:44.481 --> 02:48.181
+By step one thousand four hundred, the model answers every one of the
+
+02:48.181 --> 02:49.451
+new questions correctly.
+
+02:50.122 --> 02:54.222
+Without seeing a single extra example, it now answers questions it has
+
+02:54.222 --> 02:55.012
+never seen.
+
+02:55.822 --> 02:58.252
+This sudden jump is what we call grokking.
+
+03:01.251 --> 03:03.061
+So what changed inside the model?
+
+03:03.671 --> 03:06.211
+Remember that each number is stored as a list of one hundred and
+
+03:06.211 --> 03:08.381
+twenty eight values.
+
+03:08.928 --> 03:12.388
+We can look for patterns in how the ninety seven numbers are arranged
+
+03:12.388 --> 03:13.878
+relative to each other.
+
+03:14.313 --> 03:18.243
+Here are all ninety seven numbers, at each saved stage of training,
+
+03:18.613 --> 03:21.943
+viewed from one particular angle that we will explain in a moment.
+
+03:22.373 --> 03:24.623
+At the start, they are a random cloud.
+
+03:25.330 --> 03:29.730
+By step one thousand, exactly when accuracy jumps, the numbers have
+
+03:29.730 --> 03:31.560
+arranged themselves into a circle.
+
+03:32.123 --> 03:34.113
+And the circle stays for the rest of training.
+
+03:34.603 --> 03:36.693
+The model has built itself a clock face.
+
+03:37.674 --> 03:41.854
+The accuracy chart shows two brief dips later on, around steps three
+
+03:41.854 --> 03:44.304
+thousand four hundred and six thousand four hundred.
+
+03:45.065 --> 03:48.985
+Accuracy on the practice questions dips at the same moments, so these
+
+03:48.985 --> 03:51.435
+are short bursts of unstable training.
+
+03:51.985 --> 03:54.295
+The model recovers within a few hundred steps.
+
+03:56.909 --> 03:58.939
+Why would a circle help with clock arithmetic?
+
+03:59.756 --> 04:02.506
+Look at the numbers zero, one, two and three.
+
+04:03.096 --> 04:06.406
+Each step of plus one moves the same distance around the circle.
+
+04:07.256 --> 04:11.076
+In this view, every plus one is a turn of eleven steps, out of ninety
+
+04:11.076 --> 04:13.126
+seven steps in a full circle.
+
+04:13.676 --> 04:16.986
+That means adding two numbers is the same as adding two turns:
+
+04:17.636 --> 04:20.346
+turn by the first number, then turn by the second.
+
+04:20.875 --> 04:24.825
+And going past ninety seven simply means going round the circle again.
+
+04:25.215 --> 04:26.905
+The wrap-around comes for free.
+
+04:29.912 --> 04:32.482
+In fact, the model does not use just one circle.
+
+04:33.012 --> 04:35.642
+It uses several, each turning at a different speed.
+
+04:36.279 --> 04:40.109
+A speed of one means going round once over all ninety seven numbers.
+
+04:40.679 --> 04:43.389
+A speed of eleven means going round eleven times.
+
+04:43.839 --> 04:45.169
+We call these speeds frequencies.
+
+04:46.080 --> 04:49.040
+Here is how much of the numbers' storage is taken up by each
+
+04:49.040 --> 04:50.710
+frequency, over training.
+
+04:51.340 --> 04:54.470
+At the start, it is spread evenly, with no pattern.
+
+04:55.071 --> 04:57.861
+As training goes on, five frequencies take over:
+
+04:58.251 --> 05:01.341
+eleven, eighteen, nineteen, twenty two, and thirty six.
+
+05:02.120 --> 05:05.520
+Together, these five frequencies go from about twelve percent of the
+
+05:05.520 --> 05:08.970
+storage at the start, to about sixty percent by the end.
+
+05:11.889 --> 05:13.919
+Is the model really using these circles?
+
+05:14.429 --> 05:17.359
+We can test it directly, by editing the stored numbers.
+
+05:17.936 --> 05:21.216
+With everything intact, the model answers all of the new questions
+
+05:21.216 --> 05:21.926
+correctly.
+
+05:22.596 --> 05:25.996
+If we remove just the five main frequencies from how the numbers are
+
+05:25.996 --> 05:30.036
+stored, accuracy collapses to under two percent, which is about the
+
+05:30.036 --> 05:30.966
+same as guessing.
+
+05:31.629 --> 05:35.879
+If instead we remove five random frequencies, nothing changes at all.
+
+05:36.353 --> 05:39.813
+And if we remove everything except eight key frequencies, out of forty
+
+05:39.813 --> 05:43.463
+eight, the model still gets almost every new question right.
+
+05:44.173 --> 05:46.043
+Those few circles are the solution.
+
+05:49.189 --> 05:53.119
+Why does the understanding appear so suddenly, after memorising first?
+
+05:53.721 --> 05:56.291
+We do not fully know, but our data gives a clue.
+
+05:56.866 --> 06:00.726
+The dashed green line shows how much of the storage the five main
+
+06:00.726 --> 06:02.096
+frequencies take up.
+
+06:02.529 --> 06:05.889
+It was already growing during the memorisation phase, from about
+
+06:05.889 --> 06:10.209
+twenty one percent at step two hundred to about thirty one percent at
+
+06:10.209 --> 06:13.819
+step eight hundred, before accuracy on new questions jumped.
+
+06:14.421 --> 06:18.001
+During training we also applied a strong pull towards keeping the
+
+06:18.001 --> 06:20.691
+model's values small, called weight decay.
+
+06:21.421 --> 06:25.061
+Researchers think this pull gradually favours the compact, general
+
+06:25.061 --> 06:29.091
+rule over a bulky memorised list, until the rule takes over.
+
+06:32.120 --> 06:32.830
+To sum up.
+
+06:33.020 --> 06:36.340
+We trained a tiny model on clock arithmetic with ninety seven
+
+06:36.340 --> 06:40.370
+positions, showing it only thirty five percent of the questions.
+
+06:41.089 --> 06:44.749
+By step two hundred, it had memorised them, but it failed on new
+
+06:44.749 --> 06:45.339
+questions.
+
+06:46.048 --> 06:49.708
+Then, between steps six hundred and one thousand, it suddenly started
+
+06:49.708 --> 06:51.178
+getting new questions right.
+
+06:51.628 --> 06:52.558
+That is grokking.
+
+06:53.119 --> 06:56.899
+Inside, the numbers arranged themselves on circles, so that adding
+
+06:56.899 --> 06:59.429
+numbers became turning around a clock face.
+
+07:00.019 --> 07:03.519
+And removing just five of forty eight frequencies breaks it, while
+
+07:03.519 --> 07:05.829
+keeping only eight is enough to make it work.

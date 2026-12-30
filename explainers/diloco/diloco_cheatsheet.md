@@ -1,0 +1,148 @@
+# Two ways to train: ordinary training vs DiLoCo — cheat sheet
+
+Explainer video for §9 of the site (https://seshuthota.github.io/tiny-llm/). Narration: `explainers/diloco/narration.py`; scenes: `explainers/diloco/remotion/src/Video.tsx`.
+
+## Key numbers and sources
+
+- Data: `scripts/videos/data/extension.json` (`track2` = the earlier DiLoCo cloud run; `runs/local-24m-py20-s42` = ordinary training on one GPU).
+- DiLoCo settings: 8 workers, 50 inner steps per round, 55 rounds, outer learning rate 0.7, outer momentum 0.9, 16384 tokens per step, 6553600 tokens per round.
+- Steps in a row: ordinary AdamW 21973; each DiLoCo worker 2750 (= 55 × 50); shared-model updates 55.
+- Copying threshold 0.3 passed at about 36M tokens (new runs) vs about 229M (DiLoCo run).
+- Loss on textbook-style text: about 3.9 vs 5.5 at ~30M tokens; about 3.0 vs 3.25 at the end.
+- Caveat (said in the video): three things differed at once — method, step-size schedule (DiLoCo decayed, new runs constant), and text preparation/order. The "fewer sequential steps" explanation is a likely reason, not yet tested.
+- The loss landscape and worker paths are a toy 2-D function, labelled "illustration".
+
+## Spoken script
+
+
+### 1 · Same model, different timing
+
+In the video about Python code, two sets of runs of the same model, on the same mix of text, learned to copy at very different times.
+
+The new runs passed our copying threshold after about thirty six million tokens. Our earlier cloud run needed about two hundred and twenty nine million.
+
+In this video, we look at what was different: the way the model was trained.
+
+
+### 2 · What training means
+
+First, what does training actually mean?
+
+A model is a huge collection of numbers, called weights. Ours has twenty four million of them. At the start, they are random, so the model's guesses are terrible.
+
+We measure how bad the guesses are with a single number, called the loss. Lower is better. You can picture all possible settings of the weights as a landscape, where height is the loss, and the goal is to get as low as possible.
+
+Training repeats one simple step. Show the model a batch of text, work out which direction is downhill for every weight, and take a small step that way.
+
+Then do it again, many thousands of times. This picture is only an illustration: the real landscape has twenty four million directions, not two.
+
+
+### 3 · Ordinary training
+
+The simplest way to train is on a single machine.
+
+For our new runs, one graphics card processed a batch of about sixteen thousand tokens at each step.
+
+To get through three hundred and sixty million tokens of text, it took about twenty two thousand steps, one after another.
+
+Each step starts exactly where the previous one ended, so every step builds on all the steps before it.
+
+
+### 4 · Why our cloud run was different
+
+Our earlier run was trained differently, because of the computers we had.
+
+We had eight cheap cloud machines with ordinary processors, and no graphics cards.
+
+The usual way to split training across machines needs them to share their results after every single step. Over slow network links, the machines would spend most of their time waiting.
+
+So we used a method called DiLoCo, which stands for distributed low communication training. It is designed for exactly this situation: share rarely, and train separately in between.
+
+
+### 5 · How DiLoCo works
+
+DiLoCo works in rounds.
+
+At the start of each round, all eight workers receive a copy of the same shared model.
+
+Each worker then trains its own copy on its own share of the text, taking fifty ordinary steps, without talking to anyone.
+
+Because each worker sees different text, the eight copies drift apart a little.
+
+At the end of the round, each worker sends back how far its copy moved.
+
+A coordinator averages these eight moves into a single move, and applies it to the shared model. It also adds a little momentum, which means it keeps part of the direction from earlier rounds, like a rolling ball.
+
+Then the next round starts from the new shared model, and the whole process repeats.
+
+
+### 6 · Counting the steps
+
+Let's count. One round covers eight workers, times fifty steps, times about sixteen thousand tokens, which is about six and a half million tokens.
+
+Fifty five rounds add up to the same three hundred and sixty million tokens as ordinary training.
+
+But look at the number of steps. Ordinary training took about twenty two thousand steps in a row.
+
+Each DiLoCo worker took only two thousand seven hundred and fifty steps over the whole run.
+
+And the shared model itself was updated just fifty five times.
+
+
+### 7 · How the two compared
+
+So how did the two methods compare? On the left is the loss on textbook-style text, over the course of training.
+
+After about thirty million tokens, ordinary training had already reached a loss of about three point nine, while the DiLoCo run was still at about five point five.
+
+By the end, ordinary training was at about three point zero, and DiLoCo at about three point two five. Ordinary training was ahead the whole way.
+
+On the right is our copying score. Ordinary training starts copying almost straight away, while the DiLoCo run only gets going after about one hundred and thirty million tokens.
+
+
+### 8 · A likely reason
+
+Why would DiLoCo be so much slower here? We have a likely explanation, though we have not tested it directly.
+
+Learning builds step on step. Each step improves on where the previous one left off.
+
+When eight workers each take fifty steps and their moves are averaged, the result behaves more like one careful step in an averaged direction than like eight times as many steps.
+
+So the DiLoCo run had far fewer steps in a row to build on: two thousand seven hundred and fifty per worker, against twenty two thousand for ordinary training.
+
+
+### 9 · An honest caveat
+
+But we have to be careful, because three things differed between these runs, not just one.
+
+The first is the training method itself: DiLoCo with eight workers, against ordinary training on one machine.
+
+The second is the step size. The DiLoCo run made its steps gradually smaller over training, while the new runs kept the step size constant.
+
+The third is the text itself. Both used the same sources in the same mix, but prepared separately, so the model saw them in a different order.
+
+So we cannot yet say how much each of these mattered. Separating them would take more runs, each changing just one thing at a time.
+
+
+### 10 · The broader lesson
+
+There is a broader lesson here, for anyone who studies how abilities appear during training.
+
+It is tempting to say that a model learns to copy after a certain amount of text.
+
+But the same model, reading the same mix of text, started copying after about thirty six million tokens in one setup, and about two hundred and twenty nine million in another.
+
+So when a skill appears depends on how the model is trained, not only on the model and the data it reads.
+
+
+### 11 · Summary
+
+To sum up. Training means taking many small steps downhill on the loss.
+
+Ordinary training on one machine took about twenty two thousand steps in a row.
+
+DiLoCo lets slow-connected machines train together, by training separately and averaging their moves every fifty steps.
+
+In our runs, ordinary training learned faster, and started copying about six times sooner.
+
+But three things differed at once, so the exact cause is still an open question.

@@ -51,4 +51,27 @@
 
 ## Status (2026-12-30)
 
-Videos 1–6 are made (`scripts/videos/<name>.py`, output in `docs/videos/`) and embedded in the site sections above; video 6 is `stories.py`. Video 7 is not made. Voice: `af_heart` at 0.9; change `VOICE` in `scripts/videos/common.py` and re-run a script to re-voice it (speech is cached per voice).
+Videos 1–6 were first made with matplotlib (`scripts/videos/<name>.py`), then remade with the
+[explainer-video](https://github.com/manoletre/explainer-video) skill (Remotion, light theme). The Remotion
+versions are the ones on the site (`docs/videos/`, 720p web copies); video 7 is not made.
+
+| video | folder | length |
+|---|---|---|
+| 1 · induction head | `explainers/induction-head/` | 7.6 min |
+| 2 · Python and copying | `explainers/python-copying/` | 6.8 min |
+| 3 · DiLoCo | `explainers/diloco/` | 6.6 min |
+| 4 · grokking | `explainers/grokking/` | 7.1 min |
+| 5 · activation patching | `explainers/patching/` | 6.6 min |
+| 6 · stories | `explainers/stories/` | 6.5 min |
+
+Each folder has `narration.py` (script; brackets mark animation spans), `remotion/src/Video.tsx` (scenes),
+`remotion/src/data.json` (a copy of the matching `scripts/videos/data/*.json`) and `<name>_cheatsheet.md`.
+Shared helpers: `explainers/_shared/common.tsx`. Audio, node_modules and full-size MP4s are not committed.
+
+To rebuild one: `~/.cache/explainer-video/venv/bin/python <skill>/scripts/make_narration.py explainers/<name>/narration.py`
+(voice; call the venv python directly), then `python3 <skill>/scripts/remotion.py check explainers/<name>` and
+`... render explainers/<name>`. Voice: `af_heart`; change `VOICE` in a `narration.py` and re-run to re-voice.
+
+Corrections made while remaking: the patching video no longer says patching at the name restores the answer
+"at every layer" (it falls from 1.0 to 0.01 by layer 7), and the stories video no longer says coherence and
+creativity have the biggest gaps (consistency is as far behind as coherence).

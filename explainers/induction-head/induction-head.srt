@@ -1,0 +1,584 @@
+1
+00:00:01,500 --> 00:00:04,620
+This video explains one of the first tricks that a language model
+
+2
+00:00:04,620 --> 00:00:05,470
+learns:
+
+3
+00:00:05,520 --> 00:00:07,490
+copying from earlier in the text.
+
+4
+00:00:08,080 --> 00:00:11,200
+Researchers call the part of the model that does this an induction
+
+5
+00:00:11,200 --> 00:00:11,970
+head.
+
+6
+00:00:12,820 --> 00:00:16,790
+We will build up the idea step by step, starting from the very basics,
+
+7
+00:00:17,160 --> 00:00:20,980
+and then look inside a real model that we trained, to watch this part
+
+8
+00:00:20,980 --> 00:00:21,450
+appear.
+
+9
+00:00:24,067 --> 00:00:26,637
+First, what does a language model actually do?
+
+10
+00:00:27,648 --> 00:00:30,438
+It reads some text, and guesses what comes next.
+
+11
+00:00:30,808 --> 00:00:32,838
+That is the only thing it is trained to do.
+
+12
+00:00:33,332 --> 00:00:35,962
+Here is a real example from our small model.
+
+13
+00:00:36,452 --> 00:00:40,292
+Given the words, yesterday I walked my dog to the, it gives every
+
+14
+00:00:40,292 --> 00:00:42,042
+possible next word a probability.
+
+15
+00:00:42,856 --> 00:00:46,756
+Park gets the highest probability, followed by beach, forest, and
+
+16
+00:00:46,756 --> 00:00:47,266
+house.
+
+17
+00:00:47,816 --> 00:00:49,706
+Unlikely words get almost nothing.
+
+18
+00:00:50,225 --> 00:00:53,925
+During training, the model sees hundreds of millions of examples like
+
+19
+00:00:53,925 --> 00:00:58,225
+this, and after each one it is nudged, very slightly, towards better
+
+20
+00:00:58,225 --> 00:00:58,835
+guesses.
+
+21
+00:01:01,514 --> 00:01:03,864
+Next, the model does not read whole words.
+
+22
+00:01:04,467 --> 00:01:06,877
+It reads small pieces of text called tokens.
+
+23
+00:01:07,807 --> 00:01:11,347
+Common words are usually a single token, while rare words are split
+
+24
+00:01:11,347 --> 00:01:12,497
+into several pieces.
+
+25
+00:01:13,180 --> 00:01:16,850
+Here is a test sentence, split exactly the way our model sees it.
+
+26
+00:01:17,285 --> 00:01:19,135
+Notice the dog's name, Fizzlewick.
+
+27
+00:01:19,385 --> 00:01:22,745
+We made this name up, so the model is very unlikely to have seen it
+
+28
+00:01:22,745 --> 00:01:23,495
+during training.
+
+29
+00:01:24,105 --> 00:01:25,815
+It is split into five pieces:
+
+30
+00:01:26,225 --> 00:01:28,635
+F, izz, le, w, and ick.
+
+31
+00:01:29,049 --> 00:01:32,549
+The model has to predict these pieces one at a time, from left to
+
+32
+00:01:32,549 --> 00:01:33,039
+right.
+
+33
+00:01:35,560 --> 00:01:36,750
+Now here is the puzzle.
+
+34
+00:01:37,804 --> 00:01:40,924
+The first time the name appears, the model cannot know how it
+
+35
+00:01:40,924 --> 00:01:41,574
+continues.
+
+36
+00:01:42,204 --> 00:01:45,784
+After the letter F, it gives the correct next piece a chance of less
+
+37
+00:01:45,784 --> 00:01:47,094
+than one in a thousand.
+
+38
+00:01:47,504 --> 00:01:48,774
+That piece is izz.
+
+39
+00:01:49,355 --> 00:01:53,315
+But the second time, after the words, I took F, it gives izz a chance
+
+40
+00:01:53,315 --> 00:01:55,045
+of ninety four percent.
+
+41
+00:01:55,215 --> 00:01:59,015
+The other pieces of the name jump too, to between seventy two and
+
+42
+00:01:59,015 --> 00:02:00,125
+ninety nine percent.
+
+43
+00:02:00,756 --> 00:02:02,786
+So the model has learned something useful:
+
+44
+00:02:03,216 --> 00:02:05,326
+a name that appeared earlier can be copied.
+
+45
+00:02:06,176 --> 00:02:08,106
+The question is, how does it do that?
+
+46
+00:02:10,589 --> 00:02:13,639
+To answer that, we need one more idea, called attention.
+
+47
+00:02:14,396 --> 00:02:17,836
+When the model works out its guess at one position, it is allowed to
+
+48
+00:02:17,836 --> 00:02:21,836
+look back at all of the earlier tokens, and decide how much each of
+
+49
+00:02:21,836 --> 00:02:23,166
+them matters right now.
+
+50
+00:02:23,621 --> 00:02:27,051
+You can picture this as arrows pointing back from the current token.
+
+51
+00:02:27,601 --> 00:02:29,531
+A thicker arrow means more attention.
+
+52
+00:02:30,201 --> 00:02:33,921
+The model has many separate attention units, called heads, working
+
+53
+00:02:33,921 --> 00:02:37,971
+side by side, and each head learns its own habit of where to look.
+
+54
+00:02:38,441 --> 00:02:42,081
+Our model has ten layers with eight heads in each, so eighty heads in
+
+55
+00:02:42,081 --> 00:02:42,531
+total.
+
+56
+00:02:45,138 --> 00:02:48,388
+An induction head is a head with one particular habit.
+
+57
+00:02:48,902 --> 00:02:52,242
+At each position, it looks for an earlier place where the current
+
+58
+00:02:52,242 --> 00:02:53,572
+token appeared before.
+
+59
+00:02:54,181 --> 00:02:58,001
+Then, instead of looking at that earlier copy itself, it looks at the
+
+60
+00:02:58,001 --> 00:02:59,951
+token that came right after it.
+
+61
+00:03:00,356 --> 00:03:03,946
+That following token is a very good guess for what comes next now.
+
+62
+00:03:04,636 --> 00:03:05,226
+In short:
+
+63
+00:03:05,636 --> 00:03:09,206
+if A was followed by B before, and A appears again, guess B.
+
+64
+00:03:10,253 --> 00:03:13,753
+Here is the real attention of one head in our model, called layer
+
+65
+00:03:13,753 --> 00:03:17,123
+four, head two, at the second F in our sentence.
+
+66
+00:03:17,773 --> 00:03:21,313
+Ninety five percent of its attention goes to izz, the token that
+
+67
+00:03:21,313 --> 00:03:22,663
+followed the first F.
+
+68
+00:03:23,033 --> 00:03:25,143
+That is exactly the induction rule.
+
+69
+00:03:27,665 --> 00:03:30,415
+But how can we be sure that the model is really copying?
+
+70
+00:03:31,381 --> 00:03:35,021
+With real words, it might partly be using meaning, or common spelling
+
+71
+00:03:35,021 --> 00:03:35,791
+patterns.
+
+72
+00:03:36,161 --> 00:03:38,191
+So researchers use a cleaner test.
+
+73
+00:03:38,772 --> 00:03:42,082
+We take eight random tokens, which make no sense together.
+
+74
+00:03:42,707 --> 00:03:43,877
+Then we repeat them.
+
+75
+00:03:44,227 --> 00:03:47,627
+The first time through, nothing can be predicted, because the tokens
+
+76
+00:03:47,627 --> 00:03:48,497
+are random.
+
+77
+00:03:49,095 --> 00:03:53,115
+But the second time through, every token can be predicted, by copying
+
+78
+00:03:53,115 --> 00:03:54,325
+from the first time.
+
+79
+00:03:54,875 --> 00:03:58,085
+So any success in the second half can only come from copying.
+
+80
+00:04:00,662 --> 00:04:04,202
+Here is what layer four, head two, does with exactly this random
+
+81
+00:04:04,202 --> 00:04:05,032
+sequence.
+
+82
+00:04:05,578 --> 00:04:07,188
+This grid shows its attention.
+
+83
+00:04:07,898 --> 00:04:11,378
+Each row is a position doing the looking, and each column is an
+
+84
+00:04:11,378 --> 00:04:13,308
+earlier position being looked at.
+
+85
+00:04:13,638 --> 00:04:15,388
+Darker squares mean more attention.
+
+86
+00:04:16,083 --> 00:04:20,043
+In the second half, there is a clear diagonal stripe, sitting one step
+
+87
+00:04:20,043 --> 00:04:22,753
+to the right of where the same token appeared before.
+
+88
+00:04:23,323 --> 00:04:25,813
+That stripe is the induction rule in action:
+
+89
+00:04:26,443 --> 00:04:29,733
+each token looks at the token that followed its earlier copy.
+
+90
+00:04:30,407 --> 00:04:33,747
+Where the head has nothing useful to do, much of its attention rests
+
+91
+00:04:33,747 --> 00:04:35,337
+on the very first token.
+
+92
+00:04:35,927 --> 00:04:39,377
+That is a common habit of attention heads, and it is harmless.
+
+93
+00:04:42,123 --> 00:04:44,453
+Now let's watch this head form during training.
+
+94
+00:04:45,355 --> 00:04:48,955
+We saved a copy of the model every thirty million tokens of training
+
+95
+00:04:48,955 --> 00:04:49,545
+text.
+
+96
+00:04:50,155 --> 00:04:54,115
+At the very start, the model is random, and this head shows no pattern
+
+97
+00:04:54,115 --> 00:04:54,785
+at all.
+
+98
+00:04:55,284 --> 00:04:58,554
+After thirty million tokens there is still almost nothing.
+
+99
+00:04:59,069 --> 00:05:02,629
+Then, between thirty and ninety million tokens, the stripe appears
+
+100
+00:05:02,629 --> 00:05:03,559
+quite quickly.
+
+101
+00:05:04,134 --> 00:05:07,324
+After that, it keeps sharpening slowly for the rest of training.
+
+102
+00:05:07,941 --> 00:05:10,451
+On the right, we measure the same thing as a number:
+
+103
+00:05:10,861 --> 00:05:14,331
+the average attention that the head pays to the right earlier token.
+
+104
+00:05:14,901 --> 00:05:18,701
+It rises from about two percent at the start, to forty three percent
+
+105
+00:05:18,701 --> 00:05:22,791
+at sixty million tokens, and to about eighty percent by the end.
+
+106
+00:05:25,310 --> 00:05:26,420
+One honest caveat.
+
+107
+00:05:27,433 --> 00:05:30,643
+Looking at the right place is not the same as copying it perfectly.
+
+108
+00:05:31,533 --> 00:05:35,833
+On random tokens, the model's top guess is correct only about fifteen
+
+109
+00:05:35,833 --> 00:05:39,233
+percent of the time at the end, even though this head looks at the
+
+110
+00:05:39,233 --> 00:05:41,683
+right token about eighty percent of the time.
+
+111
+00:05:42,162 --> 00:05:46,482
+Random tokens are much harder to copy than real words, partly because
+
+112
+00:05:46,482 --> 00:05:50,482
+many of them are rare pieces that the model almost never needs to
+
+113
+00:05:50,482 --> 00:05:50,932
+write.
+
+114
+00:05:51,451 --> 00:05:55,291
+Still, fifteen percent is far above pure chance, which is one in
+
+115
+00:05:55,291 --> 00:05:56,481
+sixteen thousand.
+
+116
+00:05:58,964 --> 00:06:01,874
+So far we have seen that the head looks at the right place.
+
+117
+00:06:02,554 --> 00:06:04,654
+But does the model actually depend on it?
+
+118
+00:06:05,455 --> 00:06:08,345
+To find out, we switch heads off and see what breaks.
+
+119
+00:06:09,055 --> 00:06:12,395
+Switching off means replacing a head's output with its average output,
+
+120
+00:06:12,395 --> 00:06:16,405
+so it can no longer pass along anything about the text in front of it.
+
+121
+00:06:16,835 --> 00:06:19,825
+We switched off the three strongest induction heads together.
+
+122
+00:06:20,386 --> 00:06:24,006
+As a fair comparison, we also switched off three heads chosen at
+
+123
+00:06:24,006 --> 00:06:24,416
+random.
+
+124
+00:06:25,089 --> 00:06:28,749
+With all heads working, the model's top guess for the second copy of
+
+125
+00:06:28,749 --> 00:06:32,739
+random tokens is right about eleven percent of the time in this test.
+
+126
+00:06:33,369 --> 00:06:36,699
+With the three induction heads off, that drops to almost zero.
+
+127
+00:06:37,329 --> 00:06:39,839
+With three random heads off, nothing is lost.
+
+128
+00:06:41,022 --> 00:06:43,112
+Ordinary text tells the same story.
+
+129
+00:06:43,698 --> 00:06:47,448
+Real text also gets easier to predict when a passage repeats.
+
+130
+00:06:48,138 --> 00:06:51,318
+With the three induction heads off, most of that benefit disappears
+
+131
+00:06:51,318 --> 00:06:52,108
+too:
+
+132
+00:06:52,458 --> 00:06:56,038
+between sixty eight and seventy seven percent of it, depending on the
+
+133
+00:06:56,038 --> 00:06:56,808
+kind of text.
+
+134
+00:06:59,446 --> 00:07:00,126
+To sum up.
+
+135
+00:07:00,126 --> 00:07:02,456
+A language model guesses the next token.
+
+136
+00:07:03,103 --> 00:07:07,003
+Attention lets it look back at earlier tokens, and each head develops
+
+137
+00:07:07,003 --> 00:07:08,993
+its own habit of where to look.
+
+138
+00:07:09,448 --> 00:07:12,298
+An induction head has learned one specific habit:
+
+139
+00:07:12,668 --> 00:07:15,848
+find where the current token appeared before, and look at what came
+
+140
+00:07:15,848 --> 00:07:16,398
+next.
+
+141
+00:07:16,967 --> 00:07:20,907
+In our model, this habit forms fairly quickly, between about thirty
+
+142
+00:07:20,907 --> 00:07:23,057
+and ninety million tokens of training.
+
+143
+00:07:23,654 --> 00:07:26,894
+And if we switch off just three of these heads, the model largely
+
+144
+00:07:26,894 --> 00:07:28,884
+loses its ability to copy.
+
+145
+00:07:29,534 --> 00:07:32,534
+Researchers think heads like these are one of the building blocks
+
+146
+00:07:32,534 --> 00:07:36,584
+behind how larger models make use of long passages of text.
+

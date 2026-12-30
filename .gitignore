@@ -31,3 +31,14 @@ results/neuron_atlas.json
 data/prep_*.log
 runs/_views/
 scripts/videos/.cache/
+
+# explainer videos (skill: explainer-video): generated files
+explainers/*/audio/
+explainers/*/remotion/node_modules
+explainers/*/remotion/out/
+explainers/*/remotion/storyboard/
+explainers/*/remotion/public/narration.wav
+explainers/*/remotion/src/timeline.json
+explainers/*/*.mp4
+explainers/*/sync_report.txt
+explainers/*/layout_report.txt

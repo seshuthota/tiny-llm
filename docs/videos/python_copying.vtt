@@ -1,0 +1,382 @@
+WEBVTT
+
+00:01.500 --> 00:05.420
+In the video on induction heads, we saw how a language model learns to
+
+00:05.420 --> 00:09.530
+copy from earlier in the text, using parts called induction heads.
+
+00:10.064 --> 00:14.004
+Our larger model, with twenty four million parameters, copies far
+
+00:14.004 --> 00:17.074
+better than the small models we trained on children's stories.
+
+00:17.753 --> 00:20.503
+That larger model was trained on three kinds of text:
+
+00:21.273 --> 00:25.053
+textbook-style writing, web pages, and computer code written in a
+
+00:25.053 --> 00:26.263
+language called Python.
+
+00:27.273 --> 00:28.703
+So a natural question is:
+
+00:28.853 --> 00:30.883
+was it the code that taught it to copy?
+
+00:34.045 --> 00:35.695
+Here is why that seemed likely.
+
+00:36.252 --> 00:39.342
+Here is a tiny piece of Python, written for this video.
+
+00:39.832 --> 00:41.222
+It adds up a list of prices.
+
+00:41.915 --> 00:44.685
+Notice how the same names come back again and again.
+
+00:45.255 --> 00:49.005
+The word total appears four times, and the word price appears twice.
+
+00:49.690 --> 00:54.010
+To predict code well, a model has to copy names exactly from earlier
+
+00:54.010 --> 00:54.860
+in the text.
+
+00:55.450 --> 00:58.240
+So code should give a model lots of practice at copying.
+
+01:00.830 --> 01:04.930
+The way to test this is to train two groups of models, and change only
+
+01:04.930 --> 01:06.240
+one thing between them.
+
+01:06.685 --> 01:09.275
+Group A is trained on the same mix as before:
+
+01:09.765 --> 01:13.415
+eighty percent ordinary prose, and twenty percent Python code.
+
+01:13.990 --> 01:17.440
+Group B is trained on prose only, with no Python at all.
+
+01:17.903 --> 01:19.613
+Everything else is kept the same:
+
+01:20.043 --> 01:23.903
+the same model size, the same training method, and the same amount of
+
+01:23.903 --> 01:26.673
+text, three hundred and sixty million tokens.
+
+01:27.448 --> 01:30.688
+We trained each group twice, starting from different random weights
+
+01:30.688 --> 01:31.618
+each time.
+
+01:32.108 --> 01:35.888
+That makes four runs in total, and it shows us how much results vary
+
+01:35.888 --> 01:36.978
+just by chance.
+
+01:39.676 --> 01:43.376
+Before any run finished, we wrote down exactly what would count as a
+
+01:43.376 --> 01:43.846
+yes.
+
+01:44.236 --> 01:47.646
+This stops us from moving the goalposts after we see the results.
+
+01:48.304 --> 01:49.114
+Rule one:
+
+01:49.524 --> 01:53.144
+Python makes copying start faster, if the Python group reaches a
+
+01:53.144 --> 01:57.104
+copying threshold at least thirty million tokens sooner, in both of
+
+01:57.104 --> 01:57.694
+its runs.
+
+01:58.340 --> 01:59.130
+Rule two:
+
+01:59.580 --> 02:03.200
+Python makes copying stronger, if the final gap between the two groups
+
+02:03.200 --> 02:06.290
+is bigger than the gap between two runs of the same group.
+
+02:06.797 --> 02:09.127
+If neither rule is met, the answer is no.
+
+02:12.065 --> 02:15.595
+To measure copying on ordinary prose, we use a simple trick.
+
+02:16.106 --> 02:19.616
+We take a passage of real text, and show it to the model twice.
+
+02:20.246 --> 02:23.236
+We then measure how well the model predicts the second copy.
+
+02:23.774 --> 02:27.774
+As a comparison, we also show the model the same words in a shuffled
+
+02:27.774 --> 02:30.744
+order first, and again measure the second half.
+
+02:31.271 --> 02:35.171
+Our copying score is how much easier the second half is after the real
+
+02:35.171 --> 02:37.601
+passage than after the shuffled one.
+
+02:38.064 --> 02:41.484
+The words are the same either way, so any difference can only come
+
+02:41.484 --> 02:43.294
+from copying in the right order.
+
+02:43.824 --> 02:47.544
+The score is measured in a unit called nats, which tracks how much
+
+02:47.544 --> 02:49.194
+less surprised the model is.
+
+02:49.743 --> 02:53.963
+We count a model as having started to copy once its score passes zero
+
+02:53.963 --> 02:54.893
+point three.
+
+02:57.384 --> 02:59.914
+Here are the four runs, side by side.
+
+03:00.284 --> 03:03.864
+Blue lines are the Python group, and green lines are the group with no
+
+03:03.864 --> 03:04.374
+Python.
+
+03:05.052 --> 03:06.982
+At first, none of them copy at all.
+
+03:07.515 --> 03:12.215
+Then, at almost exactly the same moment, all four start to copy, and
+
+03:12.215 --> 03:14.565
+they keep improving together for the rest of training.
+
+03:15.226 --> 03:17.656
+The dots show where each run crossed the threshold:
+
+03:18.226 --> 03:21.866
+between about thirty five and thirty nine million tokens, for both
+
+03:21.866 --> 03:22.476
+groups.
+
+03:25.565 --> 03:26.935
+So, what do the rules say?
+
+03:27.894 --> 03:31.394
+For rule one, the Python group was one point three million tokens
+
+03:31.394 --> 03:35.794
+slower in the first pair of runs, and three point seven million tokens
+
+03:35.794 --> 03:37.144
+faster in the second.
+
+03:37.594 --> 03:40.524
+We needed thirty million tokens faster, in both.
+
+03:40.874 --> 03:42.164
+So rule one fails.
+
+03:42.837 --> 03:45.627
+For rule two, we compare the final copying scores.
+
+03:46.137 --> 03:47.287
+They are nearly identical.
+
+03:47.988 --> 03:51.928
+The gap between the two groups is just zero point zero two, which is
+
+03:51.928 --> 03:54.878
+smaller than the gap between two runs of the same group.
+
+03:55.368 --> 03:56.958
+So rule two fails too.
+
+03:57.869 --> 03:58.919
+The answer is no.
+
+03:59.449 --> 04:02.579
+Python code neither speeds up nor strengthens copying in prose.
+
+04:05.776 --> 04:09.376
+We can also look inside each model, using the test from the induction
+
+04:09.376 --> 04:10.306
+head video:
+
+04:10.736 --> 04:14.146
+switch off the strongest copying heads, and see what breaks.
+
+04:14.788 --> 04:18.328
+In every one of the four runs, switching off just three heads removes
+
+04:18.328 --> 04:22.168
+most of the copying, between fifty seven and ninety one percent
+
+04:22.168 --> 04:24.718
+depending on the run and the kind of text.
+
+04:25.528 --> 04:28.578
+Switching off three random heads changes almost nothing.
+
+04:29.112 --> 04:32.372
+So a model that has never seen any code builds the same kind of
+
+04:32.372 --> 04:33.282
+copying circuit.
+
+04:33.932 --> 04:37.812
+Interestingly, where the circuit ends up, in layer four or in layers
+
+04:37.812 --> 04:41.932
+six and seven, depends on the random starting weights, not on whether
+
+04:41.932 --> 04:43.702
+Python was in the training text.
+
+04:46.332 --> 04:48.202
+So does Python make any difference at all?
+
+04:49.052 --> 04:50.242
+Yes, for code itself.
+
+04:50.929 --> 04:53.879
+We asked each model to finish a short Python function.
+
+04:54.349 --> 04:58.249
+The model trained without Python simply writes three backticks, the
+
+04:58.249 --> 05:01.639
+symbol that ends a block of code in a web page, and stops.
+
+05:02.288 --> 05:05.498
+The model trained with Python writes something that looks like code.
+
+05:06.137 --> 05:09.497
+About a quarter of the Python group's answers are valid Python that a
+
+05:09.497 --> 05:10.647
+computer can read.
+
+05:11.157 --> 05:13.467
+For the group without Python, it is zero.
+
+05:14.061 --> 05:16.011
+But valid is not the same as correct.
+
+05:16.661 --> 05:20.051
+This function, for example, does not actually reverse anything.
+
+05:20.501 --> 05:24.181
+These are small models, and their code is mostly nonsense in the right
+
+05:24.181 --> 05:24.711
+shape.
+
+05:27.313 --> 05:28.963
+There is one more small difference.
+
+05:29.584 --> 05:33.424
+On the test with repeated random tokens, the Python group copies
+
+05:33.424 --> 05:35.414
+slightly better in both of its runs.
+
+05:36.036 --> 05:39.236
+But with only two runs per group, this is a hint worth testing
+
+05:39.236 --> 05:41.986
+further, not a result we can rely on.
+
+05:44.445 --> 05:47.985
+The biggest surprise came from comparing these runs with our earlier
+
+05:47.985 --> 05:48.855
+cloud run.
+
+05:49.361 --> 05:53.781
+That run used exactly the same model, and exactly the same mix of text
+
+05:53.781 --> 05:55.411
+with twenty percent Python.
+
+05:56.061 --> 05:57.191
+Here it is in grey.
+
+05:57.721 --> 06:01.181
+It did not pass the copying threshold until about two hundred and
+
+06:01.181 --> 06:02.391
+twenty nine million tokens.
+
+06:03.130 --> 06:07.170
+The new runs passed it after about thirty six million tokens, roughly
+
+06:07.170 --> 06:08.380
+six times sooner.
+
+06:09.370 --> 06:12.870
+What changed was how the model was trained, along with the order in
+
+06:12.870 --> 06:13.940
+which it saw the text.
+
+06:14.410 --> 06:17.980
+How it was trained is the subject of the video on DiLoCo.
+
+06:20.494 --> 06:21.264
+To sum up.
+
+06:21.911 --> 06:25.471
+We guessed that code, with all its repeated names, teaches a model to
+
+06:25.471 --> 06:25.901
+copy.
+
+06:26.571 --> 06:30.571
+We tested it fairly, with and without Python, two runs each, and wrote
+
+06:30.571 --> 06:31.841
+the rules down first.
+
+06:32.459 --> 06:36.739
+Both groups started copying at the same time, just as strongly, using
+
+06:36.739 --> 06:38.409
+the same kind of three-head circuit.
+
+06:38.975 --> 06:42.485
+Python does teach a model to write Python, at least a little.
+
+06:42.931 --> 06:45.701
+But the much bigger difference came from how the model was trained,
+
+06:46.011 --> 06:47.141
+not from what it read.

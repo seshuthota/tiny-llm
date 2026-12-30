@@ -1,0 +1,488 @@
+1
+00:00:01,500 --> 00:00:05,800
+In the video about Python code, two sets of runs of the same model, on
+
+2
+00:00:05,800 --> 00:00:09,370
+the same mix of text, learned to copy at very different times.
+
+3
+00:00:09,979 --> 00:00:13,459
+The new runs passed our copying threshold after about thirty six
+
+4
+00:00:13,459 --> 00:00:14,649
+million tokens.
+
+5
+00:00:15,419 --> 00:00:17,639
+Our earlier cloud run needed about two hundred and twenty nine
+
+6
+00:00:17,639 --> 00:00:19,209
+million.
+
+7
+00:00:19,674 --> 00:00:21,744
+In this video, we look at what was different:
+
+8
+00:00:21,994 --> 00:00:23,524
+the way the model was trained.
+
+9
+00:00:26,542 --> 00:00:28,612
+First, what does training actually mean?
+
+10
+00:00:29,497 --> 00:00:32,587
+A model is a huge collection of numbers, called weights.
+
+11
+00:00:33,197 --> 00:00:35,227
+Ours has twenty four million of them.
+
+12
+00:00:35,577 --> 00:00:38,887
+At the start, they are random, so the model's guesses are terrible.
+
+13
+00:00:39,554 --> 00:00:42,734
+We measure how bad the guesses are with a single number, called the
+
+14
+00:00:42,734 --> 00:00:43,204
+loss.
+
+15
+00:00:43,794 --> 00:00:44,784
+Lower is better.
+
+16
+00:00:45,294 --> 00:00:48,354
+You can picture all possible settings of the weights as a landscape,
+
+17
+00:00:48,354 --> 00:00:52,644
+where height is the loss, and the goal is to get as low as possible.
+
+18
+00:00:53,366 --> 00:00:55,496
+Training repeats one simple step.
+
+19
+00:00:55,866 --> 00:00:59,346
+Show the model a batch of text, work out which direction is downhill
+
+20
+00:00:59,346 --> 00:01:02,476
+for every weight, and take a small step that way.
+
+21
+00:01:02,997 --> 00:01:05,547
+Then do it again, many thousands of times.
+
+22
+00:01:06,397 --> 00:01:08,327
+This picture is only an illustration:
+
+23
+00:01:08,977 --> 00:01:12,627
+the real landscape has twenty four million directions, not two.
+
+24
+00:01:15,162 --> 00:01:17,932
+The simplest way to train is on a single machine.
+
+25
+00:01:18,521 --> 00:01:22,201
+For our new runs, one graphics card processed a batch of about sixteen
+
+26
+00:01:22,201 --> 00:01:24,431
+thousand tokens at each step.
+
+27
+00:01:24,909 --> 00:01:28,769
+To get through three hundred and sixty million tokens of text, it took
+
+28
+00:01:28,769 --> 00:01:32,199
+about twenty two thousand steps, one after another.
+
+29
+00:01:32,662 --> 00:01:36,542
+Each step starts exactly where the previous one ended, so every step
+
+30
+00:01:36,542 --> 00:01:38,532
+builds on all the steps before it.
+
+31
+00:01:40,943 --> 00:01:44,363
+Our earlier run was trained differently, because of the computers we
+
+32
+00:01:44,363 --> 00:01:44,853
+had.
+
+33
+00:01:45,347 --> 00:01:49,107
+We had eight cheap cloud machines with ordinary processors, and no
+
+34
+00:01:49,107 --> 00:01:50,097
+graphics cards.
+
+35
+00:01:50,690 --> 00:01:54,590
+The usual way to split training across machines needs them to share
+
+36
+00:01:54,590 --> 00:01:57,060
+their results after every single step.
+
+37
+00:01:57,490 --> 00:02:01,150
+Over slow network links, the machines would spend most of their time
+
+38
+00:02:01,150 --> 00:02:01,700
+waiting.
+
+39
+00:02:02,305 --> 00:02:06,445
+So we used a method called DiLoCo, which stands for distributed low
+
+40
+00:02:06,445 --> 00:02:07,795
+communication training.
+
+41
+00:02:08,465 --> 00:02:10,635
+It is designed for exactly this situation:
+
+42
+00:02:11,185 --> 00:02:13,875
+share rarely, and train separately in between.
+
+43
+00:02:17,024 --> 00:02:18,574
+DiLoCo works in rounds.
+
+44
+00:02:19,252 --> 00:02:22,852
+At the start of each round, all eight workers receive a copy of the
+
+45
+00:02:22,852 --> 00:02:23,982
+same shared model.
+
+46
+00:02:24,509 --> 00:02:28,139
+Each worker then trains its own copy on its own share of the text,
+
+47
+00:02:28,469 --> 00:02:32,099
+taking fifty ordinary steps, without talking to anyone.
+
+48
+00:02:32,561 --> 00:02:36,221
+Because each worker sees different text, the eight copies drift apart
+
+49
+00:02:36,221 --> 00:02:36,911
+a little.
+
+50
+00:02:37,392 --> 00:02:40,712
+At the end of the round, each worker sends back how far its copy
+
+51
+00:02:40,712 --> 00:02:41,402
+moved.
+
+52
+00:02:41,967 --> 00:02:45,887
+A coordinator averages these eight moves into a single move, and
+
+53
+00:02:45,887 --> 00:02:47,617
+applies it to the shared model.
+
+54
+00:02:48,127 --> 00:02:51,487
+It also adds a little momentum, which means it keeps part of the
+
+55
+00:02:51,487 --> 00:02:54,577
+direction from earlier rounds, like a rolling ball.
+
+56
+00:02:55,096 --> 00:02:58,256
+Then the next round starts from the new shared model, and the whole
+
+57
+00:02:58,256 --> 00:02:59,306
+process repeats.
+
+58
+00:03:02,012 --> 00:03:02,742
+Let's count.
+
+59
+00:03:03,332 --> 00:03:07,352
+One round covers eight workers, times fifty steps, times about sixteen
+
+60
+00:03:07,352 --> 00:03:11,242
+thousand tokens, which is about six and a half million tokens.
+
+61
+00:03:11,920 --> 00:03:15,740
+Fifty five rounds add up to the same three hundred and sixty million
+
+62
+00:03:15,740 --> 00:03:18,050
+tokens as ordinary training.
+
+63
+00:03:18,607 --> 00:03:19,977
+But look at the number of steps.
+
+64
+00:03:20,387 --> 00:03:23,857
+Ordinary training took about twenty two thousand steps in a row.
+
+65
+00:03:24,440 --> 00:03:27,720
+Each DiLoCo worker took only two thousand seven hundred and fifty
+
+66
+00:03:27,720 --> 00:03:30,050
+steps over the whole run.
+
+67
+00:03:30,551 --> 00:03:34,101
+And the shared model itself was updated just fifty five times.
+
+68
+00:03:37,242 --> 00:03:38,992
+So how did the two methods compare?
+
+69
+00:03:39,502 --> 00:03:43,262
+On the left is the loss on textbook-style text, over the course of
+
+70
+00:03:43,262 --> 00:03:43,772
+training.
+
+71
+00:03:44,377 --> 00:03:48,177
+After about thirty million tokens, ordinary training had already
+
+72
+00:03:48,177 --> 00:03:52,557
+reached a loss of about three point nine, while the DiLoCo run was
+
+73
+00:03:52,557 --> 00:03:54,727
+still at about five point five.
+
+74
+00:03:55,224 --> 00:03:59,084
+By the end, ordinary training was at about three point zero, and
+
+75
+00:03:59,084 --> 00:04:01,494
+DiLoCo at about three point two five.
+
+76
+00:04:02,244 --> 00:04:04,414
+Ordinary training was ahead the whole way.
+
+77
+00:04:04,940 --> 00:04:06,790
+On the right is our copying score.
+
+78
+00:04:07,340 --> 00:04:10,920
+Ordinary training starts copying almost straight away, while the
+
+79
+00:04:10,920 --> 00:04:15,460
+DiLoCo run only gets going after about one hundred and thirty million
+
+80
+00:04:15,460 --> 00:04:16,150
+tokens.
+
+81
+00:04:19,439 --> 00:04:21,889
+Why would DiLoCo be so much slower here?
+
+82
+00:04:22,279 --> 00:04:25,649
+We have a likely explanation, though we have not tested it directly.
+
+83
+00:04:26,318 --> 00:04:27,988
+Learning builds step on step.
+
+84
+00:04:28,238 --> 00:04:31,208
+Each step improves on where the previous one left off.
+
+85
+00:04:31,767 --> 00:04:35,377
+When eight workers each take fifty steps and their moves are averaged,
+
+86
+00:04:35,927 --> 00:04:39,727
+the result behaves more like one careful step in an averaged direction
+
+87
+00:04:39,727 --> 00:04:42,057
+than like eight times as many steps.
+
+88
+00:04:42,656 --> 00:04:46,946
+So the DiLoCo run had far fewer steps in a row to build on:
+
+89
+00:04:47,316 --> 00:04:50,756
+two thousand seven hundred and fifty per worker, against twenty two
+
+90
+00:04:50,756 --> 00:04:52,746
+thousand for ordinary training.
+
+91
+00:04:55,289 --> 00:04:58,529
+But we have to be careful, because three things differed between these
+
+92
+00:04:58,529 --> 00:05:00,099
+runs, not just one.
+
+93
+00:05:00,610 --> 00:05:02,620
+The first is the training method itself:
+
+94
+00:05:03,250 --> 00:05:07,560
+DiLoCo with eight workers, against ordinary training on one machine.
+
+95
+00:05:08,150 --> 00:05:09,660
+The second is the step size.
+
+96
+00:05:10,350 --> 00:05:14,530
+The DiLoCo run made its steps gradually smaller over training, while
+
+97
+00:05:14,530 --> 00:05:16,820
+the new runs kept the step size constant.
+
+98
+00:05:17,503 --> 00:05:19,253
+The third is the text itself.
+
+99
+00:05:19,803 --> 00:05:23,603
+Both used the same sources in the same mix, but prepared separately,
+
+100
+00:05:23,603 --> 00:05:26,093
+so the model saw them in a different order.
+
+101
+00:05:26,664 --> 00:05:29,294
+So we cannot yet say how much each of these mattered.
+
+102
+00:05:29,924 --> 00:05:33,804
+Separating them would take more runs, each changing just one thing at
+
+103
+00:05:33,804 --> 00:05:34,394
+a time.
+
+104
+00:05:36,908 --> 00:05:40,308
+There is a broader lesson here, for anyone who studies how abilities
+
+105
+00:05:40,308 --> 00:05:41,658
+appear during training.
+
+106
+00:05:42,272 --> 00:05:45,992
+It is tempting to say that a model learns to copy after a certain
+
+107
+00:05:45,992 --> 00:05:46,922
+amount of text.
+
+108
+00:05:47,529 --> 00:05:51,369
+But the same model, reading the same mix of text, started copying
+
+109
+00:05:51,369 --> 00:05:55,349
+after about thirty six million tokens in one setup, and about two
+
+110
+00:05:55,349 --> 00:05:57,799
+hundred and twenty nine million in another.
+
+111
+00:05:58,354 --> 00:06:02,014
+So when a skill appears depends on how the model is trained, not only
+
+112
+00:06:02,014 --> 00:06:04,044
+on the model and the data it reads.
+
+113
+00:06:06,678 --> 00:06:07,358
+To sum up.
+
+114
+00:06:07,358 --> 00:06:10,608
+Training means taking many small steps downhill on the loss.
+
+115
+00:06:11,231 --> 00:06:15,051
+Ordinary training on one machine took about twenty two thousand steps
+
+116
+00:06:15,051 --> 00:06:15,801
+in a row.
+
+117
+00:06:16,318 --> 00:06:20,498
+DiLoCo lets slow-connected machines train together, by training
+
+118
+00:06:20,498 --> 00:06:23,528
+separately and averaging their moves every fifty steps.
+
+119
+00:06:24,114 --> 00:06:27,954
+In our runs, ordinary training learned faster, and started copying
+
+120
+00:06:27,954 --> 00:06:29,484
+about six times sooner.
+
+121
+00:06:30,033 --> 00:06:33,673
+But three things differed at once, so the exact cause is still an open
+
+122
+00:06:33,673 --> 00:06:34,463
+question.
+

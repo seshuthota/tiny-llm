@@ -1,0 +1,346 @@
+WEBVTT
+
+00:01.500 --> 00:04.760
+When a model stops improving on our tests, has it really stopped
+
+00:04.760 --> 00:05.370
+learning?
+
+00:05.904 --> 00:09.704
+In this video, we follow one small model through training, and read
+
+00:09.704 --> 00:13.114
+the stories it writes at four different stages, to find out.
+
+00:16.015 --> 00:17.005
+First, the model.
+
+00:17.667 --> 00:21.597
+It has nine million parameters, which is tiny by modern standards.
+
+00:22.242 --> 00:24.812
+It was trained on a collection called TinyStories:
+
+00:25.662 --> 00:29.122
+simple children's stories, written specially to help train very small
+
+00:29.122 --> 00:29.732
+models.
+
+00:30.337 --> 00:34.497
+During training, we saved copies of the model at many stages, so that
+
+00:34.497 --> 00:36.787
+we can go back and look at it at any point.
+
+00:39.701 --> 00:42.701
+To check what the model has learned, we wrote a test of two hundred
+
+00:42.701 --> 00:46.981
+short questions, covering skills like working out who she refers to,
+
+00:46.981 --> 00:49.171
+or what happens after an event.
+
+00:49.737 --> 00:54.137
+On this test, accuracy rises quickly, and then goes flat after about
+
+00:54.137 --> 00:56.127
+twelve million tokens of training.
+
+00:56.737 --> 01:00.537
+From there to the end, at one hundred million tokens, it only creeps
+
+01:00.537 --> 01:02.747
+from eighty four to eighty six percent.
+
+01:03.400 --> 01:06.340
+And yet the loss, the model's own measure of how well it predicts
+
+01:06.340 --> 01:08.730
+text, keeps falling the whole time.
+
+01:09.233 --> 01:12.203
+So what is the model learning during that long flat stretch?
+
+01:12.553 --> 01:13.823
+Or has it really stopped?
+
+01:16.905 --> 01:20.655
+To find out, we asked the model to write stories, and had them graded.
+
+01:21.288 --> 01:25.038
+We gave it the same fifty story openings at four stages of training.
+
+01:25.649 --> 01:29.509
+We mixed in stories from six other models, and fifty real stories from
+
+01:29.509 --> 01:31.939
+TinyStories itself, as a reference.
+
+01:32.592 --> 01:35.982
+Then we shuffled everything, and hid which model wrote which story.
+
+01:36.569 --> 01:40.929
+An AI judge scored every story from one to five, on grammar, on
+
+01:40.929 --> 01:45.009
+coherence, meaning whether it makes sense, on consistency, meaning
+
+01:45.009 --> 01:48.459
+whether characters and facts stay the same, and on creativity.
+
+01:49.272 --> 01:53.082
+Later, a second AI judge scored all of them again, as a check.
+
+01:56.055 --> 01:59.585
+Here is one story opening, written by the model at each stage.
+
+02:00.075 --> 02:03.465
+We picked this one because the change is especially easy to see.
+
+02:03.775 --> 02:07.005
+It is one of the clearest examples, not a typical one.
+
+02:07.878 --> 02:08.888
+The opening is:
+
+02:08.978 --> 02:11.388
+there was a small dog who lived in a big house.
+
+02:11.778 --> 02:13.148
+Every morning, the dog.
+
+02:13.478 --> 02:16.638
+After four million tokens of training, here is how the model
+
+02:16.638 --> 02:17.248
+continues.
+
+02:18.085 --> 02:20.595
+It knows many words, and some pieces of grammar.
+
+02:21.205 --> 02:24.865
+But the sentences do not make sense, and characters like a caterpillar
+
+02:24.865 --> 02:26.855
+and a bear appear out of nowhere.
+
+02:27.565 --> 02:30.115
+The judge gives it one out of five on everything.
+
+02:33.188 --> 02:36.698
+After twelve million tokens, around where our test went flat.
+
+02:37.251 --> 02:41.461
+Now the sentences are proper sentences, and there is a dog, a park,
+
+02:41.511 --> 02:42.241
+and a new friend.
+
+02:42.786 --> 02:44.076
+But the story is muddled.
+
+02:44.606 --> 02:48.176
+The dog plays with the dog, and the dog gives the dog a new name.
+
+02:48.446 --> 02:50.176
+It is hard to tell who is who.
+
+02:50.486 --> 02:52.676
+The judge's average is two and a quarter.
+
+02:55.649 --> 02:57.099
+After fifty million tokens.
+
+02:57.856 --> 02:59.686
+Now there is a real story shape:
+
+02:59.936 --> 03:02.386
+an adventure, a walk in the woods, and dialogue.
+
+03:03.092 --> 03:04.602
+But the characters still slip.
+
+03:05.052 --> 03:08.342
+The dog turns into a cat, and then we get the cat and the cat.
+
+03:08.772 --> 03:10.382
+The judge's average is three.
+
+03:13.331 --> 03:16.561
+And after one hundred million tokens, at the end of training.
+
+03:17.138 --> 03:19.168
+Now it is a coherent little story.
+
+03:19.738 --> 03:22.088
+The dog finds a broken door and is sad.
+
+03:22.498 --> 03:23.848
+A girl offers to help.
+
+03:24.158 --> 03:27.418
+They fix it together, with glue and a new knob, and the dog thanks
+
+03:27.418 --> 03:27.868
+her.
+
+03:28.305 --> 03:31.965
+There is a problem, a helper, and a solution, and the characters stay
+
+03:31.965 --> 03:32.895
+the same throughout.
+
+03:33.545 --> 03:35.855
+The judge's average is four and a quarter.
+
+03:38.942 --> 03:40.192
+That was one example.
+
+03:40.522 --> 03:43.232
+Here are the averages over all fifty story openings.
+
+03:43.943 --> 03:48.143
+The first judge's average rises from about one point one after four
+
+03:48.143 --> 03:52.403
+million tokens, to two point one after twelve million, to two point
+
+03:52.403 --> 03:56.413
+eight after fifty million, and to three point zero at the end.
+
+03:56.966 --> 04:00.326
+The second judge, scoring the same stories without seeing the first
+
+04:00.326 --> 04:03.236
+judge's scores, gives almost the same numbers.
+
+04:03.823 --> 04:08.093
+For comparison, real TinyStories stories score about four point four.
+
+04:08.203 --> 04:09.773
+So there is still a big gap.
+
+04:10.739 --> 04:14.679
+Meanwhile, accuracy on our two hundred questions barely moved after
+
+04:14.679 --> 04:16.109
+twelve million tokens.
+
+04:16.879 --> 04:20.029
+The stories kept getting better long after the test went flat.
+
+04:23.104 --> 04:24.954
+Why did our test stop showing progress?
+
+04:25.673 --> 04:29.093
+It checks a few specific skills, such as working out who she refers
+
+04:29.093 --> 04:31.663
+to, or what happens after an event.
+
+04:32.232 --> 04:35.772
+Once the model has learned those skills, the test has nothing more to
+
+04:35.772 --> 04:36.242
+measure.
+
+04:36.764 --> 04:39.914
+But the model keeps getting better at things the test does not check:
+
+04:40.364 --> 04:44.044
+using rare words, remembering characters, and keeping a story on
+
+04:44.044 --> 04:44.554
+track.
+
+04:45.179 --> 04:49.179
+For example, when a character's name comes back later in a story, the
+
+04:49.179 --> 04:53.379
+model's surprise at that name falls from three point seven two to one
+
+04:53.379 --> 04:57.289
+point five nine, between twelve and one hundred million tokens.
+
+05:00.552 --> 05:02.002
+Where is the model still weak?
+
+05:02.588 --> 05:06.108
+Here are the judge's scores for the model at the end of training, on
+
+05:06.108 --> 05:07.398
+each of the four qualities.
+
+05:08.016 --> 05:10.486
+And here are the scores for real TinyStories stories.
+
+05:11.503 --> 05:13.813
+Grammar is the closest to real stories.
+
+05:14.323 --> 05:18.723
+Coherence and creativity get the lowest scores, and consistency is
+
+05:18.723 --> 05:20.073
+also far behind.
+
+05:20.523 --> 05:24.423
+The model can write correct sentences more easily than a story that
+
+05:24.423 --> 05:26.873
+hangs together, or one that surprises.
+
+05:30.247 --> 05:31.357
+So what is the lesson?
+
+05:32.027 --> 05:35.777
+A flat score on a test does not mean the model has stopped learning.
+
+05:36.327 --> 05:39.497
+It may simply mean that the test has run out of things to measure.
+
+05:40.079 --> 05:44.059
+Narrow tests are useful for finding specific skills, but to track
+
+05:44.059 --> 05:48.539
+overall progress, it helps to measure broadly, for example by reading
+
+05:48.539 --> 05:50.969
+and judging what the model actually writes.
+
+05:51.566 --> 05:55.336
+And in our experiments, the plain loss turned out to be a good guide:
+
+05:55.826 --> 05:59.286
+it ranked our seven final models in nearly the same order as the
+
+05:59.286 --> 06:00.136
+judges did.
+
+06:03.142 --> 06:03.852
+To sum up.
+
+06:03.942 --> 06:07.622
+Our diagnostic test stopped improving after about twelve million
+
+06:07.622 --> 06:08.252
+tokens.
+
+06:08.997 --> 06:13.257
+But the same story opening went from nonsense, to a muddled story, to
+
+06:13.257 --> 06:16.527
+a short, coherent story with a problem and a solution.
+
+06:17.134 --> 06:21.814
+Two AI judges agree that average quality rose from about one to about
+
+06:21.814 --> 06:23.024
+three out of five.
+
+06:23.458 --> 06:26.998
+The test had saturated, while the model kept on learning things that
+
+06:26.998 --> 06:28.328
+the test does not measure.
