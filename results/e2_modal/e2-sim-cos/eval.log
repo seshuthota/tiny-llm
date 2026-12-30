@@ -1,0 +1,30 @@
+R00 (  0.0M tok) | cosmopedia=9.766 fineweb=9.793 python=9.792 | prevTok=0.011 ind=0.011 (L5H5) copy=0.0005 | natural cosmopedia:og=-0.00,ind=0.007 fineweb:og=-0.01,ind=0.007 python:og=0.00,ind=0.007
+R100 ( 13.1M tok) | cosmopedia=6.927 fineweb=7.101 python=7.062 | prevTok=0.413 ind=0.017 (L9H0) copy=0.0000 | natural cosmopedia:og=-0.00,ind=0.008 fineweb:og=0.00,ind=0.008 python:og=-0.00,ind=0.007
+R200 ( 26.2M tok) | cosmopedia=5.835 fineweb=6.392 python=6.255 | prevTok=0.371 ind=0.028 (L4H0) copy=0.0000 | natural cosmopedia:og=0.00,ind=0.008 fineweb:og=-0.00,ind=0.010 python:og=-0.00,ind=0.008
+R300 ( 39.3M tok) | cosmopedia=5.219 fineweb=5.923 python=5.513 | prevTok=0.506 ind=0.015 (L0H3) copy=0.0000 | natural cosmopedia:og=0.00,ind=0.009 fineweb:og=0.00,ind=0.012 python:og=-0.00,ind=0.013
+R400 ( 52.4M tok) | cosmopedia=4.799 fineweb=5.630 python=5.124 | prevTok=0.583 ind=0.016 (L0H5) copy=0.0000 | natural cosmopedia:og=0.01,ind=0.011 fineweb:og=-0.00,ind=0.013 python:og=-0.01,ind=0.013
+R500 ( 65.5M tok) | cosmopedia=4.514 fineweb=5.424 python=4.957 | prevTok=0.624 ind=0.014 (L8H2) copy=0.0000 | natural cosmopedia:og=0.00,ind=0.014 fineweb:og=0.00,ind=0.012 python:og=-0.01,ind=0.010
+R600 ( 78.6M tok) | cosmopedia=4.313 fineweb=5.279 python=4.820 | prevTok=0.633 ind=0.015 (L9H4) copy=0.0000 | natural cosmopedia:og=0.01,ind=0.018 fineweb:og=0.01,ind=0.015 python:og=-0.01,ind=0.009
+R700 ( 91.8M tok) | cosmopedia=4.177 fineweb=5.183 python=4.970 | prevTok=0.660 ind=0.017 (L9H1) copy=0.0000 | natural cosmopedia:og=0.02,ind=0.026 fineweb:og=0.01,ind=0.021 python:og=-0.01,ind=0.012
+R800 (104.9M tok) | cosmopedia=4.033 fineweb=5.067 python=4.758 | prevTok=0.672 ind=0.023 (L9H4) copy=0.0000 | natural cosmopedia:og=0.03,ind=0.041 fineweb:og=0.02,ind=0.036 python:og=-0.01,ind=0.017
+R900 (118.0M tok) | cosmopedia=3.923 fineweb=4.981 python=4.526 | prevTok=0.677 ind=0.030 (L9H4) copy=0.0005 | natural cosmopedia:og=0.03,ind=0.060 fineweb:og=0.04,ind=0.052 python:og=0.00,ind=0.032
+R1000 (131.1M tok) | cosmopedia=3.851 fineweb=4.915 python=4.457 | prevTok=0.652 ind=0.030 (L8H2) copy=0.0005 | natural cosmopedia:og=0.07,ind=0.071 fineweb:og=0.05,ind=0.063 python:og=0.01,ind=0.047
+R1100 (144.2M tok) | cosmopedia=3.759 fineweb=4.836 python=4.348 | prevTok=0.664 ind=0.040 (L8H2) copy=0.0000 | natural cosmopedia:og=0.06,ind=0.082 fineweb:og=0.08,ind=0.077 python:og=0.03,ind=0.060
+R1200 (157.3M tok) | cosmopedia=3.700 fineweb=4.792 python=4.262 | prevTok=0.678 ind=0.050 (L8H2) copy=0.0000 | natural cosmopedia:og=0.08,ind=0.090 fineweb:og=0.10,ind=0.085 python:og=0.06,ind=0.069
+R1300 (170.4M tok) | cosmopedia=3.641 fineweb=4.749 python=4.204 | prevTok=0.684 ind=0.064 (L8H2) copy=0.0000 | natural cosmopedia:og=0.11,ind=0.094 fineweb:og=0.13,ind=0.092 python:og=0.09,ind=0.084
+R1400 (183.5M tok) | cosmopedia=3.596 fineweb=4.707 python=4.141 | prevTok=0.700 ind=0.068 (L8H2) copy=0.0000 | natural cosmopedia:og=0.13,ind=0.099 fineweb:og=0.16,ind=0.097 python:og=0.14,ind=0.100
+R1500 (196.6M tok) | cosmopedia=3.541 fineweb=4.664 python=4.069 | prevTok=0.707 ind=0.085 (L8H2) copy=0.0000 | natural cosmopedia:og=0.15,ind=0.103 fineweb:og=0.20,ind=0.104 python:og=0.19,ind=0.107
+R1600 (209.7M tok) | cosmopedia=3.502 fineweb=4.627 python=4.016 | prevTok=0.702 ind=0.093 (L8H2) copy=0.0000 | natural cosmopedia:og=0.18,ind=0.107 fineweb:og=0.24,ind=0.110 python:og=0.25,ind=0.126
+R1700 (222.8M tok) | cosmopedia=3.469 fineweb=4.601 python=3.952 | prevTok=0.699 ind=0.106 (L8H2) copy=0.0000 | natural cosmopedia:og=0.21,ind=0.108 fineweb:og=0.28,ind=0.115 python:og=0.32,ind=0.146
+R1800 (235.9M tok) | cosmopedia=3.433 fineweb=4.567 python=3.925 | prevTok=0.707 ind=0.125 (L8H2) copy=0.0000 | natural cosmopedia:og=0.23,ind=0.112 fineweb:og=0.33,ind=0.121 python:og=0.39,ind=0.163
+R1900 (249.0M tok) | cosmopedia=3.413 fineweb=4.539 python=3.977 | prevTok=0.722 ind=0.134 (L8H2) copy=0.0000 | natural cosmopedia:og=0.26,ind=0.119 fineweb:og=0.38,ind=0.128 python:og=0.44,ind=0.172
+R2000 (262.1M tok) | cosmopedia=3.385 fineweb=4.516 python=3.875 | prevTok=0.717 ind=0.145 (L8H2) copy=0.0005 | natural cosmopedia:og=0.28,ind=0.121 fineweb:og=0.41,ind=0.133 python:og=0.52,ind=0.190
+R2100 (275.3M tok) | cosmopedia=3.369 fineweb=4.499 python=3.913 | prevTok=0.717 ind=0.159 (L8H2) copy=0.0005 | natural cosmopedia:og=0.31,ind=0.127 fineweb:og=0.46,ind=0.143 python:og=0.60,ind=0.203
+R2200 (288.4M tok) | cosmopedia=3.348 fineweb=4.478 python=3.835 | prevTok=0.730 ind=0.165 (L8H2) copy=0.0015 | natural cosmopedia:og=0.34,ind=0.132 fineweb:og=0.49,ind=0.147 python:og=0.68,ind=0.222
+R2300 (301.5M tok) | cosmopedia=3.328 fineweb=4.459 python=3.787 | prevTok=0.730 ind=0.176 (L8H2) copy=0.0015 | natural cosmopedia:og=0.35,ind=0.135 fineweb:og=0.52,ind=0.154 python:og=0.74,ind=0.242
+R2400 (314.6M tok) | cosmopedia=3.312 fineweb=4.443 python=3.744 | prevTok=0.745 ind=0.188 (L8H2) copy=0.0020 | natural cosmopedia:og=0.36,ind=0.136 fineweb:og=0.54,ind=0.159 python:og=0.78,ind=0.250
+R2500 (327.7M tok) | cosmopedia=3.298 fineweb=4.425 python=3.767 | prevTok=0.749 ind=0.191 (L8H2) copy=0.0020 | natural cosmopedia:og=0.37,ind=0.137 fineweb:og=0.56,ind=0.161 python:og=0.81,ind=0.260
+R2600 (340.8M tok) | cosmopedia=3.281 fineweb=4.409 python=3.710 | prevTok=0.745 ind=0.193 (L8H2) copy=0.0015 | natural cosmopedia:og=0.39,ind=0.138 fineweb:og=0.59,ind=0.165 python:og=0.86,ind=0.268
+R2700 (353.9M tok) | cosmopedia=3.268 fineweb=4.400 python=3.694 | prevTok=0.750 ind=0.208 (L8H2) copy=0.0025 | natural cosmopedia:og=0.41,ind=0.138 fineweb:og=0.60,ind=0.165 python:og=0.92,ind=0.278
+R2750 (360.4M tok) | cosmopedia=3.260 fineweb=4.394 python=3.676 | prevTok=0.748 ind=0.210 (L8H2) copy=0.0020 | natural cosmopedia:og=0.41,ind=0.140 fineweb:og=0.62,ind=0.168 python:og=0.92,ind=0.278
+Saved Track 2 evaluation report & figures -> /vol/results/e2-sim-cos

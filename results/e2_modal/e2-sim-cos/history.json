@@ -1,0 +1,321 @@
+[
+ {
+  "outer_round": 0,
+  "inner_steps": 0,
+  "tokens": 0,
+  "val": {
+   "cosmopedia": 9.7618,
+   "fineweb": 9.7921,
+   "python": 9.8066
+  },
+  "elapsed_s": 3.1
+ },
+ {
+  "outer_round": 2,
+  "inner_steps": 100,
+  "tokens": 13107200,
+  "val": {
+   "cosmopedia": 7.014,
+   "fineweb": 7.0457,
+   "python": 7.0501
+  },
+  "elapsed_s": 61.5
+ },
+ {
+  "outer_round": 4,
+  "inner_steps": 200,
+  "tokens": 26214400,
+  "val": {
+   "cosmopedia": 5.908,
+   "fineweb": 6.2809,
+   "python": 6.2167
+  },
+  "elapsed_s": 98.5
+ },
+ {
+  "outer_round": 6,
+  "inner_steps": 300,
+  "tokens": 39321600,
+  "val": {
+   "cosmopedia": 5.2798,
+   "fineweb": 5.7917,
+   "python": 5.4605
+  },
+  "elapsed_s": 142.7
+ },
+ {
+  "outer_round": 8,
+  "inner_steps": 400,
+  "tokens": 52428800,
+  "val": {
+   "cosmopedia": 4.8472,
+   "fineweb": 5.4791,
+   "python": 5.0967
+  },
+  "elapsed_s": 180.1
+ },
+ {
+  "outer_round": 10,
+  "inner_steps": 500,
+  "tokens": 65536000,
+  "val": {
+   "cosmopedia": 4.5578,
+   "fineweb": 5.2691,
+   "python": 4.914
+  },
+  "elapsed_s": 219.1
+ },
+ {
+  "outer_round": 12,
+  "inner_steps": 600,
+  "tokens": 78643200,
+  "val": {
+   "cosmopedia": 4.356,
+   "fineweb": 5.1101,
+   "python": 4.7812
+  },
+  "elapsed_s": 258.1
+ },
+ {
+  "outer_round": 14,
+  "inner_steps": 700,
+  "tokens": 91750400,
+  "val": {
+   "cosmopedia": 4.2196,
+   "fineweb": 5.0103,
+   "python": 4.9497
+  },
+  "elapsed_s": 296.8
+ },
+ {
+  "outer_round": 16,
+  "inner_steps": 800,
+  "tokens": 104857600,
+  "val": {
+   "cosmopedia": 4.0705,
+   "fineweb": 4.8895,
+   "python": 4.7353
+  },
+  "elapsed_s": 336.0
+ },
+ {
+  "outer_round": 18,
+  "inner_steps": 900,
+  "tokens": 117964800,
+  "val": {
+   "cosmopedia": 3.9563,
+   "fineweb": 4.8043,
+   "python": 4.4847
+  },
+  "elapsed_s": 373.2
+ },
+ {
+  "outer_round": 20,
+  "inner_steps": 1000,
+  "tokens": 131072000,
+  "val": {
+   "cosmopedia": 3.8826,
+   "fineweb": 4.7386,
+   "python": 4.4187
+  },
+  "elapsed_s": 410.4
+ },
+ {
+  "outer_round": 22,
+  "inner_steps": 1100,
+  "tokens": 144179200,
+  "val": {
+   "cosmopedia": 3.7903,
+   "fineweb": 4.6657,
+   "python": 4.3032
+  },
+  "elapsed_s": 449.6
+ },
+ {
+  "outer_round": 24,
+  "inner_steps": 1200,
+  "tokens": 157286400,
+  "val": {
+   "cosmopedia": 3.7298,
+   "fineweb": 4.6165,
+   "python": 4.218
+  },
+  "elapsed_s": 486.8
+ },
+ {
+  "outer_round": 26,
+  "inner_steps": 1300,
+  "tokens": 170393600,
+  "val": {
+   "cosmopedia": 3.6723,
+   "fineweb": 4.562,
+   "python": 4.1568
+  },
+  "elapsed_s": 526.2
+ },
+ {
+  "outer_round": 28,
+  "inner_steps": 1400,
+  "tokens": 183500800,
+  "val": {
+   "cosmopedia": 3.6257,
+   "fineweb": 4.5256,
+   "python": 4.1053
+  },
+  "elapsed_s": 563.4
+ },
+ {
+  "outer_round": 30,
+  "inner_steps": 1500,
+  "tokens": 196608000,
+  "val": {
+   "cosmopedia": 3.5722,
+   "fineweb": 4.4819,
+   "python": 4.017
+  },
+  "elapsed_s": 602.5
+ },
+ {
+  "outer_round": 32,
+  "inner_steps": 1600,
+  "tokens": 209715200,
+  "val": {
+   "cosmopedia": 3.5295,
+   "fineweb": 4.4438,
+   "python": 3.9501
+  },
+  "elapsed_s": 639.7
+ },
+ {
+  "outer_round": 34,
+  "inner_steps": 1700,
+  "tokens": 222822400,
+  "val": {
+   "cosmopedia": 3.4969,
+   "fineweb": 4.4171,
+   "python": 3.8971
+  },
+  "elapsed_s": 679.2
+ },
+ {
+  "outer_round": 36,
+  "inner_steps": 1800,
+  "tokens": 235929600,
+  "val": {
+   "cosmopedia": 3.4595,
+   "fineweb": 4.3849,
+   "python": 3.8774
+  },
+  "elapsed_s": 716.4
+ },
+ {
+  "outer_round": 38,
+  "inner_steps": 1900,
+  "tokens": 249036800,
+  "val": {
+   "cosmopedia": 3.4395,
+   "fineweb": 4.3605,
+   "python": 3.935
+  },
+  "elapsed_s": 755.6
+ },
+ {
+  "outer_round": 40,
+  "inner_steps": 2000,
+  "tokens": 262144000,
+  "val": {
+   "cosmopedia": 3.4096,
+   "fineweb": 4.3398,
+   "python": 3.824
+  },
+  "elapsed_s": 794.9
+ },
+ {
+  "outer_round": 42,
+  "inner_steps": 2100,
+  "tokens": 275251200,
+  "val": {
+   "cosmopedia": 3.3907,
+   "fineweb": 4.3225,
+   "python": 3.8565
+  },
+  "elapsed_s": 832.1
+ },
+ {
+  "outer_round": 44,
+  "inner_steps": 2200,
+  "tokens": 288358400,
+  "val": {
+   "cosmopedia": 3.3675,
+   "fineweb": 4.2989,
+   "python": 3.7752
+  },
+  "elapsed_s": 869.4
+ },
+ {
+  "outer_round": 46,
+  "inner_steps": 2300,
+  "tokens": 301465600,
+  "val": {
+   "cosmopedia": 3.3473,
+   "fineweb": 4.2799,
+   "python": 3.7285
+  },
+  "elapsed_s": 909.3
+ },
+ {
+  "outer_round": 48,
+  "inner_steps": 2400,
+  "tokens": 314572800,
+  "val": {
+   "cosmopedia": 3.3297,
+   "fineweb": 4.2663,
+   "python": 3.6873
+  },
+  "elapsed_s": 948.4
+ },
+ {
+  "outer_round": 50,
+  "inner_steps": 2500,
+  "tokens": 327680000,
+  "val": {
+   "cosmopedia": 3.3186,
+   "fineweb": 4.2523,
+   "python": 3.7127
+  },
+  "elapsed_s": 985.6
+ },
+ {
+  "outer_round": 52,
+  "inner_steps": 2600,
+  "tokens": 340787200,
+  "val": {
+   "cosmopedia": 3.3019,
+   "fineweb": 4.2379,
+   "python": 3.6608
+  },
+  "elapsed_s": 1025.4
+ },
+ {
+  "outer_round": 54,
+  "inner_steps": 2700,
+  "tokens": 353894400,
+  "val": {
+   "cosmopedia": 3.2897,
+   "fineweb": 4.2292,
+   "python": 3.6469
+  },
+  "elapsed_s": 1064.6
+ },
+ {
+  "outer_round": 55,
+  "inner_steps": 2750,
+  "tokens": 360448000,
+  "val": {
+   "cosmopedia": 3.2813,
+   "fineweb": 4.2239,
+   "python": 3.6282
+  },
+  "elapsed_s": 1085.5
+ }
+]

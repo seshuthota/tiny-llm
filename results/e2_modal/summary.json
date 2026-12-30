@@ -1,0 +1,33 @@
+{
+ "e2-bs131k-cos": {
+  "tokens_to_0.3": 129597440.0,
+  "steps_to_0.3": 988.75,
+  "frac_of_log_gap": 0.06071290884931297,
+  "final_prose_order_gain": 0.7805,
+  "final_random_token_induction_attn": 0.2568
+ },
+ "e2-sim-const": {
+  "tokens_to_0.3": 207112781.00263852,
+  "steps_to_0.3": 1580.1451187335092,
+  "frac_of_log_gap": 0.8319321451095566,
+  "final_prose_order_gain": 0.9590000000000001,
+  "final_random_token_induction_attn": 0.4942
+ },
+ "e2-sim-cos": {
+  "tokens_to_0.3": 242885110.387985,
+  "steps_to_0.3": 1853.0663329161453,
+  "frac_of_log_gap": 1.0940195299017494,
+  "final_prose_order_gain": 0.5119,
+  "final_random_token_induction_attn": 0.2098
+ },
+ "verdict": {
+  "P1_schedule_minor_within_20pct": true,
+  "P2_outer_opt_ge_187M": true,
+  "P3_sim_cos_within_25pct_of_229M": true,
+  "accounts_for_residual(>=50% log gap)": {
+   "e2-bs131k-cos": false,
+   "e2-sim-const": true,
+   "e2-sim-cos": true
+  }
+ }
+}

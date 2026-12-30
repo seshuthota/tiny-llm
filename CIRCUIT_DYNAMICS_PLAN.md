@@ -135,3 +135,29 @@ with Spearman ρ ≥ 0.7. A lead in < 6/8 seeds or ρ < 0.4 counts as a failure 
   preregistered bars (≥ 7/8, ρ ≥ 0.7) pass.
 - The lead is short and variable (median 625 steps, range 250–3,500), so the precursor says *that* the escape is
   near, not exactly when. With the 2 earlier seeds (leads 500, 250 under the same definitions) it is 10/10.
+
+**E2 result (2026-12-30): P1, P2, P3 all pass.** Run on Modal (3× L40S in parallel, `scripts/e2_modal.py`, ≈ $3.0
+including a cancelled first launch) → `results/e2_modal/<arm>/track2_eval.json`, `results/e2_modal/summary.json`,
+`results/figures/e2_residual.png`.
+
+| run (131k tokens per sequential step) | tokens to 0.3 | steps | share of the 125M → 229M log gap |
+|---|---|---|---|
+| `e1-bs131k-s42` (AdamW, constant) | 124.9M | 953 | 0 |
+| `e2-bs131k-cos` (AdamW, cosine) | 129.6M | 989 | 6% |
+| `e2-sim-const` (DiLoCo sim, constant) | 207.1M | 1,580 | 83% |
+| `e2-sim-cos` (DiLoCo sim, cosine) | 242.9M | 1,853 | 109% |
+| Track 2 DiLoCo (CPU, fp32, multidomain shards) | 229.4M | 1,750 | 100% |
+
+- **P1:** cosine alone moves the crossing +4% (within ±20%). The schedule is minor for AdamW.
+- **P2:** DiLoCo's outer optimisation alone, on identical tokens per step, delays the crossing to 207M (≥ 187M);
+  it accounts for 83% of the residual on a log scale.
+- **P3:** the simulator with Track 2's schedule crosses at 243M, +6% from the CPU run (within ±25%). So numerics
+  (bf16 GPU vs fp32 CPU) and data (local py20 stream vs Track 2's per-worker shards) matter little; the
+  conditional fp32 arm is not needed.
+- Not preregistered: cosine costs more under DiLoCo (+17%, 207M → 243M) than under AdamW (+4%). Cosine arms
+  also end lower at 360M (prose order gain 0.78 AdamW / 0.51 DiLoCo vs 1.03 / 0.96 constant), as the decayed LR
+  slows the late growth of induction.
+
+**E1 + E2 decomposition of the 6.5× token gap (35.4M → 229M), log scale:** 8× batch per step ≈ 67%; DiLoCo's
+outer optimisation ≈ 27%; cosine schedule ≈ 3% alone, ≈ 9% more in combination with DiLoCo; hardware, numerics
+and data ≈ −3% (the CPU run was slightly *faster* than its GPU simulation).
